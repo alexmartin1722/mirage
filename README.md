@@ -116,6 +116,12 @@ To run our code as is, you'll need to format your data and system predictions in
 
 When evaluating the RAG tasks, our metrics are driven by two files `infof1.py` and `citef1.py` for InfoF1 and CiteF1 respectively. 
 
+We also provide different model to eval:
+- CLUE
+- Qwen2.5
+- Qwen3.5
+- Qwen3.6
+
 #### InfoF1:
 ```bash
 python infof1.py \
@@ -124,7 +130,7 @@ python infof1.py \
     --reference [path_to_human_eval_json] \
     --video_dir [path_to_videos] \ #only needed for collection eval
     --output_dir [path_to_output_directory] \
-    --model_name [qwen_7b|qwen_72b]
+    --model_name [qwen_7b|qwen_72b|clue|qwen_3_5]
 ```
 ```bash
 python infof1.py \
@@ -143,7 +149,7 @@ python citef1.py \
     --reference [path_to_human_eval_json] \
     --video_dir [path_to_videos] \ #only needed for collection eval
     --output_dir [path_to_output_directory] \
-    --model_name [qwen_7b|qwen_72b]
+    --model_name [qwen_7b|qwen_72b|clue|qwen_3_5]
 ```
 ```bash
 python citef1.py \
@@ -156,7 +162,6 @@ python citef1.py \
 ```
 
 </details>
-
 
 
 ## Citation

@@ -41,14 +41,21 @@ def score_claims_reference(
 
     # prepare the prompts 
     prompts = []
+    claims = []
+    verification_contexts = []
     for claim in hypothesis_claims:
         prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", hypothesis_context)
         prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
         prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", reference_context)
         prompts.append(prompt_text)
-
+        claims.append(claim)
+        verification_contexts.append(reference_context)
+    
     # get the responses from the model
-    responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+    if scorer.model_name == "CLUE":
+        responses = scorer.score(claims=claims, contexts=verification_contexts)
+    else:
+        responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
 
     # evaluate the responses
     score = 0.0
@@ -56,7 +63,12 @@ def score_claims_reference(
         judgments = []
 
     for generated_text, claim in zip(responses, hypothesis_claims):
-        if "yes" in generated_text.lower():
+        if scorer.model_name == "CLUE":
+            score += 1 if generated_text > 0.5 else 0
+            # score += generated_text
+            if return_all_judgments:
+                judgments.append({"claim": claim, "supported": True if generated_text > 0.5 else False})
+        elif "yes" in generated_text.lower():
             score += 1.0
             if return_all_judgments:
                 judgments.append({"claim": claim, "supported": True})
@@ -65,6 +77,7 @@ def score_claims_reference(
             if return_all_judgments:
                 judgments.append({"claim": claim, "supported": False})
         else:
+            
             logger.warning(f"Unclear response for claim '{claim}': '{generated_text}', treating as unsupported.")
             if return_all_judgments:
                 judgments.append({"claim": claim, "supported": None})
@@ -109,10 +122,12 @@ def score_claims_collection_single_source(
 
     # prepare the prompts
     prompts = []
+    claims = []
     for claim in hypothesis_claims:
         prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", hypothesis_context)
         prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
         prompts.append(prompt_text)
+        claims.append(claim)
 
     # get the responses from the model
     verified_prompt = [False] * len(prompts)
@@ -128,19 +143,28 @@ def score_claims_collection_single_source(
         ]
         logger.info(f"Scoring {len(prompts_for_batch_inference)} claims against current context.")
 
-        responses = scorer.score(
-            prompts=prompts_for_batch_inference,
-            context_path=context,
-            system_prompt=system_prompt
-        )
+        if scorer.model_name == "CLUE":
+            claims_new = [claim for i, claim in enumerate(claims) if not verified_prompt[i]]
+            responses = scorer.score(claims=claims_new, contexts=[context])
+        else:
+            responses = scorer.score(
+                prompts=prompts_for_batch_inference,
+                context_path=context,
+                system_prompt=system_prompt
+            )
 
         for i, (generated_text, claim) in enumerate(zip(responses, prompts_for_batch_inference)):
-            if "yes" in generated_text.lower():
+            if scorer.model_name == "CLUE":
+                original_index = prompts.index(claim)
+                if generated_text > 0.5:
+                    verified_prompt[original_index] = True
+            elif "yes" in generated_text.lower():
                 # mark the claim as verified
                 original_index = prompts.index(claim)
                 verified_prompt[original_index] = True
             elif "no" in generated_text.lower():
                 pass
+
             else:
                 logger.warning(f"Unclear response for claim '{claim}': '{generated_text}', treating as unsupported.")
 
@@ -236,22 +260,36 @@ def score_claims_sentences(
     for i, claim in enumerate(hypothesis_claims):
         prompts = []
         sentence_groups = sentences_from_prediction[i] # list of lists where each inner list is the sentences from a specific citation
+        claims = [] 
+        contexts = []
         for sentences in sentence_groups:
             if len(sentences) == 0:
                 continue
-            sentences_from_citation = ' '.join(sentences)
-            prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", hypothesis_context)
-            prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
-            prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", sentences_from_citation)
-            prompts.append(prompt_text)
-        responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+            if scorer.model_name == "CLUE":
+                sentences_from_citation = ' '.join(sentences)
+                claims.append(claim)
+                contexts.append(sentences_from_citation)
+            else:
+                sentences_from_citation = ' '.join(sentences)
+                prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", hypothesis_context)
+                prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
+                prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", sentences_from_citation)
+                prompts.append(prompt_text)
+
+        if scorer.model_name == "CLUE":
+            responses = scorer.score(claims=claims, contexts=contexts)
+        else:
+            responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
         for response in responses:
-            if "yes" in response.lower():
+            if scorer.model_name == "CLUE":
+                if response > 0.5:
+                    score += 1.0
+                    break
+            elif "yes" in response.lower():
+
                 score += 1.0
                 break
 
 
     score = score / len(hypothesis_claims) if hypothesis_claims else 0.0
     return score 
-
-

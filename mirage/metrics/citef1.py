@@ -11,7 +11,7 @@ from mirage.prompts import (
 
 from mirage.models import (
     Text2TextHfScorer, Text2TextVLLMScorer,
-    Text2VideoVLLMScorer, Text2VideoHfScorer
+    Text2VideoVLLMScorer, Text2VideoHfScorer, CLUEScorer, Qwen3_5_Text2VideoScorer, Qwen3_5_Text2TextScorer
 )
 
 from mirage.scoring_functions import (
@@ -36,14 +36,22 @@ def judge_inference_llm(
     scorer: str,
     system_prompt: str = CITATION_VERIFICATION_TEXT_SYSTEM_PROMPT,
     user_prompt: str = CITATION_VERIFICATION_TEXT_USER_PROMPT,
+    unli_config: dict = None,
 ):
+
     """
     Performs inferences where LLM inference is needed.
 
 
     Recall always requires LLM inference, while precision may or may not depending on eval_type
     """
-    model = Text2TextVLLMScorer(model_name=scorer)
+    if scorer == 'CLUE':
+        unli_config['modality'] = "text"
+        model = CLUEScorer(unli_config=unli_config)
+    elif 'Qwen3.5' in scorer or 'Qwen3.6' in scorer:
+        model = Qwen3_5_Text2TextScorer(model_name=scorer)
+    else:
+        model = Text2TextVLLMScorer(model_name=scorer)
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
         pred_context = predicted_contexts[i]
@@ -110,11 +118,19 @@ def judge_inference_vlm(
     predicted_claims,
     predicted_contexts,
     scorer,
+    unli_config: dict = None,
 ):
     """
     Performs all inferences where VLM inference is needed.
     """
-    model = Text2VideoVLLMScorer(model_name=scorer)
+    if scorer == 'CLUE':
+        unli_config['modality'] = "video"
+        model = CLUEScorer(unli_config=unli_config)
+    elif 'Qwen3.5' in scorer or 'Qwen3.6' in scorer:
+        model = Qwen3_5_Text2VideoScorer(model_name=scorer)
+    else:
+        model = Text2VideoVLLMScorer(model_name=scorer)
+
 
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
@@ -160,6 +176,7 @@ def f1_score(
     eval_type,
     text_scorer,
     video_scorer,
+    unli_config: dict = None,
 ):
     """
     Compute the F1 score for claim verification.
@@ -174,6 +191,7 @@ def f1_score(
         reference_videos_to_claims=reference_videos_to_claims,
         eval_type=eval_type,
         scorer=text_scorer,
+        unli_config=unli_config,
     )
 
     if eval_type == "collection":
@@ -181,6 +199,7 @@ def f1_score(
             predicted_claims=predicted_claims,
             predicted_contexts=predicted_contexts,
             scorer=video_scorer,
+            unli_config=unli_config,
         )
     
     merged_scores = []
