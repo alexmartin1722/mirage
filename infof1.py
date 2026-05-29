@@ -113,6 +113,18 @@ def parse_args():
         type=str,
         default='/exp/amartin/models/LLMs',
     )
+    parser.add_argument(
+        '--model_path',
+        type=str,
+        default=None,
+        help='Path to the model for CLUE'
+    )
+    parser.add_argument(
+        '--lora_path',
+        type=str,
+        default=None,
+        help='Path to the lora for CLUE'
+    )
     args = parser.parse_args()
     return args
 
@@ -182,6 +194,16 @@ def main():
     elif args.model_name == 'qwen_7b':
         text_verifier = 'Qwen/Qwen2.5-7B-Instruct'
         video_verifier = 'Qwen/Qwen2.5-VL-7B-Instruct'
+    elif args.model_name == 'qwen_3_5':
+        text_verifier = 'Qwen/Qwen3.5-9B'
+        video_verifier = 'Qwen/Qwen3.5-9B'
+    elif args.model_name.lower() == 'clue':
+        text_verifier = 'CLUE'
+        video_verifier = 'CLUE'
+        unli_config = {
+            "model_path": args.model_path,
+            "lora_path": args.lora_path,
+        }
     else:
         text_verifier = 'Qwen/Qwen2.5-3B-Instruct'
         video_verifier = 'Qwen/Qwen2.5-VL-3B-Instruct'

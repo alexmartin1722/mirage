@@ -8,7 +8,7 @@ from mirage.prompts import (
 
 from mirage.models import (
     Text2TextHfScorer, Text2TextVLLMScorer,
-    Text2VideoVLLMScorer, Text2VideoHfScorer
+    Text2VideoVLLMScorer, Text2VideoHfScorer, CLUEScorer, Qwen3_5_Text2VideoScorer, Qwen3_5_Text2TextScorer
 )
 
 from mirage.scoring_functions import (
@@ -28,6 +28,7 @@ def judge_inference_llm(
     scorer: str,
     system_prompt: str = CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
     user_prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+    unli_config: dict = None,
 ) -> List[Dict[str,Any]]:
     """
     Performs all inferences where LLM inference is needed. 
@@ -39,7 +40,13 @@ def judge_inference_llm(
     # TODO: describe args and return value
     """
 
-    model = Text2TextVLLMScorer(model_name=scorer)
+    if scorer == 'CLUE':
+        unli_config['modality'] = "text"
+        model = CLUEScorer(unli_config=unli_config)
+    elif 'Qwen3.5' in scorer or 'Qwen3.6' in scorer:
+        model = Qwen3_5_Text2TextScorer(model_name=scorer)
+    else:
+        model = Text2TextVLLMScorer(model_name=scorer)
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
         pred_context = predicted_contexts[i]
@@ -76,12 +83,19 @@ def judge_inference_vlm(
     scorer: str,
     system_prompt: str = CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT,
     user_prompt: str = CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
-    collection_type: str = "single_source"
+    collection_type: str = "single_source",
+    unli_config: dict = None,
 ):
     """
    Performs all inferences where VLM inference is needed. 
     """
-    model = Text2VideoVLLMScorer(model_name=scorer)
+    if scorer == 'CLUE':
+        unli_config['modality'] = "video"
+        model = CLUEScorer(unli_config=unli_config)
+    elif 'Qwen3.5' in scorer or 'Qwen3.6' in scorer:
+        model = Qwen3_5_Text2VideoScorer(model_name=scorer)
+    else:
+        model = Text2VideoVLLMScorer(model_name=scorer)
 
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
@@ -112,6 +126,7 @@ def f1_score(
     video_scorer: str = "Qwen/Qwen2.5-VL-7B-Instruct",
     user_prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
     system_prompt: str = CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
+    unli_config: dict = None,
 ) -> Dict[str, float]:
     """
     Compute the info f1 score
@@ -127,6 +142,7 @@ def f1_score(
         scorer=text_scorer,
         system_prompt=system_prompt,
         user_prompt=user_prompt,
+        unli_config=unli_config,
     )
 
     # only need to service VLM inference if eval_type is "collection"
@@ -138,6 +154,7 @@ def f1_score(
             scorer=video_scorer,
             system_prompt=CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT,
             user_prompt=CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
+            unli_config=unli_config,
         )
 
     # merge the two judged outputs
