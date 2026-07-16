@@ -1,7 +1,7 @@
 # MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation
 
 <div align="center">
-<a href="" target="_blank"><img src=https://img.shields.io/badge/arXiv-b5212f.svg?logo=arxiv></a>
+<a href="https://arxiv.org/abs/2510.24870" target="_blank"><img src=https://img.shields.io/badge/arXiv-2510.24870-b5212f.svg?logo=arxiv></a>
 <!-- <a href="" target="_blank"><img src=https://img.shields.io/badge/HuggingFace-Evaluate-FF6D00?logo=huggingface></a> -->
 </div>
 
@@ -52,9 +52,9 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
 |---------|--------|------------|---------|
 | **Generic** | Any RAG system | Reference | `infof1.py` / `citef1.py` |
 | **[WikiVideo](https://github.com/alexmartin1722/wikivideo)** | Video RAG | Reference, Collection | `infof1_wikivideo.py` / `citef1_wikivideo.py` |
-| **MAGMaR** (WikiVideo-25) | Video RAG (multi-video) | Reference, Collection | `infof1_magmar.py` / `citef1_magmar.py` |
+| **[MAGMaR](https://nlp.jhu.edu/magmar/)** (WikiVideo-25) | Video RAG (multi-video) | Reference, Collection | `infof1_magmar.py` / `citef1_magmar.py` |
 | **MicroVent** | Video RAG (chunk-based) | Reference, Collection | `infof1_microvent.py` / `citef1_microvent.py` |
-| **[RAGTIME](https://github.com/EricYangIIT/RAGTIME)** | Text RAG | Reference | `infof1_ragtime.py` / `citef1_ragtime.py` |
+| **[RAGTIME](https://trec-ragtime.github.io/)** | Text RAG | Reference | `infof1_ragtime.py` / `citef1_ragtime.py` |
 
 ## Installation
 
@@ -454,7 +454,7 @@ python infof1_microvent.py \
 
 <details><summary><b>Data Prep</b></summary>
 
-[RAGTIME](https://github.com/EricYangIIT/RAGTIME) is a text RAG benchmark. RAGTIME data must first be converted to MiRAGE format using the provided conversion scripts:
+[RAGTIME](https://trec-ragtime.github.io/) is a text RAG benchmark. RAGTIME data must first be converted to MiRAGE format using the provided conversion scripts:
 
 ```bash
 # Convert raw RAGTIME data (nuggets + run files + topics) to MiRAGE format:
@@ -734,7 +734,16 @@ python infof1.py --max_claims 10 ...
 ## Citation
 If you find MiRAGE useful in your research, please consider citing the following paper:
 
-```
+```bibtex
+@misc{martin2026seeingmirageevaluatingmultimodal,
+      title={Seeing Through the MiRAGE: Evaluating Multimodal Retrieval Augmented Generation}, 
+      author={Alexander Martin and William Walden and Reno Kriz and Dengjia Zhang and Kate Sanders and Eugene Yang and Chihsheng Jin and Benjamin Van Durme},
+      year={2026},
+      eprint={2510.24870},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2510.24870}, 
+}
 ```
 
 ## Contact
