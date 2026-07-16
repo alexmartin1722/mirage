@@ -215,4 +215,4 @@ dependencies:
       - xgrammar==0.1.21
       - xxhash==3.5.0
       - yarl==1.20.1
-prefix: /exp/amartin/.conda/envs/video_rag_eval
+prefix: /path/to/your/conda/envs/video_rag_eval

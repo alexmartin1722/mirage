@@ -1,0 +1,10 @@
+{
+    "eval_type": "reference",
+    "prediction": "/path/to/magmar_predictions.json",
+    "reference": "data/MAGMaR26/magmar_reference.json",
+    "output_dir": "outputs/magmar",
+    "model_name": "api",
+    "api_base": "http://localhost:8000/v1",
+    "api_model": "Qwen/Qwen2.5-7B-Instruct",
+    "deduplicate_claims": "none"
+}

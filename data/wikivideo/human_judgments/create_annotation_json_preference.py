@@ -29,7 +29,7 @@ def parse_args():
     parser.add_argument(
         "--output_dir",
         type=str,
-        default='/home/hltcoe/amartin/report_gen/modality-agnostic-eval/wikivideo/human_judgments'
+        default='data/wikivideo/human_judgments'
     )
     args = parser.parse_args()
     return args

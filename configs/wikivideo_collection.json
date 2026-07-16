@@ -1,0 +1,9 @@
+{
+    "eval_type": "collection",
+    "prediction": "data/wikivideo/model_preds/qwen3_llm_only_relevant_citations.json",
+    "reference": "data/wikivideo/human_eval_subset.json",
+    "video_dir": "/path/to/wikivideo/all_videos",
+    "output_dir": "outputs/wikivideo",
+    "model_name": "qwen_7b",
+    "deduplicate_claims": "none"
+}

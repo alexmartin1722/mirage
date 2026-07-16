@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirage-eval"
+version = "1.0.0"
+description = "MiRAGE — Multimodal Retrieval-Augmented Generation Evaluation"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0",
+    "datasets>=2.0",
+    "evaluate>=0.4",
+    "scipy>=1.10",
+    "scikit-learn>=1.0",
+    "tqdm>=4.60",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+video = [
+    "qwen-vl-utils[decord]>=0.0.8",
+    "qwen-omni-utils>=0.0.8",
+]
+vllm = [
+    "vllm>=0.6",
+    "peft>=0.10",
+    "transformers>=4.40",
+    "torch>=2.0",
+]
+clue = [
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+]
+dev = [
+    "pytest>=7.0",
+]
+all = ["mirage-eval[video,vllm,clue,dev]"]
+
+[tool.setuptools.packages.find]
+include = ["mirage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

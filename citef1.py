@@ -1,47 +1,59 @@
+"""Generic CiteF1 driver.
+
+Source-agnostic: works with any predicted text + claims + citations and
+reference text + claims.  No video/audio/document assumptions — just
+text-based reference evaluation using an LLM scorer.
+
+Prediction format (JSON, keyed by instance ID):
+{
+  "<id>": {
+    "prediction": "generated text ...",
+    "sentences": ["sent 1", "sent 2"],
+    "claims": [["claim 1a", "claim 1b"], ["claim 2a"]],
+    "citations": [["source_id_1"], ["source_id_2"]]
+  }
+}
+
+Reference format (JSON, keyed by instance ID):
+{
+  "<id>": {
+    "article": "reference text ...",
+    "claims": {
+      "ref claim 1": {"sources": ["source_id_1"]},
+      "ref claim 2": {"sources": ["source_id_2", "source_id_3"]}
+    }
+  }
+}
+"""
+
 import os
 import json
 import argparse
-from typing import List, Dict, Any, Tuple
+import logging
 
 import datasets
 import evaluate
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from mirage.metrics.citef1 import f1_score
+from mirage.dedup import (
+    deduplicate_claims_exact, deduplicate_claims_semantic,
+    deduplicate_claim_dict_exact, deduplicate_claim_dict_semantic,
+    create_text_scorer,
+)
+from mirage.driver_common import (
+    resolve_model_config, add_common_args, parse_args_with_config,
+    extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
+)
 
-
-# DECORD_EOF_RETRY_MAX=10240
-# TODO: this is a temp fix, should figure out better solution if possible 
-os.environ["DECORD_EOF_RETRY_MAX"] = "20480"
-import logging 
 logger = logging.getLogger(__name__)
 
-#TODO: write the descriptions and kwargs for the metric 
-_DESCRIPTION = """\
-Info F1 Metric 
-"""
-
-_KWARGS_DESCRIPTION = """
-Info F1 Metrics
-
-
-Args:
-    
-
-Returns:
-    
-"""
-
-_CITATION = """\
-
-"""
 
 class CiteF1(evaluate.Metric):
     def _info(self):
         return evaluate.MetricInfo(
-            description=_DESCRIPTION,
-            citation=_CITATION,
-            inputs_description=_KWARGS_DESCRIPTION,
+            description="Cite F1 Metric",
+            citation="",
+            inputs_description="Cite F1 Metrics",
             features=[
                 datasets.Features(
                     {
@@ -51,26 +63,24 @@ class CiteF1(evaluate.Metric):
                 )
             ],
             codebase_urls=[""],
-            reference_urls=[
-                "",
-                "",
-            ],
+            reference_urls=["", ""],
         )
-    
+
     def _compute(
-        self, 
+        self,
         predictions,
         references,
         pred_claims_to_videos,
         pred_videos_to_sentences,
         ref_claims_to_videos,
         ref_videos_to_claims,
-        eval_type: str = 'reference',
-        text_scorer: str = "Qwen/Qwen2.5-7B-Instruct",
-        video_scorer: str = "Qwen/Qwen2.5-VL-7B-Instruct",
+        eval_type='reference',
+        text_scorer="Qwen/Qwen2.5-7B-Instruct",
+        api_config=None,
+        unli_config=None,
+        return_all_judgments=False,
     ):
-        
-        score = f1_score(
+        return f1_score(
             predicted_contexts=predictions,
             predicted_claims=pred_claims_to_videos,
             predicted_videos_to_sentences=pred_videos_to_sentences,
@@ -79,129 +89,137 @@ class CiteF1(evaluate.Metric):
             reference_videos_to_claims=ref_videos_to_claims,
             eval_type=eval_type,
             text_scorer=text_scorer,
-            video_scorer=video_scorer,
+            video_scorer=text_scorer,
+            api_config=api_config,
+            unli_config=unli_config,
+            return_all_judgments=return_all_judgments,
         )
-        
-        return score
-        
-        
-    
+
+
+def _load_ref_claims(ref_instance):
+    """Extract claim->sources and source->claims mappings from a reference entry.
+
+    Accepts two reference claim formats:
+      1. Dict: {"claim": {"sources": [...]}} or {"claim": {"supporting_videos": [...]}}
+      2. List: ["claim1", "claim2"] (no source mapping — citation recall is skipped)
+    """
+    raw = ref_instance.get('claims', ref_instance.get('claims_to_supporting_videos', {}))
+    claims_to_sources = {}
+    sources_to_claims = {}
+
+    if isinstance(raw, list):
+        for claim in raw:
+            claims_to_sources[claim] = []
+        return claims_to_sources, sources_to_claims
+
+    for claim, meta in raw.items():
+        if isinstance(meta, dict):
+            sources = meta.get('sources', meta.get('supporting_videos', []))
+        elif isinstance(meta, list):
+            sources = meta
+        else:
+            sources = []
+        if not sources:
+            continue
+        claims_to_sources[claim] = sources
+        for src in sources:
+            if src not in sources_to_claims:
+                sources_to_claims[src] = []
+            if claim not in sources_to_claims[src]:
+                sources_to_claims[src].append(claim)
+
+    return claims_to_sources, sources_to_claims
+
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Info F1 Metric")
-    parser.add_argument(
-        '--prediction',
-        type=str,
-        default='data/wikivideo/model_preds/qwen3_llm_only_relevant_citations.json',
-        help='Path to the prediction file'
+    parser = argparse.ArgumentParser(
+        description="CiteF1 — generic, source-agnostic evaluation. "
+                    "Works with any text-based predictions and references.",
     )
-    parser.add_argument(
-        '--eval_type',
-        choices=['reference', 'collection'],
-        default='reference',
-        help='Type of evaluation to perform. \
-            Reference evaluates precision against the reference text. \
-            Collection evaluates precision against the video collection.'
-    )
-    parser.add_argument(
-        '--reference',
-        type=str,
-        default='data/wikivideo/human_eval_subset.json',
-        help='Path to the reference file'
-    )
-    parser.add_argument(
-        '--video_dir',
-        type=str,
-        default='/exp/amartin/wikivideo/all_videos',
-        help='Path to the videos'
-    )
-    parser.add_argument(
-        '--output_dir',
-        type=str,
-        default='data/wikivideo/model_preds/metric_outputs',
-    )
-    parser.add_argument(
-        '--model_name',
-        type=str,
-        default='qwen_7b',
-    )
-    parser.add_argument(
-        '--cache_dir',
-        type=str,
-        default='/exp/amartin/models/LLMs',
-    )
-    args = parser.parse_args()
+    add_common_args(parser, model_name_default="qwen_7b")
+    parser.add_argument('--prediction', type=str, required=True,
+                        help='Path to the prediction JSON')
+    parser.add_argument('--reference', type=str, required=True,
+                        help='Path to the reference JSON')
+    parser.add_argument('--output_dir', type=str, default='outputs')
+    args = parse_args_with_config(parser)
     os.makedirs(args.output_dir, exist_ok=True)
     return args
 
+
 def main():
+    logging.basicConfig(level=logging.INFO)
     args = parse_args()
 
-    prediction_data = json.load(open(args.prediction))
-    reference_data = json.load(open(args.reference))
+    with open(args.prediction) as f:
+        prediction_data = json.load(f)
+    with open(args.reference) as f:
+        reference_data = json.load(f)
 
-    """
-    mappings needed:
-        (1) reference claims and videos that could support that claim 
-        (2) reference videos to the claims they support
-        (2) videos cited in the prediction and the sentences that cite them
-        (3) predicted claims and the videos that support them 
-    """
-    # mapping 1: reference claims to supporting videos
-    ref_claims_to_videos = {} # {'topic': {'claim1': [video1, video2], 'claim2': [video3, video4]}}
-    ref_videos_to_claims = {} # {'topic': {'video1': [claim1, claim2], 'video2': [claim3, claim4]}}
-    for topic in reference_data:
-        if not topic in ref_claims_to_videos:
-            ref_claims_to_videos[topic] = {}
-        if not topic in ref_videos_to_claims:
-            ref_videos_to_claims[topic] = {}
-        claim_to_supporting_videos = reference_data[topic]['claims_to_supporting_videos']
-        
-        for claim in claim_to_supporting_videos:
-            supporting_videos = claim_to_supporting_videos[claim]['supporting_videos']
-            if len(supporting_videos) > 0:
-                path_to_videos = [os.path.join(args.video_dir, vid +'.mp4') for vid in supporting_videos]
-                ref_claims_to_videos[topic][claim] = path_to_videos
+    text_verifier, _, api_config, unli_config = resolve_model_config(args)
 
-                for vid in supporting_videos:
-                    video_name = os.path.join(args.video_dir, vid +'.mp4')
-                    if video_name not in ref_videos_to_claims[topic]:
-                        ref_videos_to_claims[topic][video_name] = []
-                    if claim not in ref_videos_to_claims[topic][video_name]:
-                        ref_videos_to_claims[topic][video_name].append(claim)
+    dedup_scorer = None
+    if args.deduplicate_claims == 'semantic':
+        dedup_scorer = create_text_scorer(text_verifier, api_config=api_config, unli_config=unli_config)
 
-    # mapping 2: videos cited in the prediction and the sentences that cite them
-    # mapping 3: predicted claims and the videos that support them
-    pred_videos_to_sentences = {} # {'topic': {'video1': [sentence1, sentence2], 'video2': [sentence3, sentence4]}}
-    pred_claims_to_videos = {} # {'topic': {'claim1': [video1, video2], 'claim2': [video3, video4]}}
-    for topic in prediction_data:
-        if not topic in pred_videos_to_sentences:
-            pred_videos_to_sentences[topic] = {}
-        if not topic in pred_claims_to_videos:
-            pred_claims_to_videos[topic] = {}
-        
-        claims = prediction_data[topic]['claims']
-        citations = prediction_data[topic]['citations']
-        sentences = prediction_data[topic]['sentences']
+    ref_claims_to_sources = {}
+    ref_sources_to_claims = {}
+    for instance in reference_data:
+        c2s, s2c = _load_ref_claims(reference_data[instance])
+        ref_claims_to_sources[instance] = c2s
+        ref_sources_to_claims[instance] = s2c
 
+    pred_sources_to_sentences = {}
+    pred_claims_to_sources = {}
+    dedup_report = {}
+
+    for instance in prediction_data:
+        if instance not in reference_data:
+            logger.warning("Instance '%s' not in reference, skipping", instance)
+            continue
+
+        pred_sources_to_sentences[instance] = {}
+        pred_claims_to_sources[instance] = {}
+
+        claims = prediction_data[instance]['claims']
+        citations = prediction_data[instance]['citations']
+        sentences = prediction_data[instance]['sentences']
+
+        all_claim_instances = []
         for i, sentence in enumerate(sentences):
             sentence_claims = claims[i]
             sentence_citations = citations[i]
-            # mapping 2
             for citation in sentence_citations:
-                if citation not in pred_videos_to_sentences[topic]:
-                    pred_videos_to_sentences[topic][citation] = []
-                pred_videos_to_sentences[topic][citation].append(sentence)
-            # mapping 3
+                if citation not in pred_sources_to_sentences[instance]:
+                    pred_sources_to_sentences[instance][citation] = []
+                pred_sources_to_sentences[instance][citation].append(sentence)
             for claim in sentence_claims:
-                if claim not in pred_claims_to_videos[topic]:
-                    pred_claims_to_videos[topic][claim] = []
+                if isinstance(claim, dict):
+                    claim = claim.get('claim', '')
+                all_claim_instances.append(claim)
+                if args.deduplicate_claims != 'none' and claim in pred_claims_to_sources[instance]:
+                    continue
+                if claim not in pred_claims_to_sources[instance]:
+                    pred_claims_to_sources[instance][claim] = []
                 for citation in sentence_citations:
-                    if citation not in pred_claims_to_videos[topic][claim]:
-                        pred_claims_to_videos[topic][claim].append(citation)
+                    if citation not in pred_claims_to_sources[instance][claim]:
+                        pred_claims_to_sources[instance][claim].append(citation)
 
+        before_semantic_keys = list(pred_claims_to_sources[instance].keys())
+        if args.deduplicate_claims == 'semantic':
+            if dedup_scorer is None:
+                logger.warning("Semantic dedup requested for '%s' but scorer is None, skipping", instance)
+            else:
+                pred_claims_to_sources[instance] = deduplicate_claim_dict_semantic(
+                    pred_claims_to_sources[instance], dedup_scorer
+                )
 
-    # load the metric
+        if args.deduplicate_claims != 'none':
+            dedup_report[instance] = build_dedup_report_entry(
+                args.deduplicate_claims, all_claim_instances,
+                pred_claims_to_sources[instance], before_semantic_keys,
+            )
+
     predictions_inputs = {
         "predictions": [],
         "references": [],
@@ -211,31 +229,17 @@ def main():
         "ref_videos_to_claims": [],
         "topics": [],
     }
-    for topic in prediction_data:
-        instance_pred_videos_to_sentences = pred_videos_to_sentences[topic]
-        instance_pred_claims_to_videos = pred_claims_to_videos[topic]
-        instance_ref_claims_to_videos = ref_claims_to_videos[topic]
-        instance_ref_videos_to_claims = ref_videos_to_claims[topic]
-        prediction = prediction_data[topic]['prediction']
-        reference = reference_data[topic]['article']
-        predictions_inputs['predictions'].append(prediction)
-        predictions_inputs['references'].append(reference)
-        predictions_inputs['pred_claims_to_videos'].append(instance_pred_claims_to_videos)
-        predictions_inputs['pred_videos_to_sentences'].append(instance_pred_videos_to_sentences)
-        predictions_inputs['ref_claims_to_videos'].append(instance_ref_claims_to_videos)
-        predictions_inputs['ref_videos_to_claims'].append(instance_ref_videos_to_claims)
-        predictions_inputs['topics'].append(topic)
-    
-    if args.model_name == 'qwen_72b':
-        text_verifier = 'Qwen/Qwen2.5-72B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-72B-Instruct'
-    elif args.model_name == 'qwen_7b':
-        text_verifier = 'Qwen/Qwen2.5-7B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-7B-Instruct'
-    else:
-        text_verifier = 'Qwen/Qwen2.5-3B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-3B-Instruct'
-    
+    for instance in prediction_data:
+        if instance not in reference_data:
+            continue
+        predictions_inputs['predictions'].append(prediction_data[instance]['prediction'])
+        predictions_inputs['references'].append(reference_data[instance]['article'])
+        predictions_inputs['pred_claims_to_videos'].append(pred_claims_to_sources[instance])
+        predictions_inputs['pred_videos_to_sentences'].append(pred_sources_to_sentences[instance])
+        predictions_inputs['ref_claims_to_videos'].append(ref_claims_to_sources[instance])
+        predictions_inputs['ref_videos_to_claims'].append(ref_sources_to_claims[instance])
+        predictions_inputs['topics'].append(instance)
+
     citef1 = CiteF1()
     scores = citef1.compute(
         predictions=predictions_inputs['predictions'],
@@ -244,27 +248,22 @@ def main():
         pred_videos_to_sentences=predictions_inputs['pred_videos_to_sentences'],
         ref_claims_to_videos=predictions_inputs['ref_claims_to_videos'],
         ref_videos_to_claims=predictions_inputs['ref_videos_to_claims'],
-        eval_type=args.eval_type,
+        eval_type="reference",
         text_scorer=text_verifier,
-        video_scorer=video_verifier,
+        api_config=api_config,
+        unli_config=unli_config,
+        return_all_judgments=args.dump_claim_verdicts,
     )
 
-    # print(f"Scores: {scores}")
-    # map scores back to the topics they correspond to and write them to the output 
-    output_scores = {}
-    for i, topic in enumerate(predictions_inputs['topics']):
-        output_scores[topic] = scores[i]
+    output_scores, claim_verdicts = extract_scores_and_verdicts(
+        scores, predictions_inputs['topics'], args.dump_claim_verdicts,
+    )
+    write_outputs(
+        args.output_dir, args.prediction, "reference", args.model_name,
+        "cite_f1_scores", output_scores, claim_verdicts, dedup_report,
+        extra_flags={"deduplicate_claims": args.deduplicate_claims},
+    )
 
-    output_file_name = args.prediction.split('/')[-1].replace('.json', f'_{args.eval_type}_cite_f1_scores')
-    output_file_name = output_file_name + f"_{args.model_name.replace('/', '-')}.json"
-    os.makedirs(args.output_dir, exist_ok=True)
-    with open(os.path.join(args.output_dir, output_file_name), 'w') as f:
-        json.dump(output_scores, f, indent=4)
-    print(f"wrote to {os.path.join(args.output_dir, output_file_name)}")
 
-    
 if __name__ == "__main__":
     main()
-        
-        
-

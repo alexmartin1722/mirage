@@ -1,0 +1,9 @@
+{
+    "eval_type": "collection",
+    "prediction": "/path/to/magmar_predictions.json",
+    "reference": "data/MAGMaR26/magmar_reference.json",
+    "video_dir": "/path/to/magmar/videos",
+    "output_dir": "outputs/magmar",
+    "model_name": "qwen_7b",
+    "deduplicate_claims": "none"
+}

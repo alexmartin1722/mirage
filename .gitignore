@@ -3,6 +3,11 @@ wikivideo/model_preds/tmp_preds/
 wikivideo/model_preds/old_preds/
 wikivideo/model_preds/no_claims/
 tmp/
+logs/
+outputs/
+.claude/
+_tmp/
+.scripts_internal/
 
 
 # Byte-compiled / optimized / DLL files

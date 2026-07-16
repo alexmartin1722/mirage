@@ -1,0 +1,2230 @@
+{
+  "1001": {
+    "prediction": "# Geoffrey Hinton's AI Warnings: A Student-Friendly Report\n\n## Who is Geoffrey Hinton? Geoffrey Hinton is often called the \"Godfather of Artificial Intelligence\" or the \"Father of Deep Learning. \" Think of him as one of the founding fathers who helped create the foundation for modern AI technology. His work in the 1980s and 2010s on neural networks (computer systems that mimic how the human brain works) laid the groundwork for today's AI systems like ChatGPT. Hinton worked at Google for over a decade, helping develop their AI systems. He's won the Turing Award (often called the \"Nobel Prize of Computer Science\") and has been instrumental in creating the AI revolution we're experiencing today. ## Why Did He Leave Google? In May 2023, Hinton made headlines by resigning from his position at Google. He explained that he left specifically so he could speak freely about the dangers of",
+    "sentences": [
+      "# Geoffrey Hinton's AI Warnings: A Student-Friendly Report\n\n## Who is Geoffrey Hinton?",
+      "Geoffrey Hinton is often called the \"Godfather of Artificial Intelligence\" or the \"Father of Deep Learning.",
+      "\" Think of him as one of the founding fathers who helped create the foundation for modern AI technology.",
+      "His work in the 1980s and 2010s on neural networks (computer systems that mimic how the human brain works) laid the groundwork for today's AI systems like ChatGPT.",
+      "Hinton worked at Google for over a decade, helping develop their AI systems.",
+      "He's won the Turing Award (often called the \"Nobel Prize of Computer Science\") and has been instrumental in creating the AI revolution we're experiencing today.",
+      "## Why Did He Leave Google?",
+      "In May 2023, Hinton made headlines by resigning from his position at Google.",
+      "He explained that he left specifically so he could speak freely about the dangers of"
+    ],
+    "claims": [
+      [
+        "# Geoffrey Hinton's AI Warnings: A Student-Friendly Report\n\n## Who is Geoffrey Hinton?"
+      ],
+      [
+        "Geoffrey Hinton is often called the \"Godfather of Artificial Intelligence\" or the \"Father of Deep Learning."
+      ],
+      [
+        "\" Think of him as one of the founding fathers who helped create the foundation for modern AI technology."
+      ],
+      [
+        "His work in the 1980s and 2010s on neural networks (computer systems that mimic how the human brain works) laid the groundwork for today's AI systems like ChatGPT."
+      ],
+      [
+        "Hinton worked at Google for over a decade, helping develop their AI systems."
+      ],
+      [
+        "He's won the Turing Award (often called the \"Nobel Prize of Computer Science\") and has been instrumental in creating the AI revolution we're experiencing today."
+      ],
+      [
+        "## Why Did He Leave Google?"
+      ],
+      [
+        "In May 2023, Hinton made headlines by resigning from his position at Google."
+      ],
+      [
+        "He explained that he left specifically so he could speak freely about the dangers of"
+      ]
+    ],
+    "citations": [
+      [
+        "a6ed9ce3-3cb2-40dd-ac99-0b4a39fcef62_449541887",
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "c8d39ea5-a01c-4b67-9ce7-d821a918ed21_385620303",
+        "28a083d6-e397-4b10-96c8-683ddd70ae01_452338678",
+        "cd27c1e4-ec00-41c0-81bf-3176233cae5a_691980698",
+        "a2940351-61e9-4f55-9118-295514128d46_641158369",
+        "eb6e9680-5cc8-46b5-a0c2-2e06e3f96f72_294478874",
+        "147c627f-5c19-4ec4-b0cc-8fa5e3a80531_1070001323",
+        "16928c84-8ff1-4e7d-b095-8a1e3650e3d6_507234292",
+        "347aa98a-ba79-4341-963b-fe558f633c81_366337301",
+        "f3ffe707-a5a1-4970-8a47-aa27ee5bc1ed_652611386"
+      ],
+      [
+        "a6ed9ce3-3cb2-40dd-ac99-0b4a39fcef62_449541887",
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "16928c84-8ff1-4e7d-b095-8a1e3650e3d6_507234292"
+      ],
+      [
+        "16928c84-8ff1-4e7d-b095-8a1e3650e3d6_507234292",
+        "b750ffe9-d48c-42b7-a9a6-3da19490f47f_985378058"
+      ],
+      [
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "b750ffe9-d48c-42b7-a9a6-3da19490f47f_985378058"
+      ],
+      [
+        "a6ed9ce3-3cb2-40dd-ac99-0b4a39fcef62_449541887",
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "28a083d6-e397-4b10-96c8-683ddd70ae01_452338678",
+        "cd27c1e4-ec00-41c0-81bf-3176233cae5a_691980698",
+        "eb6e9680-5cc8-46b5-a0c2-2e06e3f96f72_294478874",
+        "147c627f-5c19-4ec4-b0cc-8fa5e3a80531_1070001323",
+        "16928c84-8ff1-4e7d-b095-8a1e3650e3d6_507234292",
+        "347aa98a-ba79-4341-963b-fe558f633c81_366337301"
+      ],
+      [
+        "b750ffe9-d48c-42b7-a9a6-3da19490f47f_985378058"
+      ],
+      [
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "28a083d6-e397-4b10-96c8-683ddd70ae01_452338678"
+      ],
+      [
+        "a6ed9ce3-3cb2-40dd-ac99-0b4a39fcef62_449541887",
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "28a083d6-e397-4b10-96c8-683ddd70ae01_452338678",
+        "cd27c1e4-ec00-41c0-81bf-3176233cae5a_691980698",
+        "881cd22b-7cc4-4503-ae60-fd2897045c59_854981024"
+      ],
+      [
+        "042ce256-aaa2-4944-8725-7deb68b8b43f_125182681",
+        "28a083d6-e397-4b10-96c8-683ddd70ae01_452338678"
+      ]
+    ]
+  },
+  "1003": {
+    "prediction": "# Digital Nomad Lifestyle Report for a Russian IT Specialist\n\n## Introduction\n\nThe digital nomad lifestyle has gained significant traction, especially following the normalization of remote work during the pandemic. For Russian IT specialists considering this path for political reasons, understanding both the opportunities and challenges is crucial for making an informed decision. ## What is the Digital Nomad Lifestyle? Digital nomads are professionals who leverage technology to work remotely while traveling the world. This lifestyle combines the flexibility of remote work with the adventure of international travel. However, it's important to note that this lifestyle requires careful planning and setup to maintain productivity while on the move. ## Countries Supporting Digital Nomads\n\nSeveral countries have recognized the economic potential of digital nomads and introduced specific visa programs:\n\n- **Portugal** has emerged as particularly popular among American workers, offering good weather, affordable living, and a dedicated digital nomad visa. It was the top destination for American visa applications in 2023. - Other countries have also developed programs",
+    "sentences": [
+      "# Digital Nomad Lifestyle Report for a Russian IT Specialist\n\n## Introduction\n\nThe digital nomad lifestyle has gained significant traction, especially following the normalization of remote work during the pandemic.",
+      "For Russian IT specialists considering this path for political reasons, understanding both the opportunities and challenges is crucial for making an informed decision.",
+      "## What is the Digital Nomad Lifestyle?",
+      "Digital nomads are professionals who leverage technology to work remotely while traveling the world.",
+      "This lifestyle combines the flexibility of remote work with the adventure of international travel.",
+      "However, it's important to note that this lifestyle requires careful planning and setup to maintain productivity while on the move.",
+      "## Countries Supporting Digital Nomads\n\nSeveral countries have recognized the economic potential of digital nomads and introduced specific visa programs:\n\n- **Portugal** has emerged as particularly popular among American workers, offering good weather, affordable living, and a dedicated digital nomad visa.",
+      "It was the top destination for American visa applications in 2023.",
+      "- Other countries have also developed programs"
+    ],
+    "claims": [
+      [
+        "# Digital Nomad Lifestyle Report for a Russian IT Specialist\n\n## Introduction\n\nThe digital nomad lifestyle has gained significant traction, especially following the normalization of remote work during the pandemic."
+      ],
+      [
+        "For Russian IT specialists considering this path for political reasons, understanding both the opportunities and challenges is crucial for making an informed decision."
+      ],
+      [
+        "## What is the Digital Nomad Lifestyle?"
+      ],
+      [
+        "Digital nomads are professionals who leverage technology to work remotely while traveling the world."
+      ],
+      [
+        "This lifestyle combines the flexibility of remote work with the adventure of international travel."
+      ],
+      [
+        "However, it's important to note that this lifestyle requires careful planning and setup to maintain productivity while on the move."
+      ],
+      [
+        "## Countries Supporting Digital Nomads\n\nSeveral countries have recognized the economic potential of digital nomads and introduced specific visa programs:\n\n- **Portugal** has emerged as particularly popular among American workers, offering good weather, affordable living, and a dedicated digital nomad visa."
+      ],
+      [
+        "It was the top destination for American visa applications in 2023."
+      ],
+      [
+        "- Other countries have also developed programs"
+      ]
+    ],
+    "citations": [
+      [
+        "23980c8b-8970-4b9b-96ce-6f690a62ec45_787468909",
+        "e2e5695e-5664-4b13-9684-77a67f6d4397_888512071",
+        "a8b9aa53-6221-4e98-a04f-9c386dae114d_895636066",
+        "0b39d322-4e16-4627-8f77-014a5a933b64_141685399",
+        "9804ce7e-2be5-40d5-b674-08bade80b982_951059708"
+      ],
+      [
+        "d1e130e3-fccb-41cd-884a-33f077736f02_50522716",
+        "9804ce7e-2be5-40d5-b674-08bade80b982_951059708"
+      ],
+      [
+        "23980c8b-8970-4b9b-96ce-6f690a62ec45_787468909"
+      ],
+      [
+        "23980c8b-8970-4b9b-96ce-6f690a62ec45_787468909",
+        "e2e5695e-5664-4b13-9684-77a67f6d4397_888512071"
+      ],
+      [
+        "23980c8b-8970-4b9b-96ce-6f690a62ec45_787468909",
+        "e2e5695e-5664-4b13-9684-77a67f6d4397_888512071",
+        "0b39d322-4e16-4627-8f77-014a5a933b64_141685399"
+      ],
+      [
+        "23980c8b-8970-4b9b-96ce-6f690a62ec45_787468909"
+      ],
+      [
+        "0b39d322-4e16-4627-8f77-014a5a933b64_141685399",
+        "e68bdd63-21d5-48b4-95ca-fd6e13e536ea_170248301"
+      ],
+      [
+        "a7d27d37-430a-421c-970a-fc3f881154f1_701649944"
+      ],
+      [
+        "03a65bda-15ab-45ee-8824-f2c9b4fcc7aa_732202606"
+      ]
+    ]
+  },
+  "1005": {
+    "prediction": "# Digital Nomad Lifestyle Report\n\n## Introduction\nWith remote work becoming normalized post-pandemic, many people are choosing to travel while working from laptops, creating a growing digital nomad community. This report examines the digital nomad lifestyle, visa opportunities, challenges, and tools that support this modern work approach. ## What is the Digital Nomad Lifestyle? The digital nomad lifestyle represents a modern approach to work-life integration where professionals leverage remote work opportunities to travel and live in various locations globally. As companies increasingly recognize remote work as an effective model, this lifestyle has gained significant traction, particularly among millennials who seek flexibility, excitement, and adventure beyond traditional 9-5 office settings. Digital nomads are essentially \"Anywhere Workers\" who seamlessly incorporate both work and travel into their lifestyle. They typically have full-time remote positions that offer the flexibility to work from virtually anywhere in the world, allowing them to escape conventional office environments and experience different cultures while maintaining their careers. ## Countries Supporting Digital Nomads with",
+    "sentences": [
+      "# Digital Nomad Lifestyle Report\n\n## Introduction\nWith remote work becoming normalized post-pandemic, many people are choosing to travel while working from laptops, creating a growing digital nomad community.",
+      "This report examines the digital nomad lifestyle, visa opportunities, challenges, and tools that support this modern work approach.",
+      "## What is the Digital Nomad Lifestyle?",
+      "The digital nomad lifestyle represents a modern approach to work-life integration where professionals leverage remote work opportunities to travel and live in various locations globally.",
+      "As companies increasingly recognize remote work as an effective model, this lifestyle has gained significant traction, particularly among millennials who seek flexibility, excitement, and adventure beyond traditional 9-5 office settings.",
+      "Digital nomads are essentially \"Anywhere Workers\" who seamlessly incorporate both work and travel into their lifestyle.",
+      "They typically have full-time remote positions that offer the flexibility to work from virtually anywhere in the world, allowing them to escape conventional office environments and experience different cultures while maintaining their careers.",
+      "## Countries Supporting Digital Nomads with"
+    ],
+    "claims": [
+      [
+        "# Digital Nomad Lifestyle Report\n\n## Introduction\nWith remote work becoming normalized post-pandemic, many people are choosing to travel while working from laptops, creating a growing digital nomad community."
+      ],
+      [
+        "This report examines the digital nomad lifestyle, visa opportunities, challenges, and tools that support this modern work approach."
+      ],
+      [
+        "## What is the Digital Nomad Lifestyle?"
+      ],
+      [
+        "The digital nomad lifestyle represents a modern approach to work-life integration where professionals leverage remote work opportunities to travel and live in various locations globally."
+      ],
+      [
+        "As companies increasingly recognize remote work as an effective model, this lifestyle has gained significant traction, particularly among millennials who seek flexibility, excitement, and adventure beyond traditional 9-5 office settings."
+      ],
+      [
+        "Digital nomads are essentially \"Anywhere Workers\" who seamlessly incorporate both work and travel into their lifestyle."
+      ],
+      [
+        "They typically have full-time remote positions that offer the flexibility to work from virtually anywhere in the world, allowing them to escape conventional office environments and experience different cultures while maintaining their careers."
+      ],
+      [
+        "## Countries Supporting Digital Nomads with"
+      ]
+    ],
+    "citations": [
+      [
+        "4d223bb1-43b7-4c41-8842-6d0aaedda27a_165543857",
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462",
+        "d6326b30-5d72-4c6e-8a2c-7bcc09d1089b_361148253"
+      ],
+      [
+        "4d223bb1-43b7-4c41-8842-6d0aaedda27a_165543857",
+        "b3b0382a-c38c-4858-8b00-38e921fd7e35_817402441",
+        "68481cfe-cd12-4858-a950-e67fa9f2f958_920402130",
+        "c1307905-7195-466f-94f9-9ea7442d2c35_945613538",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462"
+      ],
+      [
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462",
+        "d6326b30-5d72-4c6e-8a2c-7bcc09d1089b_361148253"
+      ],
+      [
+        "4d223bb1-43b7-4c41-8842-6d0aaedda27a_165543857",
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462",
+        "d6326b30-5d72-4c6e-8a2c-7bcc09d1089b_361148253"
+      ],
+      [
+        "4d223bb1-43b7-4c41-8842-6d0aaedda27a_165543857",
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867",
+        "08fdb39e-0e42-430d-9f24-5553e27ff75f_126682210",
+        "76c573fd-5906-4055-ab41-73b378f2681c_539435344"
+      ],
+      [
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462"
+      ],
+      [
+        "9373c4f9-5388-4a4a-9152-a769737b5561_345385867"
+      ],
+      [
+        "b3b0382a-c38c-4858-8b00-38e921fd7e35_817402441",
+        "4d223bb1-43b7-4c41-8842-6d0aaedda27a_165543857",
+        "68481cfe-cd12-4858-a950-e67fa9f2f958_920402130",
+        "08fdb39e-0e42-430d-9f24-5553e27ff75f_126682210",
+        "d6326b30-5d72-4c6e-8a2c-7bcc09d1089b_361148253",
+        "4448c52d-aeb5-44e7-9a40-b7e3f9775889_757847462"
+      ]
+    ]
+  },
+  "1007": {
+    "prediction": "### Report on the Export Market of China's J-10 Fighter Jets\n\n#### Introduction\nThis report provides an overview of the export market for China's J-10 fighter jets, focusing on countries that have purchased or are considering purchasing the aircraft, feedback from buyers, and commentary from media and analysts regarding the jet's performance and capabilities. #### Countries Purchasing or Considering the J-10\n1. **Pakistan**: Pakistan is one of the most notable operators of the J-10, specifically the J-10CE variant. The country has acquired a significant number of these jets, with reports indicating that they have been actively used in the Pakistani Air Force. The acquisition is part of Pakistan's efforts to modernize its air force amid regional security concerns. 2. **Myanmar**: Myanmar has also been reported to have purchased J-10 jets, although specific numbers and variants are less clear. The acquisition aligns with Myanmar's strategy to diversify its military hardware sources",
+    "sentences": [
+      "### Report on the Export Market of China's J-10 Fighter Jets\n\n#### Introduction\nThis report provides an overview of the export market for China's J-10 fighter jets, focusing on countries that have purchased or are considering purchasing the aircraft, feedback from buyers, and commentary from media and analysts regarding the jet's performance and capabilities.",
+      "#### Countries Purchasing or Considering the J-10\n1.",
+      "**Pakistan**: Pakistan is one of the most notable operators of the J-10, specifically the J-10CE variant.",
+      "The country has acquired a significant number of these jets, with reports indicating that they have been actively used in the Pakistani Air Force.",
+      "The acquisition is part of Pakistan's efforts to modernize its air force amid regional security concerns.",
+      "2.",
+      "**Myanmar**: Myanmar has also been reported to have purchased J-10 jets, although specific numbers and variants are less clear.",
+      "The acquisition aligns with Myanmar's strategy to diversify its military hardware sources"
+    ],
+    "claims": [
+      [
+        "### Report on the Export Market of China's J-10 Fighter Jets\n\n#### Introduction\nThis report provides an overview of the export market for China's J-10 fighter jets, focusing on countries that have purchased or are considering purchasing the aircraft, feedback from buyers, and commentary from media and analysts regarding the jet's performance and capabilities."
+      ],
+      [
+        "#### Countries Purchasing or Considering the J-10\n1."
+      ],
+      [
+        "**Pakistan**: Pakistan is one of the most notable operators of the J-10, specifically the J-10CE variant."
+      ],
+      [
+        "The country has acquired a significant number of these jets, with reports indicating that they have been actively used in the Pakistani Air Force."
+      ],
+      [
+        "The acquisition is part of Pakistan's efforts to modernize its air force amid regional security concerns."
+      ],
+      [
+        "2."
+      ],
+      [
+        "**Myanmar**: Myanmar has also been reported to have purchased J-10 jets, although specific numbers and variants are less clear."
+      ],
+      [
+        "The acquisition aligns with Myanmar's strategy to diversify its military hardware sources"
+      ]
+    ],
+    "citations": [
+      [
+        "467e182e-0585-4a85-b54a-09801d8bea14_484067037"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "adb6cf9f-7fe4-4023-9f10-658f680033f7_413714297"
+      ],
+      [
+        "9218abdb-72c5-4734-8797-e052d3804e0b_776711146"
+      ]
+    ]
+  },
+  "1009": {
+    "prediction": "### Comprehensive Report on Saharan Dust Storm Impact for San Antonio, TX\n\n#### Introduction\nAs a city planner in San Antonio, TX, understanding the potential impacts of Saharan dust storms is crucial for preparing effective mitigation strategies. This report synthesizes data from various sources to provide insights into how these dust storms have historically affected weather and air conditions in the Americas, identifies potential negative and positive impacts, highlights affected areas, and suggests appropriate preparations to mitigate contemporary Saharan dust storms. #### Historical Impact of Saharan Dust Storms in the Americas\n\n**Weather and Air Conditions:**\n- Saharan dust storms have been known to significantly affect weather patterns and air quality across the Americas. These events can lead to reduced visibility, altered temperature profiles, and increased particulate matter in the atmosphere (Document 15d8999d-2d0f-4e22-a82c-078ab058b6d0_9644502",
+    "sentences": [
+      "### Comprehensive Report on Saharan Dust Storm Impact for San Antonio, TX\n\n#### Introduction\nAs a city planner in San Antonio, TX, understanding the potential impacts of Saharan dust storms is crucial for preparing effective mitigation strategies.",
+      "This report synthesizes data from various sources to provide insights into how these dust storms have historically affected weather and air conditions in the Americas, identifies potential negative and positive impacts, highlights affected areas, and suggests appropriate preparations to mitigate contemporary Saharan dust storms.",
+      "#### Historical Impact of Saharan Dust Storms in the Americas\n\n**Weather and Air Conditions:**\n- Saharan dust storms have been known to significantly affect weather patterns and air quality across the Americas.",
+      "These events can lead to reduced visibility, altered temperature profiles, and increased particulate matter in the atmosphere (Document 15d8999d-2d0f-4e22-a82c-078ab058b6d0_9644502"
+    ],
+    "claims": [
+      [
+        "### Comprehensive Report on Saharan Dust Storm Impact for San Antonio, TX\n\n#### Introduction\nAs a city planner in San Antonio, TX, understanding the potential impacts of Saharan dust storms is crucial for preparing effective mitigation strategies."
+      ],
+      [
+        "This report synthesizes data from various sources to provide insights into how these dust storms have historically affected weather and air conditions in the Americas, identifies potential negative and positive impacts, highlights affected areas, and suggests appropriate preparations to mitigate contemporary Saharan dust storms."
+      ],
+      [
+        "#### Historical Impact of Saharan Dust Storms in the Americas\n\n**Weather and Air Conditions:**\n- Saharan dust storms have been known to significantly affect weather patterns and air quality across the Americas."
+      ],
+      [
+        "These events can lead to reduced visibility, altered temperature profiles, and increased particulate matter in the atmosphere (Document 15d8999d-2d0f-4e22-a82c-078ab058b6d0_9644502"
+      ]
+    ],
+    "citations": [
+      [
+        "96555080-0ee6-4d73-a9a7-4c7fe3530547_522551564"
+      ],
+      [
+        "96555080-0ee6-4d73-a9a7-4c7fe3530547_522551564",
+        "15d8999d-2d0f-4e22-a82c-078ab058b6d0_964450278"
+      ],
+      [
+        "96555080-0ee6-4d73-a9a7-4c7fe3530547_522551564",
+        "15d8999d-2d0f-4e22-a82c-078ab058b6d0_964450278"
+      ],
+      [
+        "4c155996-f867-42fd-8f40-08e1603501b7_271757457"
+      ]
+    ]
+  },
+  "1011": {
+    "prediction": "# Mohammed bin Salman and Saudi Arabia's Vision 2030: A Transformation for the Modern Era\n\n## Introduction\n\nSince Crown Prince Mohammed bin Salman (MBS) assumed power in 2017, Saudi Arabia has undergone a remarkable transformation that challenges long-held Western perceptions of the kingdom. Through his ambitious Vision 2030 initiative, MBS has launched comprehensive social and economic reforms that are reshaping Saudi society while positioning the nation for a post-oil future. This report examines these transformative changes and their implications for both Saudi citizens and international observers. ## Economic Diversification and Vision 2030\n\nAt the heart of Saudi Arabia's transformation lies Vision 2030, an ambitious plan to diversify the kingdom's economy beyond its traditional dependence on oil revenues. Crown Prince Mohammed bin Salman recognized that the nation's \"oil addiction\" was hindering development and threatening future prosperity. The vision encompasses a comprehensive strategy to build a vibrant society, a thriving economy",
+    "sentences": [
+      "# Mohammed bin Salman and Saudi Arabia's Vision 2030: A Transformation for the Modern Era\n\n## Introduction\n\nSince Crown Prince Mohammed bin Salman (MBS) assumed power in 2017, Saudi Arabia has undergone a remarkable transformation that challenges long-held Western perceptions of the kingdom.",
+      "Through his ambitious Vision 2030 initiative, MBS has launched comprehensive social and economic reforms that are reshaping Saudi society while positioning the nation for a post-oil future.",
+      "This report examines these transformative changes and their implications for both Saudi citizens and international observers.",
+      "## Economic Diversification and Vision 2030\n\nAt the heart of Saudi Arabia's transformation lies Vision 2030, an ambitious plan to diversify the kingdom's economy beyond its traditional dependence on oil revenues.",
+      "Crown Prince Mohammed bin Salman recognized that the nation's \"oil addiction\" was hindering development and threatening future prosperity.",
+      "The vision encompasses a comprehensive strategy to build a vibrant society, a thriving economy"
+    ],
+    "claims": [
+      [
+        "# Mohammed bin Salman and Saudi Arabia's Vision 2030: A Transformation for the Modern Era\n\n## Introduction\n\nSince Crown Prince Mohammed bin Salman (MBS) assumed power in 2017, Saudi Arabia has undergone a remarkable transformation that challenges long-held Western perceptions of the kingdom."
+      ],
+      [
+        "Through his ambitious Vision 2030 initiative, MBS has launched comprehensive social and economic reforms that are reshaping Saudi society while positioning the nation for a post-oil future."
+      ],
+      [
+        "This report examines these transformative changes and their implications for both Saudi citizens and international observers."
+      ],
+      [
+        "## Economic Diversification and Vision 2030\n\nAt the heart of Saudi Arabia's transformation lies Vision 2030, an ambitious plan to diversify the kingdom's economy beyond its traditional dependence on oil revenues."
+      ],
+      [
+        "Crown Prince Mohammed bin Salman recognized that the nation's \"oil addiction\" was hindering development and threatening future prosperity."
+      ],
+      [
+        "The vision encompasses a comprehensive strategy to build a vibrant society, a thriving economy"
+      ]
+    ],
+    "citations": [
+      [
+        "acfb0cea-fea6-41de-8259-b55498d43f7d_493804949",
+        "7e42d8da-c4fa-47f3-8617-4a8747e0a8ba_426323089",
+        "1a7c9748-7f1a-4cba-8998-412d503dbf40_873901940",
+        "a1ef125b-5c86-41ef-8d6e-8448cb5fdb22_290448859",
+        "e49f9128-b0f8-40c8-88d1-c2971932eab2_16833481",
+        "94a17499-4f6b-4cc6-ab9b-49cd63c59dba_115018207",
+        "a487d4e0-259d-40e8-9da8-e2879322e80e_912892410",
+        "34b0ff67-5a89-4e84-9fd8-70879a4b95fe_53119019",
+        "1667adcf-faae-489b-bf72-3f48e6d83d3a_158370430",
+        "a262b21b-c021-4e49-a892-d99892967f84_638821843"
+      ],
+      [
+        "acfb0cea-fea6-41de-8259-b55498d43f7d_493804949",
+        "7e42d8da-c4fa-47f3-8617-4a8747e0a8ba_426323089",
+        "a1ef125b-5c86-41ef-8d6e-8448cb5fdb22_290448859",
+        "1a7c9748-7f1a-4cba-8998-412d503dbf40_873901940",
+        "e49f9128-b0f8-40c8-88d1-c2971932eab2_16833481",
+        "94a17499-4f6b-4cc6-ab9b-49cd63c59dba_115018207",
+        "a487d4e0-259d-40e8-9da8-e2879322e80e_912892410",
+        "34b0ff67-5a89-4e84-9fd8-70879a4b95fe_53119019",
+        "1667adcf-faae-489b-bf72-3f48e6d83d3a_158370430",
+        "9d333eca-3204-402a-a29f-47f8d71b253b_230205988",
+        "a262b21b-c021-4e49-a892-d99892967f84_638821843"
+      ],
+      [
+        "acfb0cea-fea6-41de-8259-b55498d43f7d_493804949",
+        "1a7c9748-7f1a-4cba-8998-412d503dbf40_873901940",
+        "a1ef125b-5c86-41ef-8d6e-8448cb5fdb22_290448859",
+        "94a17499-4f6b-4cc6-ab9b-49cd63c59dba_115018207",
+        "a487d4e0-259d-40e8-9da8-e2879322e80e_912892410",
+        "34b0ff67-5a89-4e84-9fd8-70879a4b95fe_53119019",
+        "1667adcf-faae-489b-bf72-3f48e6d83d3a_158370430",
+        "9d333eca-3204-402a-a29f-47f8d71b253b_230205988"
+      ],
+      [
+        "acfb0cea-fea6-41de-8259-b55498d43f7d_493804949",
+        "e49f9128-b0f8-40c8-88d1-c2971932eab2_16833481",
+        "94a17499-4f6b-4cc6-ab9b-49cd63c59dba_115018207",
+        "a487d4e0-259d-40e8-9da8-e2879322e80e_912892410",
+        "34b0ff67-5a89-4e84-9fd8-70879a4b95fe_53119019",
+        "1667adcf-faae-489b-bf72-3f48e6d83d3a_158370430",
+        "a262b21b-c021-4e49-a892-d99892967f84_638821843"
+      ],
+      [
+        "a1ef125b-5c86-41ef-8d6e-8448cb5fdb22_290448859",
+        "e49f9128-b0f8-40c8-88d1-c2971932eab2_16833481"
+      ],
+      [
+        "acfb0cea-fea6-41de-8259-b55498d43f7d_493804949",
+        "7e42d8da-c4fa-47f3-8617-4a8747e0a8ba_426323089",
+        "1667adcf-faae-489b-bf72-3f48e6d83d3a_158370430"
+      ]
+    ]
+  },
+  "1013": {
+    "prediction": "# The Slow Food Movement: A Comprehensive Report\n\n## History and Background\n\nThe slow food movement emerged as a cultural and culinary response to the rise of fast food and industrialized agriculture. While the specific origins aren't detailed in the provided documents, the movement represents a philosophy that emphasizes local food production, traditional cooking methods, and sustainable agriculture practices. ## Core Tenets of the Movement\n\nBased on the context documents, the slow food movement encompasses several key principles:\n\n1. **Local and Traditional Cuisine**: Emphasis on authentic, regional cooking that reflects local culture and heritage\n2. **Sustainable Practices**: Reducing food waste and implementing environmentally conscious preparation methods\n3. **Quality Over Speed**: Prioritizing carefully prepared, fresh ingredients over quick service\n4. **Cultural Preservation**: Maintaining traditional food practices and techniques\n5. **Community Connection**: Supporting local producers and fostering community relationships through food\n\n## Global Manifestations\n\nThe movement has taken different forms across cultures:\n\n### Italy\nItaly",
+    "sentences": [
+      "# The Slow Food Movement: A Comprehensive Report\n\n## History and Background\n\nThe slow food movement emerged as a cultural and culinary response to the rise of fast food and industrialized agriculture.",
+      "While the specific origins aren't detailed in the provided documents, the movement represents a philosophy that emphasizes local food production, traditional cooking methods, and sustainable agriculture practices.",
+      "## Core Tenets of the Movement\n\nBased on the context documents, the slow food movement encompasses several key principles:\n\n1.",
+      "**Local and Traditional Cuisine**: Emphasis on authentic, regional cooking that reflects local culture and heritage\n2.",
+      "**Sustainable Practices**: Reducing food waste and implementing environmentally conscious preparation methods\n3.",
+      "**Quality Over Speed**: Prioritizing carefully prepared, fresh ingredients over quick service\n4.",
+      "**Cultural Preservation**: Maintaining traditional food practices and techniques\n5.",
+      "**Community Connection**: Supporting local producers and fostering community relationships through food\n\n## Global Manifestations\n\nThe movement has taken different forms across cultures:\n\n### Italy\nItaly"
+    ],
+    "claims": [
+      [
+        "# The Slow Food Movement: A Comprehensive Report\n\n## History and Background\n\nThe slow food movement emerged as a cultural and culinary response to the rise of fast food and industrialized agriculture."
+      ],
+      [
+        "While the specific origins aren't detailed in the provided documents, the movement represents a philosophy that emphasizes local food production, traditional cooking methods, and sustainable agriculture practices."
+      ],
+      [
+        "## Core Tenets of the Movement\n\nBased on the context documents, the slow food movement encompasses several key principles:\n\n1."
+      ],
+      [
+        "**Local and Traditional Cuisine**: Emphasis on authentic, regional cooking that reflects local culture and heritage\n2."
+      ],
+      [
+        "**Sustainable Practices**: Reducing food waste and implementing environmentally conscious preparation methods\n3."
+      ],
+      [
+        "**Quality Over Speed**: Prioritizing carefully prepared, fresh ingredients over quick service\n4."
+      ],
+      [
+        "**Cultural Preservation**: Maintaining traditional food practices and techniques\n5."
+      ],
+      [
+        "**Community Connection**: Supporting local producers and fostering community relationships through food\n\n## Global Manifestations\n\nThe movement has taken different forms across cultures:\n\n### Italy\nItaly"
+      ]
+    ],
+    "citations": [
+      [
+        "7075f668-8319-4f21-afea-9b76a3f847d2_341007616"
+      ],
+      [
+        "bb5ee390-e6fd-4ccd-b986-4f710b861f4d_225932071"
+      ],
+      [
+        "7075f668-8319-4f21-afea-9b76a3f847d2_341007616"
+      ],
+      [
+        "12f71d0d-8a71-46e5-9d7d-b45a8f75dbe2_296793947"
+      ],
+      [
+        "7075f668-8319-4f21-afea-9b76a3f847d2_341007616"
+      ],
+      [
+        "9fc611f4-3594-4e3e-9712-a4008e5543fc_318099010"
+      ],
+      [
+        "bb5ee390-e6fd-4ccd-b986-4f710b861f4d_225932071"
+      ],
+      [
+        "12f71d0d-8a71-46e5-9d7d-b45a8f75dbe2_296793947"
+      ]
+    ]
+  },
+  "1015": {
+    "prediction": "I don't know.",
+    "sentences": [
+      "I don't know."
+    ],
+    "claims": [
+      [
+        "I don't know."
+      ]
+    ],
+    "citations": [
+      [
+        "49c4d321-87e9-475e-89ec-368debf924ab_21179801"
+      ]
+    ]
+  },
+  "1017": {
+    "prediction": "# Disney Live Action Remakes: A Strategic Analysis Report\n\n## Executive Summary\n\nDisney's live action remakes of classic animated films represent a calculated business strategy that leverages nostalgia while attempting to modernize content for contemporary audiences. Over the past 5-10 years, Disney has systematically remade iconic properties including Cinderella (2015), The Jungle Book (2016), Beauty and the Beast (2017), Dumbo (2019), Aladdin (2019), The Lion King (2019), Mulan (2020), Pinocchio (2022), and The Little Mermaid (2023). This report examines the strategic motivations behind these remakes, their adaptation approaches, and audience reception. ## Strategic Motivations\n\n### Nostalgia-Driven Financial Strategy\n\nDisney's remake strategy fundamentally relies on nostalgia as a profit driver. The company recognizes that established intellectual properties (IP",
+    "sentences": [
+      "# Disney Live Action Remakes: A Strategic Analysis Report\n\n## Executive Summary\n\nDisney's live action remakes of classic animated films represent a calculated business strategy that leverages nostalgia while attempting to modernize content for contemporary audiences.",
+      "Over the past 5-10 years, Disney has systematically remade iconic properties including Cinderella (2015), The Jungle Book (2016), Beauty and the Beast (2017), Dumbo (2019), Aladdin (2019), The Lion King (2019), Mulan (2020), Pinocchio (2022), and The Little Mermaid (2023).",
+      "This report examines the strategic motivations behind these remakes, their adaptation approaches, and audience reception.",
+      "## Strategic Motivations\n\n### Nostalgia-Driven Financial Strategy\n\nDisney's remake strategy fundamentally relies on nostalgia as a profit driver.",
+      "The company recognizes that established intellectual properties (IP"
+    ],
+    "claims": [
+      [
+        "# Disney Live Action Remakes: A Strategic Analysis Report\n\n## Executive Summary\n\nDisney's live action remakes of classic animated films represent a calculated business strategy that leverages nostalgia while attempting to modernize content for contemporary audiences."
+      ],
+      [
+        "Over the past 5-10 years, Disney has systematically remade iconic properties including Cinderella (2015), The Jungle Book (2016), Beauty and the Beast (2017), Dumbo (2019), Aladdin (2019), The Lion King (2019), Mulan (2020), Pinocchio (2022), and The Little Mermaid (2023)."
+      ],
+      [
+        "This report examines the strategic motivations behind these remakes, their adaptation approaches, and audience reception."
+      ],
+      [
+        "## Strategic Motivations\n\n### Nostalgia-Driven Financial Strategy\n\nDisney's remake strategy fundamentally relies on nostalgia as a profit driver."
+      ],
+      [
+        "The company recognizes that established intellectual properties (IP"
+      ]
+    ],
+    "citations": [
+      [
+        "e6068745-f488-4f0e-9910-2f016b0f9a10_884726436",
+        "85099217-8bfd-438c-97a2-6fccabf88e78_49159311",
+        "02f4666f-f648-452c-bff5-eccdf9240998_779138361",
+        "7807cece-c991-4f8b-9b52-1dcabc779f33_333067711",
+        "6d83d9c9-bac9-4652-a3b8-7305e6e20d12_609579768",
+        "68100590-731f-41ac-8888-ee1722e5d02a_451083167",
+        "db277cdd-d317-4f4a-8982-8760f9cca189_466917202"
+      ],
+      [
+        "e6068745-f488-4f0e-9910-2f016b0f9a10_884726436",
+        "02f4666f-f648-452c-bff5-eccdf9240998_779138361",
+        "7807cece-c991-4f8b-9b52-1dcabc779f33_333067711",
+        "db277cdd-d317-4f4a-8982-8760f9cca189_466917202"
+      ],
+      [
+        "e6068745-f488-4f0e-9910-2f016b0f9a10_884726436",
+        "85099217-8bfd-438c-97a2-6fccabf88e78_49159311",
+        "7807cece-c991-4f8b-9b52-1dcabc779f33_333067711",
+        "6d83d9c9-bac9-4652-a3b8-7305e6e20d12_609579768"
+      ],
+      [
+        "7807cece-c991-4f8b-9b52-1dcabc779f33_333067711"
+      ],
+      [
+        "85099217-8bfd-438c-97a2-6fccabf88e78_49159311"
+      ]
+    ]
+  },
+  "1019": {
+    "prediction": "### Comprehensive Report on Tai Chi and Fall Prevention for Elderly Parents\n\n#### Introduction\nFalls are a significant health risk for older adults, often leading to serious injuries, loss of independence, and even death. According to the Centers for Disease Control and Prevention (CDC), one in four seniors over the age of 65 will fall each year, with one in five of those falls causing serious injuries such as broken bones or head injuries. Given these statistics, finding effective methods to improve balance and prevent falls is crucial. Tai Chi, a traditional Chinese martial art, has been increasingly recommended for its potential benefits in enhancing balance and coordination among the elderly. #### What is Tai Chi? Tai Chi is a form of exercise that involves slow, controlled movements, deep breathing, and meditation. It is often described as \"meditation in motion\" and is characterized by its gentle, flowing movements that are low-impact and suitable for people of all ages, including older adults. The practice emphasizes the integration of mind",
+    "sentences": [
+      "### Comprehensive Report on Tai Chi and Fall Prevention for Elderly Parents\n\n#### Introduction\nFalls are a significant health risk for older adults, often leading to serious injuries, loss of independence, and even death.",
+      "According to the Centers for Disease Control and Prevention (CDC), one in four seniors over the age of 65 will fall each year, with one in five of those falls causing serious injuries such as broken bones or head injuries.",
+      "Given these statistics, finding effective methods to improve balance and prevent falls is crucial.",
+      "Tai Chi, a traditional Chinese martial art, has been increasingly recommended for its potential benefits in enhancing balance and coordination among the elderly.",
+      "#### What is Tai Chi?",
+      "Tai Chi is a form of exercise that involves slow, controlled movements, deep breathing, and meditation.",
+      "It is often described as \"meditation in motion\" and is characterized by its gentle, flowing movements that are low-impact and suitable for people of all ages, including older adults.",
+      "The practice emphasizes the integration of mind"
+    ],
+    "claims": [
+      [
+        "### Comprehensive Report on Tai Chi and Fall Prevention for Elderly Parents\n\n#### Introduction\nFalls are a significant health risk for older adults, often leading to serious injuries, loss of independence, and even death."
+      ],
+      [
+        "According to the Centers for Disease Control and Prevention (CDC), one in four seniors over the age of 65 will fall each year, with one in five of those falls causing serious injuries such as broken bones or head injuries."
+      ],
+      [
+        "Given these statistics, finding effective methods to improve balance and prevent falls is crucial."
+      ],
+      [
+        "Tai Chi, a traditional Chinese martial art, has been increasingly recommended for its potential benefits in enhancing balance and coordination among the elderly."
+      ],
+      [
+        "#### What is Tai Chi?"
+      ],
+      [
+        "Tai Chi is a form of exercise that involves slow, controlled movements, deep breathing, and meditation."
+      ],
+      [
+        "It is often described as \"meditation in motion\" and is characterized by its gentle, flowing movements that are low-impact and suitable for people of all ages, including older adults."
+      ],
+      [
+        "The practice emphasizes the integration of mind"
+      ]
+    ],
+    "citations": [
+      [
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "555a7836-cf66-4b10-bd52-97a39e298f51_395534492",
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396",
+        "59c0eb4e-e325-4297-a518-cd3e0286d830_727827473",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830",
+        "07cb31bf-8e92-4c5a-bd19-32339f0d9b2e_92421089",
+        "43b9a6ad-8db0-4be1-b27c-8de54e53d895_973279368",
+        "d11df34a-94ec-49d8-be59-7d1b4aa9e5cc_319549294"
+      ],
+      [
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830",
+        "07cb31bf-8e92-4c5a-bd19-32339f0d9b2e_92421089",
+        "d11df34a-94ec-49d8-be59-7d1b4aa9e5cc_319549294"
+      ],
+      [
+        "5ddca39e-4b17-4d23-a99e-f1b04dac5bf9_1020082342",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "555a7836-cf66-4b10-bd52-97a39e298f51_395534492",
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396",
+        "59c0eb4e-e325-4297-a518-cd3e0286d830_727827473",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830",
+        "07cb31bf-8e92-4c5a-bd19-32339f0d9b2e_92421089",
+        "43b9a6ad-8db0-4be1-b27c-8de54e53d895_973279368",
+        "d11df34a-94ec-49d8-be59-7d1b4aa9e5cc_319549294",
+        "29daa803-2594-4cfa-a45d-b2b2871efbf9_466707899",
+        "6f2f22a0-86a7-462b-87d5-c5344be0812e_218322243"
+      ],
+      [
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ],
+      [
+        "f7b118e4-d003-4456-a59e-d04c0495d7d8_960688914"
+      ],
+      [
+        "6f2f22a0-86a7-462b-87d5-c5344be0812e_218322243"
+      ],
+      [
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ],
+      [
+        "6f2f22a0-86a7-462b-87d5-c5344be0812e_218322243"
+      ]
+    ]
+  },
+  "1021": {
+    "prediction": "### Comprehensive Report on Tai Chi and Fall Prevention\n\n#### Introduction\nFalls are a significant health risk, particularly among older adults, often resulting in serious injuries and loss of independence. As an occupational therapist transitioning patients from long-term care facilities to home settings, understanding evidence-based interventions to improve mobility and prevent falls is crucial. Tai Chi, a traditional Chinese martial art characterized by slow, controlled movements, has been widely recommended for enhancing balance and coordination. This report explores the clinical evidence supporting Tai Chi as an effective method for fall prevention, including the frequency and duration of practice required to observe benefits. #### Clinical Evidence for Tai Chi in Fall Prevention\n\n**1. Effectiveness of Tai Chi:**\nResearch consistently demonstrates that Tai Chi significantly reduces the risk of falls among older adults. A systematic review and meta-analysis published in the *Journal of the American Geriatrics Society* found that Tai Chi practitioners had a 31% lower risk of falling compared to those who did not practice Tai Chi. The gentle,",
+    "sentences": [
+      "### Comprehensive Report on Tai Chi and Fall Prevention\n\n#### Introduction\nFalls are a significant health risk, particularly among older adults, often resulting in serious injuries and loss of independence.",
+      "As an occupational therapist transitioning patients from long-term care facilities to home settings, understanding evidence-based interventions to improve mobility and prevent falls is crucial.",
+      "Tai Chi, a traditional Chinese martial art characterized by slow, controlled movements, has been widely recommended for enhancing balance and coordination.",
+      "This report explores the clinical evidence supporting Tai Chi as an effective method for fall prevention, including the frequency and duration of practice required to observe benefits.",
+      "#### Clinical Evidence for Tai Chi in Fall Prevention\n\n**1.",
+      "Effectiveness of Tai Chi:**\nResearch consistently demonstrates that Tai Chi significantly reduces the risk of falls among older adults.",
+      "A systematic review and meta-analysis published in the *Journal of the American Geriatrics Society* found that Tai Chi practitioners had a 31% lower risk of falling compared to those who did not practice Tai Chi.",
+      "The gentle,"
+    ],
+    "claims": [
+      [
+        "### Comprehensive Report on Tai Chi and Fall Prevention\n\n#### Introduction\nFalls are a significant health risk, particularly among older adults, often resulting in serious injuries and loss of independence."
+      ],
+      [
+        "As an occupational therapist transitioning patients from long-term care facilities to home settings, understanding evidence-based interventions to improve mobility and prevent falls is crucial."
+      ],
+      [
+        "Tai Chi, a traditional Chinese martial art characterized by slow, controlled movements, has been widely recommended for enhancing balance and coordination."
+      ],
+      [
+        "This report explores the clinical evidence supporting Tai Chi as an effective method for fall prevention, including the frequency and duration of practice required to observe benefits."
+      ],
+      [
+        "#### Clinical Evidence for Tai Chi in Fall Prevention\n\n**1."
+      ],
+      [
+        "Effectiveness of Tai Chi:**\nResearch consistently demonstrates that Tai Chi significantly reduces the risk of falls among older adults."
+      ],
+      [
+        "A systematic review and meta-analysis published in the *Journal of the American Geriatrics Society* found that Tai Chi practitioners had a 31% lower risk of falling compared to those who did not practice Tai Chi."
+      ],
+      [
+        "The gentle,"
+      ]
+    ],
+    "citations": [
+      [
+        "0b91df07-9f16-4d7b-a315-06ee2639898f_906991366",
+        "13e2956e-7d2d-4fe4-93f2-b2bb07528303_712011267",
+        "07cb31bf-8e92-4c5a-bd19-32339f0d9b2e_92421089",
+        "59c0eb4e-e325-4297-a518-cd3e0286d830_727827473",
+        "555a7836-cf66-4b10-bd52-97a39e298f51_395534492",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830",
+        "20cf0aad-f4b1-47bc-85ee-7a48ede2ccb8_787564418"
+      ],
+      [
+        "07cb31bf-8e92-4c5a-bd19-32339f0d9b2e_92421089",
+        "59c0eb4e-e325-4297-a518-cd3e0286d830_727827473",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ],
+      [
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184"
+      ],
+      [
+        "0b91df07-9f16-4d7b-a315-06ee2639898f_906991366",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830",
+        "20cf0aad-f4b1-47bc-85ee-7a48ede2ccb8_787564418"
+      ],
+      [
+        "0b91df07-9f16-4d7b-a315-06ee2639898f_906991366",
+        "555a7836-cf66-4b10-bd52-97a39e298f51_395534492",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396"
+      ],
+      [
+        "0b91df07-9f16-4d7b-a315-06ee2639898f_906991366",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "9fa91cec-be6f-4e3f-87b9-d5efdefcd354_234740396",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ],
+      [
+        "0b91df07-9f16-4d7b-a315-06ee2639898f_906991366",
+        "08b29f61-ad72-46e6-859d-df2e6233ec1b_349742184",
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ],
+      [
+        "15498cf0-e458-45ee-9fa3-1bab8202af65_315458830"
+      ]
+    ]
+  },
+  "1023": {
+    "prediction": "# Global Aircraft Forecast: Market Trends and Manufacturer Outlook\n\n## Executive Summary\n\nThe global aircraft manufacturing industry is experiencing a complex recovery phase following the pandemic-induced downturn. While demand for air travel has largely rebounded, both Boeing and Airbus face significant challenges in meeting this demand due to production constraints, geopolitical factors, and supply chain issues. The market dynamics are shifting, with regional variations in recovery rates and changing long-term demand forecasts. ## Current Market Position\n\n### Boeing vs. Airbus Competition\n\nAirbus has taken the lead in aircraft deliveries, particularly evident in 2024 where they delivered 142 planes in Q1 compared to Boeing's 83 deliveries. This continues a trend that emerged after Boeing's 737 MAX crises and production halts following the 2018 and 2019 crashes. Boeing's delivery numbers remain below pre-pandemic levels. In 2021, Boeing delivered 340 aircraft, up from",
+    "sentences": [
+      "# Global Aircraft Forecast: Market Trends and Manufacturer Outlook\n\n## Executive Summary\n\nThe global aircraft manufacturing industry is experiencing a complex recovery phase following the pandemic-induced downturn.",
+      "While demand for air travel has largely rebounded, both Boeing and Airbus face significant challenges in meeting this demand due to production constraints, geopolitical factors, and supply chain issues.",
+      "The market dynamics are shifting, with regional variations in recovery rates and changing long-term demand forecasts.",
+      "## Current Market Position\n\n### Boeing vs.",
+      "Airbus Competition\n\nAirbus has taken the lead in aircraft deliveries, particularly evident in 2024 where they delivered 142 planes in Q1 compared to Boeing's 83 deliveries.",
+      "This continues a trend that emerged after Boeing's 737 MAX crises and production halts following the 2018 and 2019 crashes.",
+      "Boeing's delivery numbers remain below pre-pandemic levels.",
+      "In 2021, Boeing delivered 340 aircraft, up from"
+    ],
+    "claims": [
+      [
+        "# Global Aircraft Forecast: Market Trends and Manufacturer Outlook\n\n## Executive Summary\n\nThe global aircraft manufacturing industry is experiencing a complex recovery phase following the pandemic-induced downturn."
+      ],
+      [
+        "While demand for air travel has largely rebounded, both Boeing and Airbus face significant challenges in meeting this demand due to production constraints, geopolitical factors, and supply chain issues."
+      ],
+      [
+        "The market dynamics are shifting, with regional variations in recovery rates and changing long-term demand forecasts."
+      ],
+      [
+        "## Current Market Position\n\n### Boeing vs."
+      ],
+      [
+        "Airbus Competition\n\nAirbus has taken the lead in aircraft deliveries, particularly evident in 2024 where they delivered 142 planes in Q1 compared to Boeing's 83 deliveries."
+      ],
+      [
+        "This continues a trend that emerged after Boeing's 737 MAX crises and production halts following the 2018 and 2019 crashes."
+      ],
+      [
+        "Boeing's delivery numbers remain below pre-pandemic levels."
+      ],
+      [
+        "In 2021, Boeing delivered 340 aircraft, up from"
+      ]
+    ],
+    "citations": [
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "0b69f45d-424f-4c58-98b9-4c2055b67d53_855170679",
+        "6d2e2bcc-06ed-4089-b3f6-a8835bc0e327_722676029",
+        "b6aa2b3e-a463-46c6-9f55-e0287fae4a82_22455269",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290",
+        "fa37d4f2-2beb-400d-8449-7a5dd995a064_856856977",
+        "323c7ecd-2851-4bce-b52d-04cf023cf220_136222575",
+        "afb70d1a-d7ad-4664-a745-4dd2d2396b2f_1014228151",
+        "5264107e-8380-4ecf-8f87-92a0381591f0_64449134",
+        "2dd06b8b-3d30-48bb-97bc-f5a56d0cae67_311756973",
+        "d4d3e42d-1657-4c8e-9990-cde40acdd09d_218412823",
+        "8ec7bd12-454e-4910-ab0a-bfc456dfe154_778294142"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "0b69f45d-424f-4c58-98b9-4c2055b67d53_855170679",
+        "6d2e2bcc-06ed-4089-b3f6-a8835bc0e327_722676029",
+        "b6aa2b3e-a463-46c6-9f55-e0287fae4a82_22455269",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290",
+        "323c7ecd-2851-4bce-b52d-04cf023cf220_136222575",
+        "afb70d1a-d7ad-4664-a745-4dd2d2396b2f_1014228151",
+        "2dd06b8b-3d30-48bb-97bc-f5a56d0cae67_311756973"
+      ],
+      [
+        "b6aa2b3e-a463-46c6-9f55-e0287fae4a82_22455269",
+        "5264107e-8380-4ecf-8f87-92a0381591f0_64449134"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "0b69f45d-424f-4c58-98b9-4c2055b67d53_855170679",
+        "b6aa2b3e-a463-46c6-9f55-e0287fae4a82_22455269",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290",
+        "6d2e2bcc-06ed-4089-b3f6-a8835bc0e327_722676029",
+        "323c7ecd-2851-4bce-b52d-04cf023cf220_136222575",
+        "afb70d1a-d7ad-4664-a745-4dd2d2396b2f_1014228151",
+        "2dd06b8b-3d30-48bb-97bc-f5a56d0cae67_311756973"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "6d2e2bcc-06ed-4089-b3f6-a8835bc0e327_722676029",
+        "b6aa2b3e-a463-46c6-9f55-e0287fae4a82_22455269",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290",
+        "0b69f45d-424f-4c58-98b9-4c2055b67d53_855170679",
+        "323c7ecd-2851-4bce-b52d-04cf023cf220_136222575",
+        "2dd06b8b-3d30-48bb-97bc-f5a56d0cae67_311756973",
+        "d4d3e42d-1657-4c8e-9990-cde40acdd09d_218412823"
+      ],
+      [
+        "f4c0eadc-c944-4303-85c6-2ab891821fd4_744767353",
+        "81bd4ecf-6dcf-4408-a784-42cc345a06ed_699091290",
+        "6d2e2bcc-06ed-4089-b3f6-a8835bc0e327_722676029",
+        "2dd06b8b-3d30-48bb-97bc-f5a56d0cae67_311756973"
+      ]
+    ]
+  },
+  "1025": {
+    "prediction": "# Report: Women in Construction and Maritime Industries - Breaking Barriers and Building Careers\n\n## Introduction\n\nWomen are increasingly becoming crane operators and taking on leadership roles in construction and maritime industries, challenging historically male-dominated fields. This report examines the contemporary experiences of women in these sectors, highlighting inspiring case studies and analyzing the shift toward greater gender equality and diversity. ## Current State of Gender Diversity in Construction and Maritime Industries\n\n### Statistical Overview\nAccording to occupational statistics, significant gender disparities still exist in technical fields:\n- 88. 6% of craft and craft-related professions are male\n- 86. 8% of machinery operation and maintenance roles are held by men\n- 79. 3% of agriculture, forestry, and fishing specialists are male\n\nHowever, recent developments indicate positive momentum toward change. ### Industry Recognition and Initiatives\nThe maritime industry has taken significant steps toward gender inclusion:\n- The International Maritime Organization (IMO) launched the International Day for Women in Maritime on May 1",
+    "sentences": [
+      "# Report: Women in Construction and Maritime Industries - Breaking Barriers and Building Careers\n\n## Introduction\n\nWomen are increasingly becoming crane operators and taking on leadership roles in construction and maritime industries, challenging historically male-dominated fields.",
+      "This report examines the contemporary experiences of women in these sectors, highlighting inspiring case studies and analyzing the shift toward greater gender equality and diversity.",
+      "## Current State of Gender Diversity in Construction and Maritime Industries\n\n### Statistical Overview\nAccording to occupational statistics, significant gender disparities still exist in technical fields:\n- 88.",
+      "6% of craft and craft-related professions are male\n- 86.",
+      "8% of machinery operation and maintenance roles are held by men\n- 79.",
+      "3% of agriculture, forestry, and fishing specialists are male\n\nHowever, recent developments indicate positive momentum toward change.",
+      "### Industry Recognition and Initiatives\nThe maritime industry has taken significant steps toward gender inclusion:\n- The International Maritime Organization (IMO) launched the International Day for Women in Maritime on May 1"
+    ],
+    "claims": [
+      [
+        "# Report: Women in Construction and Maritime Industries - Breaking Barriers and Building Careers\n\n## Introduction\n\nWomen are increasingly becoming crane operators and taking on leadership roles in construction and maritime industries, challenging historically male-dominated fields."
+      ],
+      [
+        "This report examines the contemporary experiences of women in these sectors, highlighting inspiring case studies and analyzing the shift toward greater gender equality and diversity."
+      ],
+      [
+        "## Current State of Gender Diversity in Construction and Maritime Industries\n\n### Statistical Overview\nAccording to occupational statistics, significant gender disparities still exist in technical fields:\n- 88."
+      ],
+      [
+        "6% of craft and craft-related professions are male\n- 86."
+      ],
+      [
+        "8% of machinery operation and maintenance roles are held by men\n- 79."
+      ],
+      [
+        "3% of agriculture, forestry, and fishing specialists are male\n\nHowever, recent developments indicate positive momentum toward change."
+      ],
+      [
+        "### Industry Recognition and Initiatives\nThe maritime industry has taken significant steps toward gender inclusion:\n- The International Maritime Organization (IMO) launched the International Day for Women in Maritime on May 1"
+      ]
+    ],
+    "citations": [
+      [
+        "f9238697-72e5-45a4-88bd-8504c4016eba_334447554",
+        "14193eea-fdc7-4148-bbfe-1de87c1dd491_114152281",
+        "02734096-17ba-4798-88b0-4e734752dc20_582620589"
+      ],
+      [
+        "d1d97f90-ffe8-46bf-8b92-08af32fdcf93_273819281",
+        "f9238697-72e5-45a4-88bd-8504c4016eba_334447554",
+        "82a94e73-a8f8-4f73-962b-a4625c8a66ff_487570108",
+        "14193eea-fdc7-4148-bbfe-1de87c1dd491_114152281",
+        "00d9e946-21cc-49ff-a924-70327d15047f_364528479",
+        "53cebd32-8a9e-4b49-a02f-b70b3cdb2862_970587901",
+        "15d1b25c-e175-4002-b59c-04594b1bd27f_149366177",
+        "02734096-17ba-4798-88b0-4e734752dc20_582620589"
+      ],
+      [
+        "d1d97f90-ffe8-46bf-8b92-08af32fdcf93_273819281",
+        "f9238697-72e5-45a4-88bd-8504c4016eba_334447554",
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200",
+        "f8b96949-9cd1-4eb3-b712-4fd83fcd906e_220081788",
+        "02734096-17ba-4798-88b0-4e734752dc20_582620589"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200",
+        "babe1153-c557-4764-b1fc-bfd0726996cb_864240972"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200"
+      ],
+      [
+        "f9238697-72e5-45a4-88bd-8504c4016eba_334447554",
+        "16360a9e-3863-4b7d-9bad-f42c562e4fb5_1047218848",
+        "15d1b25c-e175-4002-b59c-04594b1bd27f_149366177",
+        "02734096-17ba-4798-88b0-4e734752dc20_582620589"
+      ]
+    ]
+  },
+  "1027": {
+    "prediction": "# Report: Advancing Gender Equality and Diversity in Construction and Maritime Industries\n\n## Executive Summary\n\nWomen are increasingly breaking into traditionally male-dominated roles, including crane operation and other heavy machinery positions in construction and maritime industries. This report examines the current landscape of gender diversity in these sectors and provides actionable recommendations for creating more inclusive workplaces that attract and retain female talent. ## Current State of Gender Diversity\n\n### Industry Statistics\nAccording to recent occupational data, significant gender disparities persist in construction-related fields:\n- Craft and craft-related professions: 88. 6% male\n- Operation and maintenance of machinery: 86. 8% male\n- Agriculture, forestry, and fishing specialists: 79. 3% male\n\nThese statistics highlight the substantial opportunity for growth in female representation within these sectors. ## Breaking Down Traditional Barriers\n\n### Changing Industry Mindset\nThe construction industry is actively working to address inclusion through initiatives like Construction Inclusion Week, which enters its fourth year in 2024",
+    "sentences": [
+      "# Report: Advancing Gender Equality and Diversity in Construction and Maritime Industries\n\n## Executive Summary\n\nWomen are increasingly breaking into traditionally male-dominated roles, including crane operation and other heavy machinery positions in construction and maritime industries.",
+      "This report examines the current landscape of gender diversity in these sectors and provides actionable recommendations for creating more inclusive workplaces that attract and retain female talent.",
+      "## Current State of Gender Diversity\n\n### Industry Statistics\nAccording to recent occupational data, significant gender disparities persist in construction-related fields:\n- Craft and craft-related professions: 88.",
+      "6% male\n- Operation and maintenance of machinery: 86.",
+      "8% male\n- Agriculture, forestry, and fishing specialists: 79.",
+      "3% male\n\nThese statistics highlight the substantial opportunity for growth in female representation within these sectors.",
+      "## Breaking Down Traditional Barriers\n\n### Changing Industry Mindset\nThe construction industry is actively working to address inclusion through initiatives like Construction Inclusion Week, which enters its fourth year in 2024"
+    ],
+    "claims": [
+      [
+        "# Report: Advancing Gender Equality and Diversity in Construction and Maritime Industries\n\n## Executive Summary\n\nWomen are increasingly breaking into traditionally male-dominated roles, including crane operation and other heavy machinery positions in construction and maritime industries."
+      ],
+      [
+        "This report examines the current landscape of gender diversity in these sectors and provides actionable recommendations for creating more inclusive workplaces that attract and retain female talent."
+      ],
+      [
+        "## Current State of Gender Diversity\n\n### Industry Statistics\nAccording to recent occupational data, significant gender disparities persist in construction-related fields:\n- Craft and craft-related professions: 88."
+      ],
+      [
+        "6% male\n- Operation and maintenance of machinery: 86."
+      ],
+      [
+        "8% male\n- Agriculture, forestry, and fishing specialists: 79."
+      ],
+      [
+        "3% male\n\nThese statistics highlight the substantial opportunity for growth in female representation within these sectors."
+      ],
+      [
+        "## Breaking Down Traditional Barriers\n\n### Changing Industry Mindset\nThe construction industry is actively working to address inclusion through initiatives like Construction Inclusion Week, which enters its fourth year in 2024"
+      ]
+    ],
+    "citations": [
+      [
+        "e311f92c-ac1a-4dfb-a548-ed2580d4d889_106933672",
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200",
+        "2f069386-c03d-49de-acb7-c653c55896fc_21169432"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200",
+        "d1d97f90-ffe8-46bf-8b92-08af32fdcf93_273819281",
+        "82a94e73-a8f8-4f73-962b-a4625c8a66ff_487570108",
+        "f4cb77bf-8d16-4975-ad30-546903e20bbc_859168515",
+        "733f491e-5fab-4240-b4c2-e04cf7fd3469_355774407",
+        "9dd60ee7-db16-444c-bf6d-821ee33ed3f0_926947200"
+      ],
+      [
+        "e311f92c-ac1a-4dfb-a548-ed2580d4d889_106933672",
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200",
+        "f73c1329-0b74-4166-9635-b300ed83ff84_963588351",
+        "d1d97f90-ffe8-46bf-8b92-08af32fdcf93_273819281",
+        "f8b96949-9cd1-4eb3-b712-4fd83fcd906e_220081788"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200"
+      ],
+      [
+        "1ea03f3d-3d93-4b30-8dde-4266614c9ccf_715129200"
+      ],
+      [
+        "e311f92c-ac1a-4dfb-a548-ed2580d4d889_106933672",
+        "d1d97f90-ffe8-46bf-8b92-08af32fdcf93_273819281"
+      ]
+    ]
+  },
+  "1029": {
+    "prediction": "# Evolution of Science Fiction: A Comprehensive Report\n\n## Introduction\n\nScience fiction has undergone significant transformation since its early days, evolving from the pioneering works of H. G. Wells and Jules Verne to a diverse and inclusive genre that reflects a wide range of voices and perspectives. This report examines the evolution of science fiction literature, highlighting key influences, changes over time, and the growing impact of underrepresented voices in the genre. ## Early Foundations and Influences\n\n### The Pioneers\n\nScience fiction as a literary genre began to take shape in the late 19th and early 20th centuries with authors like H. G. Wells and Jules Verne. These early works established many of the foundational themes that would define the genre, including space exploration, technological advancement, and humanity's relationship with scientific progress. ### Core Themes\n\nAs noted in the context documents, early science fiction was \"usually associated with the representation of human capabilities and the mysteries of the universe. \" The genre often explored",
+    "sentences": [
+      "# Evolution of Science Fiction: A Comprehensive Report\n\n## Introduction\n\nScience fiction has undergone significant transformation since its early days, evolving from the pioneering works of H.",
+      "G.",
+      "Wells and Jules Verne to a diverse and inclusive genre that reflects a wide range of voices and perspectives.",
+      "This report examines the evolution of science fiction literature, highlighting key influences, changes over time, and the growing impact of underrepresented voices in the genre.",
+      "## Early Foundations and Influences\n\n### The Pioneers\n\nScience fiction as a literary genre began to take shape in the late 19th and early 20th centuries with authors like H.",
+      "G.",
+      "Wells and Jules Verne.",
+      "These early works established many of the foundational themes that would define the genre, including space exploration, technological advancement, and humanity's relationship with scientific progress.",
+      "### Core Themes\n\nAs noted in the context documents, early science fiction was \"usually associated with the representation of human capabilities and the mysteries of the universe.",
+      "\" The genre often explored"
+    ],
+    "claims": [
+      [
+        "# Evolution of Science Fiction: A Comprehensive Report\n\n## Introduction\n\nScience fiction has undergone significant transformation since its early days, evolving from the pioneering works of H."
+      ],
+      [
+        "G."
+      ],
+      [
+        "Wells and Jules Verne to a diverse and inclusive genre that reflects a wide range of voices and perspectives."
+      ],
+      [
+        "This report examines the evolution of science fiction literature, highlighting key influences, changes over time, and the growing impact of underrepresented voices in the genre."
+      ],
+      [
+        "## Early Foundations and Influences\n\n### The Pioneers\n\nScience fiction as a literary genre began to take shape in the late 19th and early 20th centuries with authors like H."
+      ],
+      [
+        "G."
+      ],
+      [
+        "Wells and Jules Verne."
+      ],
+      [
+        "These early works established many of the foundational themes that would define the genre, including space exploration, technological advancement, and humanity's relationship with scientific progress."
+      ],
+      [
+        "### Core Themes\n\nAs noted in the context documents, early science fiction was \"usually associated with the representation of human capabilities and the mysteries of the universe."
+      ],
+      [
+        "\" The genre often explored"
+      ]
+    ],
+    "citations": [
+      [
+        "646f9bf3-52d4-469f-9339-b81a5585c120_485964577"
+      ],
+      [
+        "40b39904-cf44-4dac-9623-81627b31acc8_48945839"
+      ],
+      [
+        "f6c1bb66-fe22-4edc-9651-6dc7a5fd5068_287558371"
+      ],
+      [
+        "1287df68-6b5a-4953-a796-97dc10adbe92_809747129"
+      ],
+      [
+        "1287df68-6b5a-4953-a796-97dc10adbe92_809747129"
+      ],
+      [
+        "40b39904-cf44-4dac-9623-81627b31acc8_48945839"
+      ],
+      [
+        "f6c1bb66-fe22-4edc-9651-6dc7a5fd5068_287558371"
+      ],
+      [
+        "230a7004-10c0-4d45-a399-b0f140e6a4cc_618708486"
+      ],
+      [
+        "230a7004-10c0-4d45-a399-b0f140e6a4cc_618708486"
+      ],
+      [
+        "646f9bf3-52d4-469f-9339-b81a5585c120_485964577"
+      ]
+    ]
+  },
+  "1031": {
+    "prediction": "# Foreign Investment in Africa: Trends and Opportunities Report\n\n## Executive Summary\n\nAfrica presents significant investment opportunities for business graduates, with diverse sectors showing strong growth potential. Foreign investment flows have demonstrated resilience despite global economic challenges, with key investments coming from China, the United States, and European countries. This report outlines current trends, geographical distribution, industrial focus areas, major investors, and partnership opportunities to help students understand career prospects in this growing market. ## Recent Investment Trends and Figures\n\n### Overall Investment Landscape\n- Foreign investment in Africa showed resilience during the pandemic period, with Chinese investment in Africa reaching $2. 96 billion in 2020, representing a 9. 5% year-on-year increase despite global economic downturns\n- By 2025, experts predict Africa's Internet economy should reach 5. 1% of GDP \u2013 approximately $185 billion\n- By 2050, Africa is projected to be home to 2. 5 billion people",
+    "sentences": [
+      "# Foreign Investment in Africa: Trends and Opportunities Report\n\n## Executive Summary\n\nAfrica presents significant investment opportunities for business graduates, with diverse sectors showing strong growth potential.",
+      "Foreign investment flows have demonstrated resilience despite global economic challenges, with key investments coming from China, the United States, and European countries.",
+      "This report outlines current trends, geographical distribution, industrial focus areas, major investors, and partnership opportunities to help students understand career prospects in this growing market.",
+      "## Recent Investment Trends and Figures\n\n### Overall Investment Landscape\n- Foreign investment in Africa showed resilience during the pandemic period, with Chinese investment in Africa reaching $2.",
+      "96 billion in 2020, representing a 9.",
+      "5% year-on-year increase despite global economic downturns\n- By 2025, experts predict Africa's Internet economy should reach 5.",
+      "1% of GDP \u2013 approximately $185 billion\n- By 2050, Africa is projected to be home to 2.",
+      "5 billion people"
+    ],
+    "claims": [
+      [
+        "# Foreign Investment in Africa: Trends and Opportunities Report\n\n## Executive Summary\n\nAfrica presents significant investment opportunities for business graduates, with diverse sectors showing strong growth potential."
+      ],
+      [
+        "Foreign investment flows have demonstrated resilience despite global economic challenges, with key investments coming from China, the United States, and European countries."
+      ],
+      [
+        "This report outlines current trends, geographical distribution, industrial focus areas, major investors, and partnership opportunities to help students understand career prospects in this growing market."
+      ],
+      [
+        "## Recent Investment Trends and Figures\n\n### Overall Investment Landscape\n- Foreign investment in Africa showed resilience during the pandemic period, with Chinese investment in Africa reaching $2."
+      ],
+      [
+        "96 billion in 2020, representing a 9."
+      ],
+      [
+        "5% year-on-year increase despite global economic downturns\n- By 2025, experts predict Africa's Internet economy should reach 5."
+      ],
+      [
+        "1% of GDP \u2013 approximately $185 billion\n- By 2050, Africa is projected to be home to 2."
+      ],
+      [
+        "5 billion people"
+      ]
+    ],
+    "citations": [
+      [
+        "fc463ff2-af1e-49ee-a3d5-938462d31d7b_730425565",
+        "84ceb796-4153-4342-8ec2-f1ccf962ca23_314148496",
+        "04066339-a2c7-4229-9fce-5f8ea28c547a_1033323970",
+        "f0a0628b-a595-4fef-a451-8b3ac6b2ad54_126835234",
+        "91981c5a-9f7a-4148-b69e-d4dcb251a039_208548175",
+        "1a53740e-4789-4222-9d85-ac69b7200eb9_895232315",
+        "f5b9d708-2f0b-4cbb-9c57-dd4a6ae961a8_1055619952",
+        "4d487065-67c9-46ae-b225-f88b3dd093db_740120749",
+        "4fab73d8-1228-4ec6-bb1c-034b79b4898d_1067303941",
+        "23cd6320-dc30-49bb-b11d-4e573e59f6db_178038891",
+        "75dc3cb5-01cb-4bca-8978-f57f4dbd0015_66518922",
+        "916d418a-a888-46ea-96cf-a68f3e24bb6f_91143215",
+        "5bfeb426-e80d-45e0-9fc1-d9c7182c9abb_187276660"
+      ],
+      [
+        "04066339-a2c7-4229-9fce-5f8ea28c547a_1033323970",
+        "f0a0628b-a595-4fef-a451-8b3ac6b2ad54_126835234"
+      ],
+      [
+        "7f8f387b-1024-4cdc-9e7d-2908fc72ffcf_198650946"
+      ],
+      [
+        "fc463ff2-af1e-49ee-a3d5-938462d31d7b_730425565",
+        "04066339-a2c7-4229-9fce-5f8ea28c547a_1033323970",
+        "4fab73d8-1228-4ec6-bb1c-034b79b4898d_1067303941",
+        "23cd6320-dc30-49bb-b11d-4e573e59f6db_178038891"
+      ],
+      [
+        "04066339-a2c7-4229-9fce-5f8ea28c547a_1033323970"
+      ],
+      [
+        "04066339-a2c7-4229-9fce-5f8ea28c547a_1033323970",
+        "91981c5a-9f7a-4148-b69e-d4dcb251a039_208548175",
+        "f5b9d708-2f0b-4cbb-9c57-dd4a6ae961a8_1055619952",
+        "23cd6320-dc30-49bb-b11d-4e573e59f6db_178038891"
+      ],
+      [
+        "1a53740e-4789-4222-9d85-ac69b7200eb9_895232315",
+        "f5b9d708-2f0b-4cbb-9c57-dd4a6ae961a8_1055619952"
+      ],
+      [
+        "1a53740e-4789-4222-9d85-ac69b7200eb9_895232315"
+      ]
+    ]
+  },
+  "1033": {
+    "prediction": "# Report: Benefits and Barriers of a 4-Day Workweek\n\n## Executive Summary\n\nThe 4-day workweek represents a significant shift in global labor practices, with evidence from multiple countries demonstrating both substantial benefits and implementation challenges. This report examines the growing international trend, drawing on successful implementations across various sectors and countries including Iceland, the UK, US, and New Zealand. ## Global Trend Analysis\n\n### International Adoption\nThe 4-day workweek movement has gained momentum globally, with notable implementations across different regions:\n\n- **Iceland**: Conducted the world's largest trial (2015-2019) involving 1% of its working population across multiple sectors\n- **United Kingdom**: Major retailers like Morrisons and M&S have implemented compressed 4-day weeks; Atom Bank made it permanent for all employees\n- **United States**: Companies like Bolt (San Francisco) and Wonderlic have adopted the model permanently\n- **New Zealand**: Companies reporting 20",
+    "sentences": [
+      "# Report: Benefits and Barriers of a 4-Day Workweek\n\n## Executive Summary\n\nThe 4-day workweek represents a significant shift in global labor practices, with evidence from multiple countries demonstrating both substantial benefits and implementation challenges.",
+      "This report examines the growing international trend, drawing on successful implementations across various sectors and countries including Iceland, the UK, US, and New Zealand.",
+      "## Global Trend Analysis\n\n### International Adoption\nThe 4-day workweek movement has gained momentum globally, with notable implementations across different regions:\n\n- **Iceland**: Conducted the world's largest trial (2015-2019) involving 1% of its working population across multiple sectors\n- **United Kingdom**: Major retailers like Morrisons and M&S have implemented compressed 4-day weeks; Atom Bank made it permanent for all employees\n- **United States**: Companies like Bolt (San Francisco) and Wonderlic have adopted the model permanently\n- **New Zealand**: Companies reporting 20"
+    ],
+    "claims": [
+      [
+        "# Report: Benefits and Barriers of a 4-Day Workweek\n\n## Executive Summary\n\nThe 4-day workweek represents a significant shift in global labor practices, with evidence from multiple countries demonstrating both substantial benefits and implementation challenges."
+      ],
+      [
+        "This report examines the growing international trend, drawing on successful implementations across various sectors and countries including Iceland, the UK, US, and New Zealand."
+      ],
+      [
+        "## Global Trend Analysis\n\n### International Adoption\nThe 4-day workweek movement has gained momentum globally, with notable implementations across different regions:\n\n- **Iceland**: Conducted the world's largest trial (2015-2019) involving 1% of its working population across multiple sectors\n- **United Kingdom**: Major retailers like Morrisons and M&S have implemented compressed 4-day weeks; Atom Bank made it permanent for all employees\n- **United States**: Companies like Bolt (San Francisco) and Wonderlic have adopted the model permanently\n- **New Zealand**: Companies reporting 20"
+      ]
+    ],
+    "citations": [
+      [
+        "e0bb4330-60f2-409e-b75a-aef598fd8d7c_450545180",
+        "34a764e1-8144-484a-b9e8-b64c8388e120_133731829",
+        "e9e88feb-fe4c-4b14-9a0e-e6455c754862_420211157",
+        "315a347c-6464-445b-99b1-39a02effae37_161996750",
+        "5fa5557f-916c-425e-b9b2-995347d4d56b_467838043",
+        "6e1d9989-3e5a-48a1-8bb9-81eb257d9287_590171423",
+        "dd4f763a-ddc5-4755-9ec4-944815d173ca_19184081",
+        "e5206ffd-23f2-494a-af1b-7d634cf018bc_573484954",
+        "e6b15168-8ba7-4fe4-a769-682ee15ac2a1_679839955",
+        "dd7ff73b-98ef-45e7-9f14-d2a70c70b3c0_197394141",
+        "76fbe260-390e-43ba-9146-eb9e6305d627_126328283",
+        "1d2aca84-d690-4e12-a07d-f87ff7a3b4ee_206156476"
+      ],
+      [
+        "6e1d9989-3e5a-48a1-8bb9-81eb257d9287_590171423"
+      ],
+      [
+        "e0bb4330-60f2-409e-b75a-aef598fd8d7c_450545180",
+        "34a764e1-8144-484a-b9e8-b64c8388e120_133731829",
+        "315a347c-6464-445b-99b1-39a02effae37_161996750",
+        "6e1d9989-3e5a-48a1-8bb9-81eb257d9287_590171423",
+        "e9e88feb-fe4c-4b14-9a0e-e6455c754862_420211157",
+        "dd4f763a-ddc5-4755-9ec4-944815d173ca_19184081",
+        "e5206ffd-23f2-494a-af1b-7d634cf018bc_573484954",
+        "e6b15168-8ba7-4fe4-a769-682ee15ac2a1_679839955",
+        "cc3a259a-ce3b-4f94-9713-38685c43f269_916045631",
+        "dd7ff73b-98ef-45e7-9f14-d2a70c70b3c0_197394141",
+        "1d2aca84-d690-4e12-a07d-f87ff7a3b4ee_206156476"
+      ]
+    ]
+  },
+  "1035": {
+    "prediction": "# Biohacking Techniques Report\n\n## Introduction\nBiohacking refers to the practice of using science, technology, and self-experimentation to optimize human performance and health. While some methods have scientific backing, others lack rigorous evidence and may pose health risks, especially when practiced to extremes. ## Popular Biohacking Methods\n\n### Nutrition-Based Techniques\n\n**Ketogenic Diet**\nThe ketogenic (keto) diet is a high-fat, low-carbohydrate diet that forces the body into ketosis, where it burns fat for energy instead of carbohydrates. Benefits cited include:\n- Weight loss\n- Improved blood sugar control\n- Reduced inflammation\n- Potential assistance with conditions like epilepsy, type 2 diabetes, and Alzheimer's disease\n\nHowever, significant risks include:\n- Nutrient deficiencies (fiber, vitamin C, potassium)\n- Constipation and digestive issues\n- Bad breath\n- Kidney stones\n- Increased risk of heart disease\n- Keto flu symptoms (headache, fatigue, irritability",
+    "sentences": [
+      "# Biohacking Techniques Report\n\n## Introduction\nBiohacking refers to the practice of using science, technology, and self-experimentation to optimize human performance and health.",
+      "While some methods have scientific backing, others lack rigorous evidence and may pose health risks, especially when practiced to extremes.",
+      "## Popular Biohacking Methods\n\n### Nutrition-Based Techniques\n\n**Ketogenic Diet**\nThe ketogenic (keto) diet is a high-fat, low-carbohydrate diet that forces the body into ketosis, where it burns fat for energy instead of carbohydrates.",
+      "Benefits cited include:\n- Weight loss\n- Improved blood sugar control\n- Reduced inflammation\n- Potential assistance with conditions like epilepsy, type 2 diabetes, and Alzheimer's disease\n\nHowever, significant risks include:\n- Nutrient deficiencies (fiber, vitamin C, potassium)\n- Constipation and digestive issues\n- Bad breath\n- Kidney stones\n- Increased risk of heart disease\n- Keto flu symptoms (headache, fatigue, irritability"
+    ],
+    "claims": [
+      [
+        "# Biohacking Techniques Report\n\n## Introduction\nBiohacking refers to the practice of using science, technology, and self-experimentation to optimize human performance and health."
+      ],
+      [
+        "While some methods have scientific backing, others lack rigorous evidence and may pose health risks, especially when practiced to extremes."
+      ],
+      [
+        "## Popular Biohacking Methods\n\n### Nutrition-Based Techniques\n\n**Ketogenic Diet**\nThe ketogenic (keto) diet is a high-fat, low-carbohydrate diet that forces the body into ketosis, where it burns fat for energy instead of carbohydrates."
+      ],
+      [
+        "Benefits cited include:\n- Weight loss\n- Improved blood sugar control\n- Reduced inflammation\n- Potential assistance with conditions like epilepsy, type 2 diabetes, and Alzheimer's disease\n\nHowever, significant risks include:\n- Nutrient deficiencies (fiber, vitamin C, potassium)\n- Constipation and digestive issues\n- Bad breath\n- Kidney stones\n- Increased risk of heart disease\n- Keto flu symptoms (headache, fatigue, irritability"
+      ]
+    ],
+    "citations": [
+      [
+        "52c7de00-0d7b-45a1-946a-4d9c3931b3ea_973323686"
+      ],
+      [
+        "44dfc73e-61f6-44fe-8c6e-b7ad0a708f0e_401731894"
+      ],
+      [
+        "934ec1af-b1b8-4cae-9fc9-3591ad4cc6d2_224721273",
+        "ec39f21b-f978-4459-a5a9-fdbad3679b76_468470711",
+        "9b897845-d387-4660-850e-d5cc7ab13bed_306574434",
+        "7dcf344c-0107-4b8e-be99-c5167fd00ca7_749291116"
+      ],
+      [
+        "934ec1af-b1b8-4cae-9fc9-3591ad4cc6d2_224721273",
+        "ec39f21b-f978-4459-a5a9-fdbad3679b76_468470711",
+        "41c6b81d-926c-472d-9228-b56767997a63_286057595",
+        "7b07d8e1-f81a-4b63-ae5b-cb8d734f501c_327867593",
+        "c10bb651-06ed-41fb-b281-f9397484efe7_833832808"
+      ]
+    ]
+  },
+  "1037": {
+    "prediction": "### Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, holds immense historical and cultural significance as both a Byzantine cathedral and an Ottoman mosque. Its recent reconversion into a mosque by Turkish President Recep Tayyip Erdo\u011fan in 2020 has sparked international controversy. This report aims to provide insights into the criticism surrounding this decision, particularly focusing on its religious undertones and political motivations. #### Historical Background\nOriginally built as a cathedral in 537 AD during the Byzantine Empire, the Hagia Sophia was converted into a mosque following the Ottoman conquest of Constantinople in 1453. In 1935, under the secular leadership of Mustafa Kemal Atat\u00fcrk, it was transformed into a museum, symbolizing Turkey's commitment to secularism and interfaith dialogue. The building was also designated as a UNESCO World Heritage Site, further emphasizing its global importance. #### Criticism of the Reconversion\n\n**",
+    "sentences": [
+      "### Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, holds immense historical and cultural significance as both a Byzantine cathedral and an Ottoman mosque.",
+      "Its recent reconversion into a mosque by Turkish President Recep Tayyip Erdo\u011fan in 2020 has sparked international controversy.",
+      "This report aims to provide insights into the criticism surrounding this decision, particularly focusing on its religious undertones and political motivations.",
+      "#### Historical Background\nOriginally built as a cathedral in 537 AD during the Byzantine Empire, the Hagia Sophia was converted into a mosque following the Ottoman conquest of Constantinople in 1453.",
+      "In 1935, under the secular leadership of Mustafa Kemal Atat\u00fcrk, it was transformed into a museum, symbolizing Turkey's commitment to secularism and interfaith dialogue.",
+      "The building was also designated as a UNESCO World Heritage Site, further emphasizing its global importance.",
+      "#### Criticism of the Reconversion\n\n**"
+    ],
+    "claims": [
+      [
+        "### Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, holds immense historical and cultural significance as both a Byzantine cathedral and an Ottoman mosque."
+      ],
+      [
+        "Its recent reconversion into a mosque by Turkish President Recep Tayyip Erdo\u011fan in 2020 has sparked international controversy."
+      ],
+      [
+        "This report aims to provide insights into the criticism surrounding this decision, particularly focusing on its religious undertones and political motivations."
+      ],
+      [
+        "#### Historical Background\nOriginally built as a cathedral in 537 AD during the Byzantine Empire, the Hagia Sophia was converted into a mosque following the Ottoman conquest of Constantinople in 1453."
+      ],
+      [
+        "In 1935, under the secular leadership of Mustafa Kemal Atat\u00fcrk, it was transformed into a museum, symbolizing Turkey's commitment to secularism and interfaith dialogue."
+      ],
+      [
+        "The building was also designated as a UNESCO World Heritage Site, further emphasizing its global importance."
+      ],
+      [
+        "#### Criticism of the Reconversion\n\n**"
+      ]
+    ],
+    "citations": [
+      [
+        "88974ab9-39ee-4223-a788-b7b06ec14cfe_833780575"
+      ],
+      [
+        "88974ab9-39ee-4223-a788-b7b06ec14cfe_833780575"
+      ],
+      [
+        "37556182-e0c1-46f8-a746-224c38520437_841649586"
+      ],
+      [
+        "dc835fff-a9fa-4c88-b2a4-c28fa145c3d4_999161400"
+      ],
+      [
+        "37556182-e0c1-46f8-a746-224c38520437_841649586"
+      ],
+      [
+        "37556182-e0c1-46f8-a746-224c38520437_841649586"
+      ],
+      [
+        "dc835fff-a9fa-4c88-b2a4-c28fa145c3d4_999161400"
+      ]
+    ]
+  },
+  "1039": {
+    "prediction": "### Comprehensive Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, Turkey, is one of the most historically significant buildings in the world. Originally built as a Byzantine cathedral in the 6th century, it was later converted into an Ottoman mosque after the conquest of Constantinople in 1453. In 1935, under the secular Republic of Turkey, it was transformed into a museum. However, in July 2020, Turkish President Recep Tayyip Erdo\u011fan issued a decree to reconvert the Hagia Sophia into a mosque, sparking international controversy. #### Historical Background\n- **Byzantine Era**: The Hagia Sophia was constructed as a cathedral in 537 AD during the reign of Emperor Justinian I. It served as the seat of the Eastern Orthodox Church for nearly a thousand years. - **Ottoman Era**: After the Ottoman conquest of Constantinople in 145",
+    "sentences": [
+      "### Comprehensive Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, Turkey, is one of the most historically significant buildings in the world.",
+      "Originally built as a Byzantine cathedral in the 6th century, it was later converted into an Ottoman mosque after the conquest of Constantinople in 1453.",
+      "In 1935, under the secular Republic of Turkey, it was transformed into a museum.",
+      "However, in July 2020, Turkish President Recep Tayyip Erdo\u011fan issued a decree to reconvert the Hagia Sophia into a mosque, sparking international controversy.",
+      "#### Historical Background\n- **Byzantine Era**: The Hagia Sophia was constructed as a cathedral in 537 AD during the reign of Emperor Justinian I.",
+      "It served as the seat of the Eastern Orthodox Church for nearly a thousand years.",
+      "- **Ottoman Era**: After the Ottoman conquest of Constantinople in 145"
+    ],
+    "claims": [
+      [
+        "### Comprehensive Report on the Hagia Sophia Controversy\n\n#### Introduction\nThe Hagia Sophia, located in Istanbul, Turkey, is one of the most historically significant buildings in the world."
+      ],
+      [
+        "Originally built as a Byzantine cathedral in the 6th century, it was later converted into an Ottoman mosque after the conquest of Constantinople in 1453."
+      ],
+      [
+        "In 1935, under the secular Republic of Turkey, it was transformed into a museum."
+      ],
+      [
+        "However, in July 2020, Turkish President Recep Tayyip Erdo\u011fan issued a decree to reconvert the Hagia Sophia into a mosque, sparking international controversy."
+      ],
+      [
+        "#### Historical Background\n- **Byzantine Era**: The Hagia Sophia was constructed as a cathedral in 537 AD during the reign of Emperor Justinian I."
+      ],
+      [
+        "It served as the seat of the Eastern Orthodox Church for nearly a thousand years."
+      ],
+      [
+        "- **Ottoman Era**: After the Ottoman conquest of Constantinople in 145"
+      ]
+    ],
+    "citations": [
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049",
+        "5d3016cb-b55b-4075-b26f-24f2989dcc1e_649604558"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ],
+      [
+        "08e56be8-bc6f-4425-87d4-aedb4c7ad5e1_627735049"
+      ]
+    ]
+  },
+  "1041": {
+    "prediction": "# Traditional Indian Medicine: Modern Applications and Research\n\n## Introduction\n\nTraditional Indian medicine, primarily represented by Ayurveda, is gaining significant recognition in modern healthcare systems worldwide. With the recent establishment of the World Health Organization's Global Centre for Traditional Medicine (GCTM) in Jamnagar, Gujarat, there's renewed global interest in unlocking the potential of Ayurveda by blending ancient practices with modern science. ## Current Research and Applications\n\n### Global Recognition and Institutional Support\n\nThe WHO's decision to establish its first and only global outpost centre for traditional medicine in Gujarat demonstrates the international recognition of Indian traditional medicine's potential. This center aims to bridge ancient Ayurvedic practices with contemporary scientific methods, creating evidence-based approaches to healthcare. ### Specific Disease Treatments\n\nSeveral Indian herbs have shown promising results in treating common health conditions:\n\n**Diabetes and Hypertension Management:**\n- **Basil (Tulsi)**: Contains eugenol, which helps normalize blood glucose, blood pressure, and",
+    "sentences": [
+      "# Traditional Indian Medicine: Modern Applications and Research\n\n## Introduction\n\nTraditional Indian medicine, primarily represented by Ayurveda, is gaining significant recognition in modern healthcare systems worldwide.",
+      "With the recent establishment of the World Health Organization's Global Centre for Traditional Medicine (GCTM) in Jamnagar, Gujarat, there's renewed global interest in unlocking the potential of Ayurveda by blending ancient practices with modern science.",
+      "## Current Research and Applications\n\n### Global Recognition and Institutional Support\n\nThe WHO's decision to establish its first and only global outpost centre for traditional medicine in Gujarat demonstrates the international recognition of Indian traditional medicine's potential.",
+      "This center aims to bridge ancient Ayurvedic practices with contemporary scientific methods, creating evidence-based approaches to healthcare.",
+      "### Specific Disease Treatments\n\nSeveral Indian herbs have shown promising results in treating common health conditions:\n\n**Diabetes and Hypertension Management:**\n- **Basil (Tulsi)**: Contains eugenol, which helps normalize blood glucose, blood pressure, and"
+    ],
+    "claims": [
+      [
+        "# Traditional Indian Medicine: Modern Applications and Research\n\n## Introduction\n\nTraditional Indian medicine, primarily represented by Ayurveda, is gaining significant recognition in modern healthcare systems worldwide."
+      ],
+      [
+        "With the recent establishment of the World Health Organization's Global Centre for Traditional Medicine (GCTM) in Jamnagar, Gujarat, there's renewed global interest in unlocking the potential of Ayurveda by blending ancient practices with modern science."
+      ],
+      [
+        "## Current Research and Applications\n\n### Global Recognition and Institutional Support\n\nThe WHO's decision to establish its first and only global outpost centre for traditional medicine in Gujarat demonstrates the international recognition of Indian traditional medicine's potential."
+      ],
+      [
+        "This center aims to bridge ancient Ayurvedic practices with contemporary scientific methods, creating evidence-based approaches to healthcare."
+      ],
+      [
+        "### Specific Disease Treatments\n\nSeveral Indian herbs have shown promising results in treating common health conditions:\n\n**Diabetes and Hypertension Management:**\n- **Basil (Tulsi)**: Contains eugenol, which helps normalize blood glucose, blood pressure, and"
+      ]
+    ],
+    "citations": [
+      [
+        "f0653ab9-3cf9-417b-bc0a-b573a39c6c29_651867917",
+        "3ed84523-266c-49a6-9702-210bbc654117_737881004"
+      ],
+      [
+        "f0653ab9-3cf9-417b-bc0a-b573a39c6c29_651867917"
+      ],
+      [
+        "f0653ab9-3cf9-417b-bc0a-b573a39c6c29_651867917",
+        "3ed84523-266c-49a6-9702-210bbc654117_737881004",
+        "1f20b9f5-317b-41f3-8d22-374b78b5cb3a_430798894"
+      ],
+      [
+        "f0653ab9-3cf9-417b-bc0a-b573a39c6c29_651867917",
+        "eb384091-6fed-478f-8975-49de675bf538_1011454791",
+        "04527cae-eaa2-4479-bd9d-7e203c3bee3f_675510585"
+      ],
+      [
+        "6d168c6d-dcc5-4ceb-834e-fe25abd663c5_178517965"
+      ]
+    ]
+  },
+  "1047": {
+    "prediction": "# Ocean Acidification Impact Report\n\n## Introduction\nAs president of your high school's climate justice club, this report provides comprehensive information about how ocean acidification affects marine life beyond the well-known coral bleaching phenomenon. This information will help create effective educational materials for your Spirit Week activities. ## What is Ocean Acidification? Ocean acidification occurs when the ocean absorbs excess atmospheric carbon dioxide (CO2), changing the chemical composition of seawater. The ocean absorbs up to 23% of yearly anthropogenic CO2 emissions, which helps reduce climate change impacts but causes the water to become more acidic. Since pre-industrial times, ocean acidity has increased by 26%, with projections showing a 100-150% increase by the end of this century. ## Impacts on Marine Life Beyond Coral Reefs\n\n### Cephalopods (Including Cuttlefish and Octopuses)\nYour school mascot, the cuttlefish, is directly affected by ocean acidification.",
+    "sentences": [
+      "# Ocean Acidification Impact Report\n\n## Introduction\nAs president of your high school's climate justice club, this report provides comprehensive information about how ocean acidification affects marine life beyond the well-known coral bleaching phenomenon.",
+      "This information will help create effective educational materials for your Spirit Week activities.",
+      "## What is Ocean Acidification?",
+      "Ocean acidification occurs when the ocean absorbs excess atmospheric carbon dioxide (CO2), changing the chemical composition of seawater.",
+      "The ocean absorbs up to 23% of yearly anthropogenic CO2 emissions, which helps reduce climate change impacts but causes the water to become more acidic.",
+      "Since pre-industrial times, ocean acidity has increased by 26%, with projections showing a 100-150% increase by the end of this century.",
+      "## Impacts on Marine Life Beyond Coral Reefs\n\n### Cephalopods (Including Cuttlefish and Octopuses)\nYour school mascot, the cuttlefish, is directly affected by ocean acidification."
+    ],
+    "claims": [
+      [
+        "# Ocean Acidification Impact Report\n\n## Introduction\nAs president of your high school's climate justice club, this report provides comprehensive information about how ocean acidification affects marine life beyond the well-known coral bleaching phenomenon."
+      ],
+      [
+        "This information will help create effective educational materials for your Spirit Week activities."
+      ],
+      [
+        "## What is Ocean Acidification?"
+      ],
+      [
+        "Ocean acidification occurs when the ocean absorbs excess atmospheric carbon dioxide (CO2), changing the chemical composition of seawater."
+      ],
+      [
+        "The ocean absorbs up to 23% of yearly anthropogenic CO2 emissions, which helps reduce climate change impacts but causes the water to become more acidic."
+      ],
+      [
+        "Since pre-industrial times, ocean acidity has increased by 26%, with projections showing a 100-150% increase by the end of this century."
+      ],
+      [
+        "## Impacts on Marine Life Beyond Coral Reefs\n\n### Cephalopods (Including Cuttlefish and Octopuses)\nYour school mascot, the cuttlefish, is directly affected by ocean acidification."
+      ]
+    ],
+    "citations": [
+      [
+        "fd3cffd4-e1c0-49e9-af0e-b2a04d515360_1027225775",
+        "fe306c28-ec41-4359-8138-135bdc7659ff_726873104",
+        "b0993337-fb9a-43cb-a8fe-1ded47b0a813_76101291",
+        "05d3d6bf-6d65-4dbe-b48e-f5a4bbf5218b_773785891",
+        "9ec9490c-e9f4-4d57-ac55-601f0737bc8c_581188392"
+      ],
+      [
+        "8b2aaef8-4546-4064-8620-c9d8e58bb981_365799564"
+      ],
+      [
+        "fd3cffd4-e1c0-49e9-af0e-b2a04d515360_1027225775",
+        "05d3d6bf-6d65-4dbe-b48e-f5a4bbf5218b_773785891",
+        "9ec9490c-e9f4-4d57-ac55-601f0737bc8c_581188392"
+      ],
+      [
+        "fd3cffd4-e1c0-49e9-af0e-b2a04d515360_1027225775",
+        "b0993337-fb9a-43cb-a8fe-1ded47b0a813_76101291"
+      ],
+      [
+        "fd3cffd4-e1c0-49e9-af0e-b2a04d515360_1027225775"
+      ],
+      [
+        "fd3cffd4-e1c0-49e9-af0e-b2a04d515360_1027225775"
+      ],
+      [
+        "fe306c28-ec41-4359-8138-135bdc7659ff_726873104"
+      ]
+    ]
+  },
+  "1053": {
+    "prediction": "# Global Avocado Consumption and Its Impacts: A Comprehensive Report\n\n## Introduction\n\nAs a vegan who relies heavily on avocados as a dietary staple, your concerns about the environmental and social impacts of avocado production are well-founded. This report examines how global avocado consumption has changed in recent years and analyzes the multifaceted impacts on producing countries. ## Global Consumption Trends\n\nWhile the provided documents don't contain specific data on avocado consumption trends, they do highlight broader agricultural patterns that contextualize the avocado industry's growth. The documents reveal that global food demand is projected to increase by 50-60% by 2050, driven by population growth expected to reach 10 billion people. This increasing demand for food has led to intensive agricultural practices worldwide, including the expansion of crops like avocados that have gained popularity in Western diets. ## Economic Benefits to Producing Countries\n\nAlthough specific avocado economic data isn't provided in the documents, the general agricultural context suggests significant economic",
+    "sentences": [
+      "# Global Avocado Consumption and Its Impacts: A Comprehensive Report\n\n## Introduction\n\nAs a vegan who relies heavily on avocados as a dietary staple, your concerns about the environmental and social impacts of avocado production are well-founded.",
+      "This report examines how global avocado consumption has changed in recent years and analyzes the multifaceted impacts on producing countries.",
+      "## Global Consumption Trends\n\nWhile the provided documents don't contain specific data on avocado consumption trends, they do highlight broader agricultural patterns that contextualize the avocado industry's growth.",
+      "The documents reveal that global food demand is projected to increase by 50-60% by 2050, driven by population growth expected to reach 10 billion people.",
+      "This increasing demand for food has led to intensive agricultural practices worldwide, including the expansion of crops like avocados that have gained popularity in Western diets.",
+      "## Economic Benefits to Producing Countries\n\nAlthough specific avocado economic data isn't provided in the documents, the general agricultural context suggests significant economic"
+    ],
+    "claims": [
+      [
+        "# Global Avocado Consumption and Its Impacts: A Comprehensive Report\n\n## Introduction\n\nAs a vegan who relies heavily on avocados as a dietary staple, your concerns about the environmental and social impacts of avocado production are well-founded."
+      ],
+      [
+        "This report examines how global avocado consumption has changed in recent years and analyzes the multifaceted impacts on producing countries."
+      ],
+      [
+        "## Global Consumption Trends\n\nWhile the provided documents don't contain specific data on avocado consumption trends, they do highlight broader agricultural patterns that contextualize the avocado industry's growth."
+      ],
+      [
+        "The documents reveal that global food demand is projected to increase by 50-60% by 2050, driven by population growth expected to reach 10 billion people."
+      ],
+      [
+        "This increasing demand for food has led to intensive agricultural practices worldwide, including the expansion of crops like avocados that have gained popularity in Western diets."
+      ],
+      [
+        "## Economic Benefits to Producing Countries\n\nAlthough specific avocado economic data isn't provided in the documents, the general agricultural context suggests significant economic"
+      ]
+    ],
+    "citations": [
+      [
+        "06ba619d-aab0-4d8e-9624-e4ac111589d1_108070496"
+      ],
+      [
+        "fd261959-3751-407a-abb1-cc5f87bd1ef8_824832101"
+      ],
+      [
+        "00adf618-8564-4744-9898-6d579f10f52f_7513548"
+      ],
+      [
+        "983495c6-985e-4232-acc9-59542343af6d_499840394",
+        "00adf618-8564-4744-9898-6d579f10f52f_7513548"
+      ],
+      [
+        "00adf618-8564-4744-9898-6d579f10f52f_7513548"
+      ],
+      [
+        "fd261959-3751-407a-abb1-cc5f87bd1ef8_824832101"
+      ]
+    ]
+  },
+  "1055": {
+    "prediction": "# Report on Additives in Salmon Feed\n\n## Introduction\nAs a nutritionist recommending salmon to clients, understanding the additives used in farmed salmon feed is crucial for providing informed dietary guidance. This report examines common and uncommon additives in salmon farming, their purposes, associated health concerns, and regulatory standards. ## Common Additives in Salmon Feed\n\n### 1. Fish Meal and Fish Oil\n- **Purpose**: Primary protein and lipid sources, providing essential omega-3 fatty acids (EPA and DHA)\n- **Usage**: Standard components in most salmon feed formulations\n- **Health Considerations**: Generally beneficial for omega-3 content, but concerns exist about contamination with PFAS (per- and polyfluoroalkyl substances) which are persistent environmental pollutants found in fish oils\n\n### 2. Vitamins and Minerals\n- **Purpose**: Nutritional supplementation to ensure proper growth and health\n- **Common Additions**: Vitamin E, Vitamin C, various B vitamins, selenium, and other",
+    "sentences": [
+      "# Report on Additives in Salmon Feed\n\n## Introduction\nAs a nutritionist recommending salmon to clients, understanding the additives used in farmed salmon feed is crucial for providing informed dietary guidance.",
+      "This report examines common and uncommon additives in salmon farming, their purposes, associated health concerns, and regulatory standards.",
+      "## Common Additives in Salmon Feed\n\n### 1.",
+      "Fish Meal and Fish Oil\n- **Purpose**: Primary protein and lipid sources, providing essential omega-3 fatty acids (EPA and DHA)\n- **Usage**: Standard components in most salmon feed formulations\n- **Health Considerations**: Generally beneficial for omega-3 content, but concerns exist about contamination with PFAS (per- and polyfluoroalkyl substances) which are persistent environmental pollutants found in fish oils\n\n### 2.",
+      "Vitamins and Minerals\n- **Purpose**: Nutritional supplementation to ensure proper growth and health\n- **Common Additions**: Vitamin E, Vitamin C, various B vitamins, selenium, and other"
+    ],
+    "claims": [
+      [
+        "# Report on Additives in Salmon Feed\n\n## Introduction\nAs a nutritionist recommending salmon to clients, understanding the additives used in farmed salmon feed is crucial for providing informed dietary guidance."
+      ],
+      [
+        "This report examines common and uncommon additives in salmon farming, their purposes, associated health concerns, and regulatory standards."
+      ],
+      [
+        "## Common Additives in Salmon Feed\n\n### 1."
+      ],
+      [
+        "Fish Meal and Fish Oil\n- **Purpose**: Primary protein and lipid sources, providing essential omega-3 fatty acids (EPA and DHA)\n- **Usage**: Standard components in most salmon feed formulations\n- **Health Considerations**: Generally beneficial for omega-3 content, but concerns exist about contamination with PFAS (per- and polyfluoroalkyl substances) which are persistent environmental pollutants found in fish oils\n\n### 2."
+      ],
+      [
+        "Vitamins and Minerals\n- **Purpose**: Nutritional supplementation to ensure proper growth and health\n- **Common Additions**: Vitamin E, Vitamin C, various B vitamins, selenium, and other"
+      ]
+    ],
+    "citations": [
+      [
+        "297f6204-93aa-44bb-b82d-36e78c408e1e_711600807"
+      ],
+      [
+        "fc5b4397-d81b-4a65-8974-0c7209c57929_576613495",
+        "297f6204-93aa-44bb-b82d-36e78c408e1e_711600807",
+        "f41f18d9-6222-43da-915b-6843b973c239_779763780"
+      ],
+      [
+        "297f6204-93aa-44bb-b82d-36e78c408e1e_711600807"
+      ],
+      [
+        "b49bf6c1-a512-4d83-8fe8-5cafa281ee56_632679704"
+      ],
+      [
+        "c1048c16-e7ba-4641-88ad-dc871037adfc_496939230"
+      ]
+    ]
+  },
+  "1065": {
+    "prediction": "### The Labubu Phenomenon: A Comprehensive Report\n\n#### Introduction\nLabubu is a collectible plush toy monster elf created by Hong Kong designer Kasing Lung and marketed by Pop Mart, a leading Chinese toy company. Recently, Labubu has surged in popularity, becoming a viral sensation, particularly among teenagers and young adults. This report explores the reasons behind the \"Labubu Phenomenon,\" its impact on Pop Mart's global revenue, and the role of social media platforms like TikTok in its rise. #### The Rise of Labubu\nLabubu is part of Pop Mart's broader strategy to create collectible toys that resonate with contemporary culture. The character's design\u2014a quirky, somewhat mischievous elf-like creature\u2014has struck a chord with a generation that values uniqueness and nostalgia. The toy's appeal lies in its blend of cuteness and eccentricity, making it both a collectible item and a symbol of individuality. #### Why Labubu Went",
+    "sentences": [
+      "### The Labubu Phenomenon: A Comprehensive Report\n\n#### Introduction\nLabubu is a collectible plush toy monster elf created by Hong Kong designer Kasing Lung and marketed by Pop Mart, a leading Chinese toy company.",
+      "Recently, Labubu has surged in popularity, becoming a viral sensation, particularly among teenagers and young adults.",
+      "This report explores the reasons behind the \"Labubu Phenomenon,\" its impact on Pop Mart's global revenue, and the role of social media platforms like TikTok in its rise.",
+      "#### The Rise of Labubu\nLabubu is part of Pop Mart's broader strategy to create collectible toys that resonate with contemporary culture.",
+      "The character's design\u2014a quirky, somewhat mischievous elf-like creature\u2014has struck a chord with a generation that values uniqueness and nostalgia.",
+      "The toy's appeal lies in its blend of cuteness and eccentricity, making it both a collectible item and a symbol of individuality.",
+      "#### Why Labubu Went"
+    ],
+    "claims": [
+      [
+        "### The Labubu Phenomenon: A Comprehensive Report\n\n#### Introduction\nLabubu is a collectible plush toy monster elf created by Hong Kong designer Kasing Lung and marketed by Pop Mart, a leading Chinese toy company."
+      ],
+      [
+        "Recently, Labubu has surged in popularity, becoming a viral sensation, particularly among teenagers and young adults."
+      ],
+      [
+        "This report explores the reasons behind the \"Labubu Phenomenon,\" its impact on Pop Mart's global revenue, and the role of social media platforms like TikTok in its rise."
+      ],
+      [
+        "#### The Rise of Labubu\nLabubu is part of Pop Mart's broader strategy to create collectible toys that resonate with contemporary culture."
+      ],
+      [
+        "The character's design\u2014a quirky, somewhat mischievous elf-like creature\u2014has struck a chord with a generation that values uniqueness and nostalgia."
+      ],
+      [
+        "The toy's appeal lies in its blend of cuteness and eccentricity, making it both a collectible item and a symbol of individuality."
+      ],
+      [
+        "#### Why Labubu Went"
+      ]
+    ],
+    "citations": [
+      [
+        "924d4308-e527-466c-8473-ca9e58ea9d6c_669307671"
+      ],
+      [
+        "25a54fda-452d-48f0-b4c9-597b036ae1a2_884831347"
+      ],
+      [
+        "05fc137c-9b4e-4abf-a321-5e790b25d7ed_839097567",
+        "9c1b60af-bd29-4615-9408-e6e3d1b5a77c_225902462"
+      ],
+      [
+        "924d4308-e527-466c-8473-ca9e58ea9d6c_669307671"
+      ],
+      [
+        "924d4308-e527-466c-8473-ca9e58ea9d6c_669307671"
+      ],
+      [
+        "924d4308-e527-466c-8473-ca9e58ea9d6c_669307671"
+      ],
+      [
+        "a88fcf5e-8513-47bf-bbb9-084cc2328073_603997244"
+      ]
+    ]
+  },
+  "1067": {
+    "prediction": "# Pet AI Companions: A New Era of Emotional Support for Seniors\n\n## Introduction\n\nAs our population ages and social isolation becomes an increasing concern, artificially intelligent robotic pets are emerging as a promising solution for emotional companionship, particularly among elderly individuals. These sophisticated companions offer the benefits of pet-like interaction without the responsibilities of traditional pet ownership. ## Current Products and Capabilities\n\n### Available Robotic Companions\n\nSeveral AI-powered robotic pets are currently available in the market:\n- **Paro**: A therapeutic robotic seal designed specifically for dementia patients\n- **Joy for All**: Robotic cats and dogs that respond to touch and sound\n- **Hasbro's Joy for All Companion Pets**: Interactive pets with realistic movements and responses\n- **MiRo**: A biomimetic robotic pet that responds to voice, touch, and light\n\n### Functional Features\n\nThese robotic companions can:\n- Recognize and respond to human emotions\n- Engage in conversation and provide mental stimulation\n- Offer",
+    "sentences": [
+      "# Pet AI Companions: A New Era of Emotional Support for Seniors\n\n## Introduction\n\nAs our population ages and social isolation becomes an increasing concern, artificially intelligent robotic pets are emerging as a promising solution for emotional companionship, particularly among elderly individuals.",
+      "These sophisticated companions offer the benefits of pet-like interaction without the responsibilities of traditional pet ownership.",
+      "## Current Products and Capabilities\n\n### Available Robotic Companions\n\nSeveral AI-powered robotic pets are currently available in the market:\n- **Paro**: A therapeutic robotic seal designed specifically for dementia patients\n- **Joy for All**: Robotic cats and dogs that respond to touch and sound\n- **Hasbro's Joy for All Companion Pets**: Interactive pets with realistic movements and responses\n- **MiRo**: A biomimetic robotic pet that responds to voice, touch, and light\n\n### Functional Features\n\nThese robotic companions can:\n- Recognize and respond to human emotions\n- Engage in conversation and provide mental stimulation\n- Offer"
+    ],
+    "claims": [
+      [
+        "# Pet AI Companions: A New Era of Emotional Support for Seniors\n\n## Introduction\n\nAs our population ages and social isolation becomes an increasing concern, artificially intelligent robotic pets are emerging as a promising solution for emotional companionship, particularly among elderly individuals."
+      ],
+      [
+        "These sophisticated companions offer the benefits of pet-like interaction without the responsibilities of traditional pet ownership."
+      ],
+      [
+        "## Current Products and Capabilities\n\n### Available Robotic Companions\n\nSeveral AI-powered robotic pets are currently available in the market:\n- **Paro**: A therapeutic robotic seal designed specifically for dementia patients\n- **Joy for All**: Robotic cats and dogs that respond to touch and sound\n- **Hasbro's Joy for All Companion Pets**: Interactive pets with realistic movements and responses\n- **MiRo**: A biomimetic robotic pet that responds to voice, touch, and light\n\n### Functional Features\n\nThese robotic companions can:\n- Recognize and respond to human emotions\n- Engage in conversation and provide mental stimulation\n- Offer"
+      ]
+    ],
+    "citations": [
+      [
+        "54a64a9d-1c14-4dcb-b454-a4a5c98fd3ff_676028112",
+        "659eced3-5822-42cf-936c-a68bc945b28b_624500676",
+        "1f64ec71-b884-4f7d-bf83-86fa509e92a2_291318248",
+        "2bba158f-9658-4b31-80f0-b91171fba07a_250909679"
+      ],
+      [
+        "2bba158f-9658-4b31-80f0-b91171fba07a_250909679"
+      ],
+      [
+        "54a64a9d-1c14-4dcb-b454-a4a5c98fd3ff_676028112"
+      ]
+    ]
+  },
+  "1069": {
+    "prediction": "# The Rise and Decline of LiveJournal: A Comprehensive Report\n\n## Introduction\n\nLiveJournal stands as one of the pioneering social networking and blogging platforms that emerged in the early 2000s. Unlike many contemporary blogging sites, LiveJournal offered unique interactive features that allowed users to build communities and maintain close connections with friends through distinctive functionalities. This report examines the history of LiveJournal, from its creation by Brad Fitzpatrick to its peak popularity and eventual decline. ## The Origins and Creation of LiveJournal\n\nLiveJournal was created in 1999 by Brad Fitzpatrick, a high school student from Minnesota, initially as a personal project to keep a journal and stay connected with friends. What began as a simple journaling application for personal use quickly evolved into something much larger. Fitzpatrick developed the platform with features that would later distinguish it from other blogging sites, including the ability for users to create friend groups, control privacy settings, and interact with others' posts through comments and communities.",
+    "sentences": [
+      "# The Rise and Decline of LiveJournal: A Comprehensive Report\n\n## Introduction\n\nLiveJournal stands as one of the pioneering social networking and blogging platforms that emerged in the early 2000s.",
+      "Unlike many contemporary blogging sites, LiveJournal offered unique interactive features that allowed users to build communities and maintain close connections with friends through distinctive functionalities.",
+      "This report examines the history of LiveJournal, from its creation by Brad Fitzpatrick to its peak popularity and eventual decline.",
+      "## The Origins and Creation of LiveJournal\n\nLiveJournal was created in 1999 by Brad Fitzpatrick, a high school student from Minnesota, initially as a personal project to keep a journal and stay connected with friends.",
+      "What began as a simple journaling application for personal use quickly evolved into something much larger.",
+      "Fitzpatrick developed the platform with features that would later distinguish it from other blogging sites, including the ability for users to create friend groups, control privacy settings, and interact with others' posts through comments and communities."
+    ],
+    "claims": [
+      [
+        "# The Rise and Decline of LiveJournal: A Comprehensive Report\n\n## Introduction\n\nLiveJournal stands as one of the pioneering social networking and blogging platforms that emerged in the early 2000s."
+      ],
+      [
+        "Unlike many contemporary blogging sites, LiveJournal offered unique interactive features that allowed users to build communities and maintain close connections with friends through distinctive functionalities."
+      ],
+      [
+        "This report examines the history of LiveJournal, from its creation by Brad Fitzpatrick to its peak popularity and eventual decline."
+      ],
+      [
+        "## The Origins and Creation of LiveJournal\n\nLiveJournal was created in 1999 by Brad Fitzpatrick, a high school student from Minnesota, initially as a personal project to keep a journal and stay connected with friends."
+      ],
+      [
+        "What began as a simple journaling application for personal use quickly evolved into something much larger."
+      ],
+      [
+        "Fitzpatrick developed the platform with features that would later distinguish it from other blogging sites, including the ability for users to create friend groups, control privacy settings, and interact with others' posts through comments and communities."
+      ]
+    ],
+    "citations": [
+      [
+        "b9d42627-0be4-46cf-8eb0-e631f116c12b_517042290"
+      ],
+      [
+        "b9d42627-0be4-46cf-8eb0-e631f116c12b_517042290"
+      ],
+      [
+        "cb595271-ac5c-4e53-a657-1bc8064c574a_733290061"
+      ],
+      [
+        "cb595271-ac5c-4e53-a657-1bc8064c574a_733290061"
+      ],
+      [
+        "b9d42627-0be4-46cf-8eb0-e631f116c12b_517042290"
+      ],
+      [
+        "b9d42627-0be4-46cf-8eb0-e631f116c12b_517042290"
+      ]
+    ]
+  },
+  "1075": {
+    "prediction": "# AI Voice Cloning Technology Report\n\n## Introduction\n\nAI voice cloning technology represents a significant advancement in artificial intelligence, enabling the creation of synthetic voices that closely mimic human speech patterns, intonations, and unique vocal characteristics. This technology has rapidly evolved from experimental research to practical applications across various industries, including education, entertainment, accessibility services, and unfortunately, malicious activities. ## What is AI Voice Cloning? AI voice cloning is a technology that uses machine learning algorithms to analyze and replicate human voices. The process involves training neural networks on audio samples of a target speaker to create a digital model that can generate new speech in that person's voice. Modern systems can achieve remarkable accuracy with minimal input data - sometimes requiring less than a minute of audio recording. The technology works by breaking down speech into fundamental components like pitch, tone, rhythm, and unique vocal characteristics, then reconstructing these elements to produce new speech that maintains the original speaker's identity. ## Development and Technical Progress\n\nRecent developments have significantly improved",
+    "sentences": [
+      "# AI Voice Cloning Technology Report\n\n## Introduction\n\nAI voice cloning technology represents a significant advancement in artificial intelligence, enabling the creation of synthetic voices that closely mimic human speech patterns, intonations, and unique vocal characteristics.",
+      "This technology has rapidly evolved from experimental research to practical applications across various industries, including education, entertainment, accessibility services, and unfortunately, malicious activities.",
+      "## What is AI Voice Cloning?",
+      "AI voice cloning is a technology that uses machine learning algorithms to analyze and replicate human voices.",
+      "The process involves training neural networks on audio samples of a target speaker to create a digital model that can generate new speech in that person's voice.",
+      "Modern systems can achieve remarkable accuracy with minimal input data - sometimes requiring less than a minute of audio recording.",
+      "The technology works by breaking down speech into fundamental components like pitch, tone, rhythm, and unique vocal characteristics, then reconstructing these elements to produce new speech that maintains the original speaker's identity.",
+      "## Development and Technical Progress\n\nRecent developments have significantly improved"
+    ],
+    "claims": [
+      [
+        "# AI Voice Cloning Technology Report\n\n## Introduction\n\nAI voice cloning technology represents a significant advancement in artificial intelligence, enabling the creation of synthetic voices that closely mimic human speech patterns, intonations, and unique vocal characteristics."
+      ],
+      [
+        "This technology has rapidly evolved from experimental research to practical applications across various industries, including education, entertainment, accessibility services, and unfortunately, malicious activities."
+      ],
+      [
+        "## What is AI Voice Cloning?"
+      ],
+      [
+        "AI voice cloning is a technology that uses machine learning algorithms to analyze and replicate human voices."
+      ],
+      [
+        "The process involves training neural networks on audio samples of a target speaker to create a digital model that can generate new speech in that person's voice."
+      ],
+      [
+        "Modern systems can achieve remarkable accuracy with minimal input data - sometimes requiring less than a minute of audio recording."
+      ],
+      [
+        "The technology works by breaking down speech into fundamental components like pitch, tone, rhythm, and unique vocal characteristics, then reconstructing these elements to produce new speech that maintains the original speaker's identity."
+      ],
+      [
+        "## Development and Technical Progress\n\nRecent developments have significantly improved"
+      ]
+    ],
+    "citations": [
+      [
+        "d89bcbed-dac2-44f0-82b7-1a4d64b9940f_89942661",
+        "9dacbd3f-013e-444d-8a47-ee5706dbe14d_512424110",
+        "34de0889-ebe2-43ca-8092-c60a06081a43_342281847",
+        "7107d12f-eaff-441e-9e64-aa37f10d794e_913264890",
+        "df7ee29c-6910-41a8-ad58-e261eecf94bd_205553532",
+        "4daf25d9-c78c-4bc3-8686-380720603253_576558628",
+        "f9a625be-2737-4581-8b39-a6c427a41162_998921916",
+        "7f3cdfaa-1d4c-4b29-8820-2289c6eced39_393530102",
+        "bef6c239-458e-4746-90b5-ba199fc5b59e_413499299",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727",
+        "86a54bbc-a1a0-4ac5-a025-8accde4836d6_177262602",
+        "ff040a57-1da3-49b5-87a0-c24b15993919_667175998",
+        "74ea3903-8b96-4ace-8e0b-2334910cbec6_213036220",
+        "7ae99323-e04d-43c5-9dff-edb811412c3b_646207059",
+        "dd4a0108-30fa-47ea-b350-87ea8fae3f43_36229513",
+        "7169f5bb-ca74-4aa1-a118-adbb3ff187ae_592542176"
+      ],
+      [
+        "d89bcbed-dac2-44f0-82b7-1a4d64b9940f_89942661",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727"
+      ],
+      [
+        "d89bcbed-dac2-44f0-82b7-1a4d64b9940f_89942661",
+        "9dacbd3f-013e-444d-8a47-ee5706dbe14d_512424110",
+        "34de0889-ebe2-43ca-8092-c60a06081a43_342281847",
+        "7107d12f-eaff-441e-9e64-aa37f10d794e_913264890",
+        "df7ee29c-6910-41a8-ad58-e261eecf94bd_205553532",
+        "7f3cdfaa-1d4c-4b29-8820-2289c6eced39_393530102",
+        "4daf25d9-c78c-4bc3-8686-380720603253_576558628",
+        "f9a625be-2737-4581-8b39-a6c427a41162_998921916",
+        "bef6c239-458e-4746-90b5-ba199fc5b59e_413499299",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727",
+        "86a54bbc-a1a0-4ac5-a025-8accde4836d6_177262602",
+        "ff040a57-1da3-49b5-87a0-c24b15993919_667175998",
+        "74ea3903-8b96-4ace-8e0b-2334910cbec6_213036220",
+        "7ae99323-e04d-43c5-9dff-edb811412c3b_646207059",
+        "dd4a0108-30fa-47ea-b350-87ea8fae3f43_36229513",
+        "7169f5bb-ca74-4aa1-a118-adbb3ff187ae_592542176"
+      ],
+      [
+        "9dacbd3f-013e-444d-8a47-ee5706dbe14d_512424110",
+        "34de0889-ebe2-43ca-8092-c60a06081a43_342281847",
+        "df7ee29c-6910-41a8-ad58-e261eecf94bd_205553532",
+        "4daf25d9-c78c-4bc3-8686-380720603253_576558628",
+        "f9a625be-2737-4581-8b39-a6c427a41162_998921916",
+        "7f3cdfaa-1d4c-4b29-8820-2289c6eced39_393530102",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727",
+        "86a54bbc-a1a0-4ac5-a025-8accde4836d6_177262602",
+        "ff040a57-1da3-49b5-87a0-c24b15993919_667175998",
+        "74ea3903-8b96-4ace-8e0b-2334910cbec6_213036220",
+        "7ae99323-e04d-43c5-9dff-edb811412c3b_646207059",
+        "dd4a0108-30fa-47ea-b350-87ea8fae3f43_36229513",
+        "7169f5bb-ca74-4aa1-a118-adbb3ff187ae_592542176"
+      ],
+      [
+        "34de0889-ebe2-43ca-8092-c60a06081a43_342281847",
+        "f9a625be-2737-4581-8b39-a6c427a41162_998921916",
+        "7f3cdfaa-1d4c-4b29-8820-2289c6eced39_393530102",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727"
+      ],
+      [
+        "9dacbd3f-013e-444d-8a47-ee5706dbe14d_512424110",
+        "ff040a57-1da3-49b5-87a0-c24b15993919_667175998"
+      ],
+      [
+        "d89bcbed-dac2-44f0-82b7-1a4d64b9940f_89942661",
+        "f9a625be-2737-4581-8b39-a6c427a41162_998921916",
+        "7f3cdfaa-1d4c-4b29-8820-2289c6eced39_393530102",
+        "0bccf466-e3d4-44d5-83e5-1ea6c4a212b2_118401727",
+        "ff040a57-1da3-49b5-87a0-c24b15993919_667175998",
+        "dd4a0108-30fa-47ea-b350-87ea8fae3f43_36229513"
+      ],
+      [
+        "34de0889-ebe2-43ca-8092-c60a06081a43_342281847"
+      ]
+    ]
+  },
+  "1077": {
+    "prediction": "# Javier Milei's Policy Agenda in Argentina: A Comprehensive Analysis\n\n## Introduction\n\nJavier Milei, Argentina's newly elected president, represents a dramatic shift in the country's political and economic landscape. As a self-described libertarian economist who entered politics only two years ago, Milei has implemented one of the most radical policy agendas in Argentina's recent history, combining severe fiscal austerity, market liberalization, and institutional restructuring. ## Economic Reforms\n\n### Fiscal Austerity and Government Restructuring\n\nMilei's economic strategy centers on what he terms \"shock therapy\" - a rapid and comprehensive restructuring of Argentina's economy to address its severe inflation crisis and fiscal deficits. Key components include:\n\n**Massive Government Layoffs**: Milei announced plans to dismiss over 5,000 government employees who were hired before his inauguration, with some estimates suggesting the actual number could exceed 7,000. This represents a significant reduction in public sector employment, as Argentina's federal government",
+    "sentences": [
+      "# Javier Milei's Policy Agenda in Argentina: A Comprehensive Analysis\n\n## Introduction\n\nJavier Milei, Argentina's newly elected president, represents a dramatic shift in the country's political and economic landscape.",
+      "As a self-described libertarian economist who entered politics only two years ago, Milei has implemented one of the most radical policy agendas in Argentina's recent history, combining severe fiscal austerity, market liberalization, and institutional restructuring.",
+      "## Economic Reforms\n\n### Fiscal Austerity and Government Restructuring\n\nMilei's economic strategy centers on what he terms \"shock therapy\" - a rapid and comprehensive restructuring of Argentina's economy to address its severe inflation crisis and fiscal deficits.",
+      "Key components include:\n\n**Massive Government Layoffs**: Milei announced plans to dismiss over 5,000 government employees who were hired before his inauguration, with some estimates suggesting the actual number could exceed 7,000.",
+      "This represents a significant reduction in public sector employment, as Argentina's federal government"
+    ],
+    "claims": [
+      [
+        "# Javier Milei's Policy Agenda in Argentina: A Comprehensive Analysis\n\n## Introduction\n\nJavier Milei, Argentina's newly elected president, represents a dramatic shift in the country's political and economic landscape."
+      ],
+      [
+        "As a self-described libertarian economist who entered politics only two years ago, Milei has implemented one of the most radical policy agendas in Argentina's recent history, combining severe fiscal austerity, market liberalization, and institutional restructuring."
+      ],
+      [
+        "## Economic Reforms\n\n### Fiscal Austerity and Government Restructuring\n\nMilei's economic strategy centers on what he terms \"shock therapy\" - a rapid and comprehensive restructuring of Argentina's economy to address its severe inflation crisis and fiscal deficits."
+      ],
+      [
+        "Key components include:\n\n**Massive Government Layoffs**: Milei announced plans to dismiss over 5,000 government employees who were hired before his inauguration, with some estimates suggesting the actual number could exceed 7,000."
+      ],
+      [
+        "This represents a significant reduction in public sector employment, as Argentina's federal government"
+      ]
+    ],
+    "citations": [
+      [
+        "166b50bf-1c9f-46cc-9cc7-c69a94f5f193_305937397",
+        "5a46d272-05bc-4452-b127-e0027d5a2026_296114779",
+        "1cb68005-40e4-4251-ab5b-585d91879305_259416089",
+        "52e3c1e7-a8b3-482b-9c77-ed6b47adc45a_149620115",
+        "4502f8fe-6381-453f-961f-012433a331e0_140152243",
+        "d012778a-9f4a-4ba2-9d44-be49686af029_181357111",
+        "f7a8a946-871e-4b21-ad99-6480475e83c6_687909332",
+        "cc4b3410-2c88-4b03-a052-a6ae4ed915e5_227287545",
+        "7f19f324-d094-47e2-a91f-cc96d9b37017_879809498",
+        "22870f71-c289-438f-a54a-480999fbfc79_175451549",
+        "709a9aee-b34c-4645-b83e-d82d4c49ffda_810393728"
+      ],
+      [
+        "166b50bf-1c9f-46cc-9cc7-c69a94f5f193_305937397",
+        "b354cc18-b67c-4317-927c-5de7db84cbc8_242862553",
+        "d012778a-9f4a-4ba2-9d44-be49686af029_181357111",
+        "4502f8fe-6381-453f-961f-012433a331e0_140152243"
+      ],
+      [
+        "5a46d272-05bc-4452-b127-e0027d5a2026_296114779",
+        "f7a8a946-871e-4b21-ad99-6480475e83c6_687909332",
+        "a00395e2-e7af-4c70-b1c3-0630706d6ef5_318159249"
+      ],
+      [
+        "5a46d272-05bc-4452-b127-e0027d5a2026_296114779"
+      ],
+      [
+        "5a46d272-05bc-4452-b127-e0027d5a2026_296114779"
+      ]
+    ]
+  },
+  "1079": {
+    "prediction": "# Jane Goodall's Continuing Impact on Conservation: A Comprehensive Report\n\n## Introduction\n\nJane Goodall's legacy in conservation extends far beyond her groundbreaking research with chimpanzees in Tanzania. At age 92, she continues to be a powerful voice for environmental protection and animal welfare, inspiring global action through education, advocacy, and community-based initiatives. ## Current Global Conservation Impact\n\n### The Roots & Shoots Program\n\nGoodall's most significant ongoing contribution is the Jane Goodall Institute's Roots & Shoots program, which operates in over 100 countries. This youth-led community action program empowers young people to identify problems in their communities related to people, animals, and the environment, then take action to solve them. The program exemplifies her belief that \"every individual matters\" and demonstrates how grassroots efforts can create meaningful change. ### Educational Outreach and Awareness\n\nGoodall continues to travel extensively (over 300 days per year), delivering lectures and participating in educational initiatives worldwide.",
+    "sentences": [
+      "# Jane Goodall's Continuing Impact on Conservation: A Comprehensive Report\n\n## Introduction\n\nJane Goodall's legacy in conservation extends far beyond her groundbreaking research with chimpanzees in Tanzania.",
+      "At age 92, she continues to be a powerful voice for environmental protection and animal welfare, inspiring global action through education, advocacy, and community-based initiatives.",
+      "## Current Global Conservation Impact\n\n### The Roots & Shoots Program\n\nGoodall's most significant ongoing contribution is the Jane Goodall Institute's Roots & Shoots program, which operates in over 100 countries.",
+      "This youth-led community action program empowers young people to identify problems in their communities related to people, animals, and the environment, then take action to solve them.",
+      "The program exemplifies her belief that \"every individual matters\" and demonstrates how grassroots efforts can create meaningful change.",
+      "### Educational Outreach and Awareness\n\nGoodall continues to travel extensively (over 300 days per year), delivering lectures and participating in educational initiatives worldwide."
+    ],
+    "claims": [
+      [
+        "# Jane Goodall's Continuing Impact on Conservation: A Comprehensive Report\n\n## Introduction\n\nJane Goodall's legacy in conservation extends far beyond her groundbreaking research with chimpanzees in Tanzania."
+      ],
+      [
+        "At age 92, she continues to be a powerful voice for environmental protection and animal welfare, inspiring global action through education, advocacy, and community-based initiatives."
+      ],
+      [
+        "## Current Global Conservation Impact\n\n### The Roots & Shoots Program\n\nGoodall's most significant ongoing contribution is the Jane Goodall Institute's Roots & Shoots program, which operates in over 100 countries."
+      ],
+      [
+        "This youth-led community action program empowers young people to identify problems in their communities related to people, animals, and the environment, then take action to solve them."
+      ],
+      [
+        "The program exemplifies her belief that \"every individual matters\" and demonstrates how grassroots efforts can create meaningful change."
+      ],
+      [
+        "### Educational Outreach and Awareness\n\nGoodall continues to travel extensively (over 300 days per year), delivering lectures and participating in educational initiatives worldwide."
+      ]
+    ],
+    "citations": [
+      [
+        "4be6b794-d6a7-4fdd-8e6b-c9651f98fb7a_758012137"
+      ],
+      [
+        "d076d361-4769-408c-ba73-6dc8c36241b2_420889844"
+      ],
+      [
+        "751e2f47-5f43-415a-889c-2ce33cf0c474_271674498"
+      ],
+      [
+        "65f484f6-3c7d-4f0e-8c4e-90dd7da97c97_462630579"
+      ],
+      [
+        "65f484f6-3c7d-4f0e-8c4e-90dd7da97c97_462630579"
+      ],
+      [
+        "953e8746-db1d-4db8-9477-f5665af41720_253253671"
+      ]
+    ]
+  },
+  "1081": {
+    "prediction": "# Quantum Computing \"Arms\" Race: A Comprehensive Report\n\n## Executive Summary\n\nThe global quantum computing landscape represents a high-stakes technological competition between nations and corporations, with significant investments being made to establish leadership in what is widely considered the next computing revolution. This report examines the leading players, their achievements, lessons learned, and investment patterns in the quantum computing field. ## Leading Countries in Quantum Computing Development\n\n### China\nChina has emerged as a major force in quantum computing with substantial government investment of $9. 7 billion. Key achievements include:\n\n- **Wuyan System**: China delivered its first practical quantum computer system to a customer, making it the third country (after Canada and the US) to provide a complete quantum computer system. This 24-qubit system was built by Origin Quantum Computing Technology using superconducting technology. - **Jiuzhang 2**: Claimed to be the fastest quantum computer in history, reportedly a million times more powerful than Google's quantum machine",
+    "sentences": [
+      "# Quantum Computing \"Arms\" Race: A Comprehensive Report\n\n## Executive Summary\n\nThe global quantum computing landscape represents a high-stakes technological competition between nations and corporations, with significant investments being made to establish leadership in what is widely considered the next computing revolution.",
+      "This report examines the leading players, their achievements, lessons learned, and investment patterns in the quantum computing field.",
+      "## Leading Countries in Quantum Computing Development\n\n### China\nChina has emerged as a major force in quantum computing with substantial government investment of $9.",
+      "7 billion.",
+      "Key achievements include:\n\n- **Wuyan System**: China delivered its first practical quantum computer system to a customer, making it the third country (after Canada and the US) to provide a complete quantum computer system.",
+      "This 24-qubit system was built by Origin Quantum Computing Technology using superconducting technology.",
+      "- **Jiuzhang 2**: Claimed to be the fastest quantum computer in history, reportedly a million times more powerful than Google's quantum machine"
+    ],
+    "claims": [
+      [
+        "# Quantum Computing \"Arms\" Race: A Comprehensive Report\n\n## Executive Summary\n\nThe global quantum computing landscape represents a high-stakes technological competition between nations and corporations, with significant investments being made to establish leadership in what is widely considered the next computing revolution."
+      ],
+      [
+        "This report examines the leading players, their achievements, lessons learned, and investment patterns in the quantum computing field."
+      ],
+      [
+        "## Leading Countries in Quantum Computing Development\n\n### China\nChina has emerged as a major force in quantum computing with substantial government investment of $9."
+      ],
+      [
+        "7 billion."
+      ],
+      [
+        "Key achievements include:\n\n- **Wuyan System**: China delivered its first practical quantum computer system to a customer, making it the third country (after Canada and the US) to provide a complete quantum computer system."
+      ],
+      [
+        "This 24-qubit system was built by Origin Quantum Computing Technology using superconducting technology."
+      ],
+      [
+        "- **Jiuzhang 2**: Claimed to be the fastest quantum computer in history, reportedly a million times more powerful than Google's quantum machine"
+      ]
+    ],
+    "citations": [
+      [
+        "47613c50-be86-4a1c-b220-1c435aa61837_173236477",
+        "95e4d799-e482-45e2-92da-7068b9b527b5_232474591",
+        "47a82bb6-96d5-41c8-ac58-d56e5bfa4070_373666335",
+        "9c3176a9-1b4c-4b46-a54c-239b709436c3_419379195",
+        "7a29bb15-e107-4459-bc23-25c097a3f3b7_852719075",
+        "e77db027-ab98-45bb-a6ab-8c5b6d8ac40b_75356173",
+        "7fd60d89-f576-4c9e-ba47-9999db2ea677_1039444224",
+        "57c6385e-d3f9-4797-838b-2f81c8d70c61_424133910"
+      ],
+      [
+        "47613c50-be86-4a1c-b220-1c435aa61837_173236477",
+        "95e4d799-e482-45e2-92da-7068b9b527b5_232474591",
+        "9c3176a9-1b4c-4b46-a54c-239b709436c3_419379195",
+        "e77db027-ab98-45bb-a6ab-8c5b6d8ac40b_75356173"
+      ],
+      [
+        "47613c50-be86-4a1c-b220-1c435aa61837_173236477",
+        "9c3176a9-1b4c-4b46-a54c-239b709436c3_419379195",
+        "47a82bb6-96d5-41c8-ac58-d56e5bfa4070_373666335"
+      ],
+      [
+        "fc746cfa-aff6-463e-966b-21f0a4338fd6_1045208500"
+      ],
+      [
+        "9c3176a9-1b4c-4b46-a54c-239b709436c3_419379195"
+      ],
+      [
+        "9c3176a9-1b4c-4b46-a54c-239b709436c3_419379195"
+      ],
+      [
+        "474a37c1-ad62-42dd-9a9b-97267954238f_1059733814"
+      ]
+    ]
+  },
+  "1083": {
+    "prediction": "# The Extinction of the Woolly Mammoth: A Comprehensive Environmental Science Report\n\n## Introduction\n\nThe woolly mammoth (Mammuthus primigenius) represents one of the most iconic examples of megafauna extinction at the end of the Pleistocene epoch. Understanding the factors that led to their disappearance provides crucial insights into species extinction dynamics and human impact on prehistoric ecosystems. This report examines both environmental and anthropogenic factors that contributed to the mammoth's extinction. ## Environmental Factors: Climate Change and Habitat Transformation\n\n### Climate-Driven Habitat Loss\n\nResearch published in Nature (2021) demonstrates that climate change was the primary driver of woolly mammoth extinction. As the last ice age ended approximately 11,700 years ago, global temperatures rose significantly, leading to dramatic changes in Arctic ecosystems. The mammoth's natural habitat - the mammoth steppe - consisted of open grasslands that disappeared as the climate warmed. ### Ecosystem Transformation\n\nProfessor",
+    "sentences": [
+      "# The Extinction of the Woolly Mammoth: A Comprehensive Environmental Science Report\n\n## Introduction\n\nThe woolly mammoth (Mammuthus primigenius) represents one of the most iconic examples of megafauna extinction at the end of the Pleistocene epoch.",
+      "Understanding the factors that led to their disappearance provides crucial insights into species extinction dynamics and human impact on prehistoric ecosystems.",
+      "This report examines both environmental and anthropogenic factors that contributed to the mammoth's extinction.",
+      "## Environmental Factors: Climate Change and Habitat Transformation\n\n### Climate-Driven Habitat Loss\n\nResearch published in Nature (2021) demonstrates that climate change was the primary driver of woolly mammoth extinction.",
+      "As the last ice age ended approximately 11,700 years ago, global temperatures rose significantly, leading to dramatic changes in Arctic ecosystems.",
+      "The mammoth's natural habitat - the mammoth steppe - consisted of open grasslands that disappeared as the climate warmed.",
+      "### Ecosystem Transformation\n\nProfessor"
+    ],
+    "claims": [
+      [
+        "# The Extinction of the Woolly Mammoth: A Comprehensive Environmental Science Report\n\n## Introduction\n\nThe woolly mammoth (Mammuthus primigenius) represents one of the most iconic examples of megafauna extinction at the end of the Pleistocene epoch."
+      ],
+      [
+        "Understanding the factors that led to their disappearance provides crucial insights into species extinction dynamics and human impact on prehistoric ecosystems."
+      ],
+      [
+        "This report examines both environmental and anthropogenic factors that contributed to the mammoth's extinction."
+      ],
+      [
+        "## Environmental Factors: Climate Change and Habitat Transformation\n\n### Climate-Driven Habitat Loss\n\nResearch published in Nature (2021) demonstrates that climate change was the primary driver of woolly mammoth extinction."
+      ],
+      [
+        "As the last ice age ended approximately 11,700 years ago, global temperatures rose significantly, leading to dramatic changes in Arctic ecosystems."
+      ],
+      [
+        "The mammoth's natural habitat - the mammoth steppe - consisted of open grasslands that disappeared as the climate warmed."
+      ],
+      [
+        "### Ecosystem Transformation\n\nProfessor"
+      ]
+    ],
+    "citations": [
+      [
+        "6e875fd5-8b9f-4a3c-89e3-c522ed5d041d_983323011"
+      ],
+      [
+        "41ce054d-4c6b-466c-97fb-9e201ff60f50_176793442",
+        "ff8d29bb-af9d-4a89-b001-0c5acdf8a246_260338744",
+        "c182c505-0548-4872-aff7-786584bdc378_46468782",
+        "0afc8162-d680-4bd3-b656-16dd7bfe6439_749291294",
+        "57f27867-68b8-4890-b216-544d521e41ad_571830235",
+        "6b7d3628-cb4f-42ca-9052-9acf862ba116_24012343",
+        "811ebf51-2133-41e0-bba2-3fdae8ae6a70_246058913",
+        "b580e5c5-46b3-4379-9825-2541100ae9d7_265863099"
+      ],
+      [
+        "811ebf51-2133-41e0-bba2-3fdae8ae6a70_246058913"
+      ],
+      [
+        "6e875fd5-8b9f-4a3c-89e3-c522ed5d041d_983323011",
+        "ff8d29bb-af9d-4a89-b001-0c5acdf8a246_260338744"
+      ],
+      [
+        "6e875fd5-8b9f-4a3c-89e3-c522ed5d041d_983323011"
+      ],
+      [
+        "6e875fd5-8b9f-4a3c-89e3-c522ed5d041d_983323011"
+      ],
+      [
+        "ff8d29bb-af9d-4a89-b001-0c5acdf8a246_260338744"
+      ]
+    ]
+  },
+  "1085": {
+    "prediction": "# Greenland Rare Earth Minerals Investment Report\n\n## Executive Summary\n\nGreenland possesses significant rare earth mineral reserves that present potential investment opportunities. The country's vast untapped resources, particularly in critical minerals essential for the global energy transition, have attracted international attention from both corporations and governments. ## Rare Earth Mineral Reserves and Value\n\nGreenland's rare earth deposits are among the world's most significant untapped resources. The country holds substantial reserves of critical minerals including:\n- Neodymium and praseodymium (NdPr) - essential for permanent magnets in electric vehicles and wind turbines\n- Dysprosium and terbium - critical for high-performance magnets\n- Other heavy rare earth elements\n\nThe estimated value of these deposits runs into billions of dollars, though exact figures depend on global commodity prices and extraction costs. ## Key Deposit Locations\n\n### Major Known Deposits:\n1. **Kvanefjeld Project** - One of the world's largest undeveloped rare earth projects, containing one",
+    "sentences": [
+      "# Greenland Rare Earth Minerals Investment Report\n\n## Executive Summary\n\nGreenland possesses significant rare earth mineral reserves that present potential investment opportunities.",
+      "The country's vast untapped resources, particularly in critical minerals essential for the global energy transition, have attracted international attention from both corporations and governments.",
+      "## Rare Earth Mineral Reserves and Value\n\nGreenland's rare earth deposits are among the world's most significant untapped resources.",
+      "The country holds substantial reserves of critical minerals including:\n- Neodymium and praseodymium (NdPr) - essential for permanent magnets in electric vehicles and wind turbines\n- Dysprosium and terbium - critical for high-performance magnets\n- Other heavy rare earth elements\n\nThe estimated value of these deposits runs into billions of dollars, though exact figures depend on global commodity prices and extraction costs.",
+      "## Key Deposit Locations\n\n### Major Known Deposits:\n1.",
+      "**Kvanefjeld Project** - One of the world's largest undeveloped rare earth projects, containing one"
+    ],
+    "claims": [
+      [
+        "# Greenland Rare Earth Minerals Investment Report\n\n## Executive Summary\n\nGreenland possesses significant rare earth mineral reserves that present potential investment opportunities."
+      ],
+      [
+        "The country's vast untapped resources, particularly in critical minerals essential for the global energy transition, have attracted international attention from both corporations and governments."
+      ],
+      [
+        "## Rare Earth Mineral Reserves and Value\n\nGreenland's rare earth deposits are among the world's most significant untapped resources."
+      ],
+      [
+        "The country holds substantial reserves of critical minerals including:\n- Neodymium and praseodymium (NdPr) - essential for permanent magnets in electric vehicles and wind turbines\n- Dysprosium and terbium - critical for high-performance magnets\n- Other heavy rare earth elements\n\nThe estimated value of these deposits runs into billions of dollars, though exact figures depend on global commodity prices and extraction costs."
+      ],
+      [
+        "## Key Deposit Locations\n\n### Major Known Deposits:\n1."
+      ],
+      [
+        "**Kvanefjeld Project** - One of the world's largest undeveloped rare earth projects, containing one"
+      ]
+    ],
+    "citations": [
+      [
+        "ed979ec0-f08a-43ae-90a9-eff3ff4ef0d0_293731257",
+        "65fbc85d-e429-4d5a-9efc-ced8faf79161_184805397"
+      ],
+      [
+        "360c7190-a87f-4946-ba77-21c7559936dd_702516430",
+        "e003b715-73b5-4736-9382-415ac0cee213_28732073",
+        "df44fde5-b4f3-4d2b-a7e9-ab3cadca53cd_1044357772",
+        "d5ede3e0-3357-43f4-8e04-0d81f650e9b9_971047613",
+        "440e1d70-eecb-4303-90e8-0569d7c4e6c7_39391208",
+        "ec91c5a1-4bf3-433f-85f6-fa1970fd8f51_427188065"
+      ],
+      [
+        "f423bcbb-0322-4d99-b2c9-5c9d8a5833ac_399255734"
+      ],
+      [
+        "ec91c5a1-4bf3-433f-85f6-fa1970fd8f51_427188065"
+      ],
+      [
+        "22372dbc-11a7-4d4c-b68f-0d4e14b210e0_805191511"
+      ],
+      [
+        "87a36947-ece2-4a31-9a37-01e8aa2208d4_790091533",
+        "65fbc85d-e429-4d5a-9efc-ced8faf79161_184805397",
+        "6afe4f2a-2615-4a87-aa84-962843e7e858_940628298"
+      ]
+    ]
+  },
+  "1087": {
+    "prediction": "# India-Russia Relations Under Modi and Putin: Evolution and Strategic Dynamics\n\n## Executive Summary\n\nThe India-Russia relationship under Prime Minister Narendra Modi and President Vladimir Putin has evolved into a complex strategic partnership that balances traditional ties with emerging geopolitical realities. Despite global pressures and shifting alliances, particularly in the context of India's rivalry with China, the relationship has maintained its fundamental character while adapting to new challenges. ## Historical Continuity and Modern Adaptation\n\nThe India-Russia partnership represents one of the world's most enduring strategic relationships, built on decades of cooperation dating back to the Soviet era. Under Modi and Putin's leadership, this relationship has been characterized by:\n\n- **Continued High-Level Engagement**: Regular annual summits alternating between India and Russia, with Putin's visits marking significant diplomatic priorities even during the pandemic\n- **Strategic Partnership Reinforcement**: The relationship has been consistently described as a \"Special and Privileged Strategic Partnership\"\n- **Multilateral Cooperation**: Both nations coordinate on regional and international issues",
+    "sentences": [
+      "# India-Russia Relations Under Modi and Putin: Evolution and Strategic Dynamics\n\n## Executive Summary\n\nThe India-Russia relationship under Prime Minister Narendra Modi and President Vladimir Putin has evolved into a complex strategic partnership that balances traditional ties with emerging geopolitical realities.",
+      "Despite global pressures and shifting alliances, particularly in the context of India's rivalry with China, the relationship has maintained its fundamental character while adapting to new challenges.",
+      "## Historical Continuity and Modern Adaptation\n\nThe India-Russia partnership represents one of the world's most enduring strategic relationships, built on decades of cooperation dating back to the Soviet era.",
+      "Under Modi and Putin's leadership, this relationship has been characterized by:\n\n- **Continued High-Level Engagement**: Regular annual summits alternating between India and Russia, with Putin's visits marking significant diplomatic priorities even during the pandemic\n- **Strategic Partnership Reinforcement**: The relationship has been consistently described as a \"Special and Privileged Strategic Partnership\"\n- **Multilateral Cooperation**: Both nations coordinate on regional and international issues"
+    ],
+    "claims": [
+      [
+        "# India-Russia Relations Under Modi and Putin: Evolution and Strategic Dynamics\n\n## Executive Summary\n\nThe India-Russia relationship under Prime Minister Narendra Modi and President Vladimir Putin has evolved into a complex strategic partnership that balances traditional ties with emerging geopolitical realities."
+      ],
+      [
+        "Despite global pressures and shifting alliances, particularly in the context of India's rivalry with China, the relationship has maintained its fundamental character while adapting to new challenges."
+      ],
+      [
+        "## Historical Continuity and Modern Adaptation\n\nThe India-Russia partnership represents one of the world's most enduring strategic relationships, built on decades of cooperation dating back to the Soviet era."
+      ],
+      [
+        "Under Modi and Putin's leadership, this relationship has been characterized by:\n\n- **Continued High-Level Engagement**: Regular annual summits alternating between India and Russia, with Putin's visits marking significant diplomatic priorities even during the pandemic\n- **Strategic Partnership Reinforcement**: The relationship has been consistently described as a \"Special and Privileged Strategic Partnership\"\n- **Multilateral Cooperation**: Both nations coordinate on regional and international issues"
+      ]
+    ],
+    "citations": [
+      [
+        "cc52cc7d-e6fa-463d-afae-b89694d5e764_433464484",
+        "a75cd0ab-82a3-4e30-b359-0c096ab4b861_84108433",
+        "5d2aa3ea-03e3-4be1-9776-22b48d27873b_405058174",
+        "7eafb352-b81a-4ae4-9ba4-5bb8f62e5004_510464338",
+        "91e27055-0048-4c47-8be0-8cce4e68739a_835114973",
+        "b3ed5acb-2395-4d20-b5e9-1695b173a258_607617603",
+        "1b00312d-896f-4b15-adc7-3488cc08b102_519520746",
+        "5e5bc85c-68f7-4bdc-943d-afe175b3dc6f_946376914",
+        "09a3fee9-d8bc-4d37-bf6d-144412972cea_111458900",
+        "997d5424-bf51-4cc8-b41c-9375c62d6653_332691072",
+        "e4c43534-8cf1-43c0-a42b-eb87a81fa36b_868308520",
+        "e47cd379-b280-4f6f-a9fb-3c5929279132_739181132"
+      ],
+      [
+        "d5eae718-53c5-411e-9d20-8bf9c9074757_849385074"
+      ],
+      [
+        "cc52cc7d-e6fa-463d-afae-b89694d5e764_433464484",
+        "a75cd0ab-82a3-4e30-b359-0c096ab4b861_84108433",
+        "91e27055-0048-4c47-8be0-8cce4e68739a_835114973",
+        "6fe6e182-6c1a-4d14-9f7d-b091326f3e4a_95373509",
+        "e4c43534-8cf1-43c0-a42b-eb87a81fa36b_868308520"
+      ],
+      [
+        "a75cd0ab-82a3-4e30-b359-0c096ab4b861_84108433",
+        "5d2aa3ea-03e3-4be1-9776-22b48d27873b_405058174",
+        "7eafb352-b81a-4ae4-9ba4-5bb8f62e5004_510464338",
+        "91e27055-0048-4c47-8be0-8cce4e68739a_835114973",
+        "b3ed5acb-2395-4d20-b5e9-1695b173a258_607617603",
+        "5e5bc85c-68f7-4bdc-943d-afe175b3dc6f_946376914",
+        "09a3fee9-d8bc-4d37-bf6d-144412972cea_111458900",
+        "997d5424-bf51-4cc8-b41c-9375c62d6653_332691072",
+        "e47cd379-b280-4f6f-a9fb-3c5929279132_739181132"
+      ]
+    ]
+  }
+}

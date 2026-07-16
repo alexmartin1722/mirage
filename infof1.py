@@ -1,33 +1,51 @@
+"""Generic InfoF1 driver.
+
+Source-agnostic: works with any predicted text + claims and reference text +
+claims.  No video/audio/document assumptions — just text-based reference
+evaluation using an LLM scorer.
+
+Prediction format (JSON, keyed by instance ID):
+{
+  "<id>": {
+    "prediction": "generated text ...",
+    "claims": [["claim 1a", "claim 1b"], ["claim 2a"]]
+  }
+}
+
+Reference format (JSON, keyed by instance ID):
+{
+  "<id>": {
+    "article": "reference text ...",
+    "claims": ["ref claim 1", "ref claim 2"]
+  }
+}
+"""
+
 import os
 import json
 import argparse
+import logging
 
 from mirage.metrics.infof1 import f1_score
 from mirage.prompts import CLAIM_VERIFICATION_TEXT_USER_PROMPT
-from typing import List, Dict, Any, Tuple
+from mirage.dedup import deduplicate_claims_exact, deduplicate_claims_semantic, create_text_scorer
+from mirage.driver_common import (
+    resolve_model_config, add_common_args, parse_args_with_config,
+    extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
+)
 
 import datasets
 import evaluate
 
-_DESCRIPTION = """\
-Info F1 Metric 
-"""
+logger = logging.getLogger(__name__)
 
-_KWARGS_DESCRIPTION = """
-Info F1 Metrics
-
-"""
-
-_CITATION = """\
-
-"""
 
 class InfoF1(evaluate.Metric):
     def _info(self):
         return evaluate.MetricInfo(
-            description=_DESCRIPTION,
-            citation=_CITATION,
-            inputs_description=_KWARGS_DESCRIPTION,
+            description="Info F1 Metric",
+            citation="",
+            inputs_description="Info F1 Metrics",
             features=[
                 datasets.Features(
                     {
@@ -37,181 +55,138 @@ class InfoF1(evaluate.Metric):
                 )
             ],
             codebase_urls=[""],
-            reference_urls=[
-                "",
-                "",
-            ],
+            reference_urls=["", ""],
         )
-    
+
     def _compute(
-        self, 
+        self,
         predictions,
         references,
         predicted_claims=None,
         reference_claims=None,
-        relevant_videos: List[str] = None,
-        eval_type: str = "reference",
-        text_scorer: str = "Qwen/Qwen2.5-7B-Instruct",
-        video_scorer: str = "Qwen/Qwen2.5-VL-7B-Instruct",
-        prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+        eval_type="reference",
+        text_scorer="Qwen/Qwen2.5-7B-Instruct",
+        prompt=CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+        api_config=None,
+        unli_config=None,
+        return_all_judgments=False,
     ):
-        
-        scores = f1_score(
+        return f1_score(
             predicted_claims=predicted_claims,
             predicted_contexts=predictions,
             reference_claims=reference_claims,
             reference_contexts=references,
-            relevant_videos=relevant_videos,
             eval_type=eval_type,
             text_scorer=text_scorer,
-            video_scorer=video_scorer,
+            video_scorer=text_scorer,
             user_prompt=prompt,
+            api_config=api_config,
+            unli_config=unli_config,
+            return_all_judgments=return_all_judgments,
         )
-        return scores
-    
+
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Info F1 Metric")
-    parser.add_argument(
-        '--eval_type',
-        choices=['reference', 'collection'],
-        default='reference',
-        help='Type of evaluation to perform. \
-            Reference evaluates precision against the reference text. \
-            Collection evaluates precision against the video collection.'
+    parser = argparse.ArgumentParser(
+        description="InfoF1 — generic, source-agnostic evaluation. "
+                    "Works with any text-based predictions and references.",
     )
-    parser.add_argument(
-        '--prediction',
-        type=str,
-        default='data/wikivideo/model_preds/qwen3_llm_only_relevant_citations.json',
-        help='Path to the prediction file'
-    )
-    parser.add_argument(
-        '--reference',
-        type=str,
-        default='data/wikivideo/human_eval_subset.json',
-        help='Path to the reference file'
-    )
-    parser.add_argument(
-        '--video_dir',
-        type=str,
-        default='/exp/amartin/wikivideo/all_videos',
-        help='Path to the videos'
-    )
-    parser.add_argument(
-        '--output_dir',
-        type=str,
-        default='data/wikivideo/model_preds/metric_outputs',
-    )
-    parser.add_argument(
-        '--model_name',
-        type=str,
-        default='qwen_7b',
-    )
-    parser.add_argument(
-        '--cache_dir',
-        type=str,
-        default='/exp/amartin/models/LLMs',
-    )
-    args = parser.parse_args()
-    return args
+    add_common_args(parser, model_name_default="qwen_7b")
+    parser.add_argument('--prediction', type=str, required=True,
+                        help='Path to the prediction JSON')
+    parser.add_argument('--reference', type=str, required=True,
+                        help='Path to the reference JSON')
+    parser.add_argument('--output_dir', type=str, default='outputs')
+    return parse_args_with_config(parser)
+
 
 def main():
+    logging.basicConfig(level=logging.INFO)
     args = parse_args()
 
-    prediction_json = json.load(open(args.prediction))
-    reference_json = json.load(open(args.reference))
+    with open(args.prediction) as f:
+        prediction_json = json.load(f)
+    with open(args.reference) as f:
+        reference_json = json.load(f)
 
-    relevant_videos = {}
-    for instance in reference_json:
-        videos = reference_json[instance]['videos']
-        relevant_videos[instance] = videos
+    text_verifier, _, api_config, unli_config = resolve_model_config(args)
+
+    dedup_scorer = None
+    if args.deduplicate_claims == 'semantic':
+        dedup_scorer = create_text_scorer(text_verifier, api_config=api_config, unli_config=unli_config)
 
     infof1 = InfoF1()
-    scores = {}
-    
+
     predictions_inputs = {
         "predictions": [],
         "references": [],
         "predicted_claims": [],
         "reference_claims": [],
-        "relevant_videos": [],
         "topics": [],
     }
+    dedup_report = {}
 
-    for instance in prediction_json: 
+    for instance in prediction_json:
+        if instance not in reference_json:
+            logger.warning("Instance '%s' not in reference, skipping", instance)
+            continue
+
         predictions_inputs['topics'].append(instance)
-        reference_instance = reference_json[instance]
-        videos = relevant_videos[instance]
-
-        if args.eval_type == 'collection':
-            relevant_video_paths = []
-            for video_id in relevant_videos[instance]:
-                video_path = os.path.join(args.video_dir, f"{video_id}.mp4")
-                if os.path.exists(video_path):
-                    relevant_video_paths.append(video_path)
-                else:
-                    print(f"Warning: Video {video_path} does not exist.")
+        ref = reference_json[instance]
 
         prediction = prediction_json[instance]['prediction']
         predicted_claims = []
         for sent_claims in prediction_json[instance]['claims']:
             for claim in sent_claims:
+                if isinstance(claim, dict):
+                    claim = claim.get('claim', '')
                 predicted_claims.append(claim)
+        original_claims = list(predicted_claims)
 
-        
-        reference = reference_instance['article']
-        reference_claims = []
-        claim_support_notions = reference_instance['claims_to_supporting_videos']
-        for claim in claim_support_notions:
-            if len(claim_support_notions[claim]['supporting_videos']) > 0:
-                reference_claims.append(claim)
+        if args.deduplicate_claims == 'exact':
+            predicted_claims = deduplicate_claims_exact(predicted_claims)
+        elif args.deduplicate_claims == 'semantic':
+            if dedup_scorer is None:
+                logger.warning("Semantic dedup requested for '%s' but scorer is None, skipping", instance)
+            else:
+                predicted_claims = deduplicate_claims_semantic(predicted_claims, dedup_scorer)
 
-         
+        if args.deduplicate_claims != 'none':
+            dedup_report[instance] = build_dedup_report_entry(
+                args.deduplicate_claims, original_claims, predicted_claims,
+            )
+
+        reference_claims = ref.get('claims', [])
+        if isinstance(reference_claims, dict):
+            reference_claims = list(reference_claims.keys())
+
         predictions_inputs['predictions'].append(prediction)
-        predictions_inputs['references'].append(reference)
+        predictions_inputs['references'].append(ref['article'])
         predictions_inputs['predicted_claims'].append(predicted_claims)
         predictions_inputs['reference_claims'].append(reference_claims)
-        if args.eval_type == 'collection':
-            predictions_inputs['relevant_videos'].append(relevant_video_paths)
-
-
-    if args.model_name == 'qwen_72b':
-        text_verifier = 'Qwen/Qwen2.5-72B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-72B-Instruct'
-    elif args.model_name == 'qwen_7b':
-        text_verifier = 'Qwen/Qwen2.5-7B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-7B-Instruct'
-    else:
-        text_verifier = 'Qwen/Qwen2.5-3B-Instruct'
-        video_verifier = 'Qwen/Qwen2.5-VL-3B-Instruct'
 
     scores = infof1.compute(
         predictions=predictions_inputs['predictions'],
         references=predictions_inputs['references'],
         predicted_claims=predictions_inputs['predicted_claims'],
         reference_claims=predictions_inputs['reference_claims'],
-        relevant_videos=predictions_inputs.get('relevant_videos', None),
+        eval_type="reference",
         text_scorer=text_verifier,
-        video_scorer=video_verifier,
-        eval_type=args.eval_type,
+        api_config=api_config,
+        unli_config=unli_config,
+        return_all_judgments=args.dump_claim_verdicts,
     )
 
-    output_scores = {}
-    for i, topic in enumerate(predictions_inputs['topics']):
-        output_scores[topic] = scores[i]
-
-    output_file_name = args.prediction.split('/')[-1].replace('.json', f'_{args.eval_type}_info_f1_scores')
-    output_file_name = output_file_name + f"_{args.model_name.replace('/', '-')}.json"
+    output_scores, claim_verdicts = extract_scores_and_verdicts(
+        scores, predictions_inputs['topics'], args.dump_claim_verdicts,
+    )
     os.makedirs(args.output_dir, exist_ok=True)
-    with open(os.path.join(args.output_dir, output_file_name), 'w') as f:
-        json.dump(output_scores, f, indent=4)
-        
-    print(f"wrote to {os.path.join(args.output_dir, output_file_name)}")
+    write_outputs(
+        args.output_dir, args.prediction, "reference", args.model_name,
+        "info_f1_scores", output_scores, claim_verdicts, dedup_report,
+        extra_flags={"deduplicate_claims": args.deduplicate_claims},
+    )
 
 
 if __name__ == "__main__":
     main()
-        
-        
-

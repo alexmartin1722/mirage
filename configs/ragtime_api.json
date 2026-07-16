@@ -1,0 +1,10 @@
+{
+    "eval_type": "reference",
+    "reference": "data/ragtime/ragtime_reference.json",
+    "output_dir": "outputs/ragtime",
+    "model_name": "api",
+    "api_key": "dummy",
+    "temperature": 0.0,
+    "max_tokens": 10,
+    "deduplicate_claims": "none"
+}
