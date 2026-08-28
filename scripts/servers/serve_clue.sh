@@ -16,7 +16,7 @@
 #       bash scripts/servers/serve_clue.sh
 #
 #   # Or submit via SLURM:
-#   sbatch scripts/serve_clue.sh
+#   sbatch scripts/servers/serve_clue.sh
 #
 # Once ready, the server URL is written to $READY_FILE.
 # Then run evaluation with:
@@ -57,17 +57,23 @@ module load ffmpeg/6.0.1
 HOST=$(hostname)
 echo "Starting CLUE server on $HOST:$PORT"
 
+# Under sbatch, $0 is Slurm's spooled copy of this script, so its dirname does
+# not contain serve_clue.py.  CLUE_APP_DIR lets the caller point at the real
+# scripts/servers directory; the dirname fallback keeps direct `bash` runs working.
+APP_DIR="${CLUE_APP_DIR:-$(dirname "$0")}"
 python -m uvicorn serve_clue:app \
     --host 0.0.0.0 \
     --port "$PORT" \
     --log-level info \
-    --app-dir "$(dirname "$0")" &
+    --app-dir "$APP_DIR" &
 
 SERVER_PID=$!
 
 echo "Waiting for server to become ready (PID=$SERVER_PID) ..."
 TRIES=0
-MAX_TRIES=180
+# Readiness budget. Loading the 3B checkpoint off shared storage can exceed 15
+# minutes when several servers start at once, so make this overridable.
+MAX_TRIES="${CLUE_MAX_READY_TRIES:-180}"
 until curl -sf "http://localhost:${PORT}/health" > /dev/null 2>&1; do
     TRIES=$((TRIES + 1))
     if [ $TRIES -ge $MAX_TRIES ]; then

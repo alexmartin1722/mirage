@@ -1,0 +1,6 @@
+Claim associated with this one cited video:
+<claim>
+{claim}
+</claim>
+
+Does the visible video evidence, including any text visibly rendered in the frames, fully support the claim? Output exactly one lowercase token: yes or no.

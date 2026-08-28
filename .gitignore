@@ -5,7 +5,10 @@ wikivideo/model_preds/no_claims/
 tmp/
 logs/
 outputs/
+/smoke/outputs/
 .claude/
+.agents/
+.codex/
 _tmp/
 .scripts_internal/
 
@@ -183,3 +186,16 @@ cython_debug/
 .pypirc
 *.slurm
 wandb/
+
+# Benchmax / calibration / sweep tooling and their outputs. These are research
+# scaffolding, not shipped code: manifest builders, candidate grids, selectors,
+# endpoint pools, the analysis scripts, and every sweep artifact. `smoke` is a
+# symlink kept only so in-flight jobs resolve their paths.
+/.internal/
+/smoke
+
+# Rendered paper tables (AGREEMENTS / CLUE_AGREEMENTS, .md and .tex). These are
+# generated artifacts, rebuilt from the computed agreement data, so the numbers
+# live with the code that produces them rather than as a checked-in copy that
+# can silently go stale.
+/.paper_tables/

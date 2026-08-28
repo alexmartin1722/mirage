@@ -1,9 +1,12 @@
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 import logging
 
 from mirage.prompts import (
-    CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT, CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
-    CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT, CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+    CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_SYSTEM_PROMPT,
+    CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_USER_PROMPT,
+    CLAIM_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT,
+    CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
 )
 
 from mirage.models import create_scorer
@@ -16,6 +19,96 @@ from mirage.scoring_functions import (
 
 logger = logging.getLogger(__name__)
 
+
+def _compact_video_preparation_record(
+    scorer: Any,
+    context_path: Any,
+) -> Optional[Dict[str, Any]]:
+    """Find the auditable derived-media record for one original context."""
+    provenance = getattr(scorer, "video_preparation_provenance", {})
+    if not isinstance(provenance, dict) or not isinstance(context_path, str):
+        return None
+    raw_path = context_path[7:] if context_path.startswith("file://") else context_path
+    candidates = [context_path, raw_path]
+    try:
+        candidates.append(str(Path(raw_path).expanduser().resolve()))
+    except (OSError, RuntimeError):
+        pass
+    record = next(
+        (provenance[key] for key in candidates if key in provenance), None
+    )
+    if not isinstance(record, dict):
+        return None
+    fields = (
+        "video_stream_policy",
+        "source_sha256",
+        "output_path",
+        "output_sha256",
+        "provenance_path",
+    )
+    return {field: record[field] for field in fields if field in record}
+
+
+def _attach_video_preparation_records(
+    judgments: Optional[List[Dict[str, Any]]],
+    scorer: Any,
+) -> None:
+    """Link persisted claim traces to their visual-only provenance sidecars."""
+    if not judgments:
+        return
+    for judgment in judgments:
+        for trace in judgment.get("decision_trace", []):
+            if not isinstance(trace, dict):
+                continue
+            record = _compact_video_preparation_record(
+                scorer, trace.get("context_path")
+            )
+            if record is not None:
+                trace["video_preparation"] = record
+
+
+def _topic_claim_context(
+    claim_contexts: Optional[List[Union[str, List[str]]]],
+    topic_index: int,
+) -> Union[str, List[str]]:
+    """Return explicit claim context for a topic, or no context by default.
+
+    Claim context is auxiliary information about where a hypothesis claim came
+    from; it is distinct from the verification evidence.  Defaulting this to
+    the full prediction/reference leaks the target information into the judge,
+    especially in the recall direction.  Callers that intentionally use full
+    or sentence context must therefore pass it explicitly.
+    """
+    if claim_contexts is None:
+        return ""
+    return claim_contexts[topic_index]
+
+
+def _has_claim_context(
+    claim_contexts: Optional[List[Union[str, List[str]]]],
+) -> bool:
+    """Return whether any topic supplies non-empty auxiliary claim context."""
+    if claim_contexts is None:
+        return False
+    for topic_context in claim_contexts:
+        contexts = topic_context if isinstance(topic_context, list) else [topic_context]
+        if any(isinstance(context, str) and context.strip() for context in contexts):
+            return True
+    return False
+
+
+def _warn_clue_context_ignored(
+    scorer,
+    claim_contexts: Optional[List[Union[str, List[str]]]],
+    direction: str,
+) -> None:
+    """Warn once when CLUE cannot honor requested auxiliary claim context."""
+    if getattr(scorer, "model_name", None) == "CLUE" and _has_claim_context(claim_contexts):
+        logger.warning(
+            "Auxiliary claim context is ignored by CLUE for InfoF1 %s; it "
+            "effectively verifies with none and verification evidence is unchanged.",
+            direction,
+        )
 
 
 def _score_with_strategy(
@@ -94,8 +187,8 @@ def judge_inference_llm(
     reference_contexts: List[str],
     eval_type: str,
     scorer: str,
-    system_prompt: str = CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
-    user_prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+    system_prompt: str = CLAIM_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT,
+    user_prompt: str = CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
     unli_config: Optional[Dict[str, Any]] = None,
     api_config: Optional[Dict[str, Any]] = None,
     return_all_judgments: bool = False,
@@ -111,6 +204,10 @@ def judge_inference_llm(
     window_size: int = 100,
     predicted_sentences: Optional[List[List[str]]] = None,
     reference_sentences: Optional[List[List[str]]] = None,
+    precision_evidence_claims: Optional[List[List[str]]] = None,
+    recall_evidence_claims: Optional[List[List[str]]] = None,
+    precision_evidence_sentences: Optional[List[List[str]]] = None,
+    recall_evidence_sentences: Optional[List[List[str]]] = None,
     cached_recall_verdicts: Optional[List[Optional[Dict[str, bool]]]] = None,
 ) -> List[Dict[str, Any]]:
     """
@@ -122,7 +219,9 @@ def judge_inference_llm(
     *predicted_claim_contexts* / *reference_claim_contexts* override the
     hypothesis_context used for precision / recall respectively. Each entry
     is either a single string (shared across claims) or a list of per-claim
-    strings. When ``None``, falls back to the full prediction / reference text.
+    strings. When ``None``, no auxiliary claim context is supplied.  Full or
+    sentence context remains available by passing it explicitly; callers using
+    a context-bearing mode should also pass the matching per-direction prompt.
 
     Per-direction prompt overrides (e.g. *precision_system_prompt*) let each
     direction use different prompts (e.g. no-context for precision, full for
@@ -133,6 +232,14 @@ def judge_inference_llm(
     - ``paired``: verify claim-to-claim; supported if any single claim matches
     - ``claim_window``: group claims into windows of *window_size*
     - ``sentence_window``: group sentences into windows of *window_size*
+
+    The optional direction-specific evidence inputs keep hypothesis transforms
+    (such as decontextualization) separate from verification evidence.  For
+    example, precision can judge transformed predicted claims while pairing
+    them with the original reference claims.  When omitted, evidence claims
+    and sentences retain the legacy behavior of using *reference_claims* /
+    *reference_sentences* for precision and *predicted_claims* /
+    *predicted_sentences* for recall.
 
     *cached_recall_verdicts*: optional list parallel to topics. Each element is
     a dict mapping claim text -> bool (supported) from a prior scope's recall
@@ -145,17 +252,43 @@ def judge_inference_llm(
     r_usr = recall_user_prompt or user_prompt
 
     model = create_scorer(scorer, modality="text", api_config=api_config, unli_config=unli_config) if not precision_only else None
+    if eval_type == "reference":
+        _warn_clue_context_ignored(model, predicted_claim_contexts, "precision")
+    if not precision_only:
+        _warn_clue_context_ignored(model, reference_claim_contexts, "recall")
+
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
         pred_context = predicted_contexts[i]
         ref_claims = reference_claims[i]
         ref_context = reference_contexts[i]
 
-        prec_hyp_ctx = predicted_claim_contexts[i] if predicted_claim_contexts else pred_context
-        rec_hyp_ctx = reference_claim_contexts[i] if reference_claim_contexts else ref_context
+        prec_hyp_ctx = _topic_claim_context(predicted_claim_contexts, i)
+        rec_hyp_ctx = _topic_claim_context(reference_claim_contexts, i)
 
-        pred_sents_i = predicted_sentences[i] if predicted_sentences else None
-        ref_sents_i = reference_sentences[i] if reference_sentences else None
+        pred_sents_i = predicted_sentences[i] if predicted_sentences is not None else None
+        ref_sents_i = reference_sentences[i] if reference_sentences is not None else None
+
+        prec_evidence_claims_i = (
+            precision_evidence_claims[i]
+            if precision_evidence_claims is not None
+            else ref_claims
+        )
+        rec_evidence_claims_i = (
+            recall_evidence_claims[i]
+            if recall_evidence_claims is not None
+            else pred_claims
+        )
+        prec_evidence_sentences_i = (
+            precision_evidence_sentences[i]
+            if precision_evidence_sentences is not None
+            else ref_sents_i
+        )
+        rec_evidence_sentences_i = (
+            recall_evidence_sentences[i]
+            if recall_evidence_sentences is not None
+            else pred_sents_i
+        )
 
         precision = None
         precision_judgments = None
@@ -169,8 +302,8 @@ def judge_inference_llm(
                 system_prompt=p_sys,
                 user_prompt=p_usr,
                 return_all_judgments=return_all_judgments,
-                reference_claims=ref_claims,
-                reference_sentences=ref_sents_i,
+                reference_claims=prec_evidence_claims_i,
+                reference_sentences=prec_evidence_sentences_i,
                 window_size=window_size,
             )
             if return_all_judgments:
@@ -189,7 +322,15 @@ def judge_inference_llm(
                 n_sup = sum(1.0 for c in ref_claims if topic_cache.get(c))
                 recall = n_sup / len(ref_claims) if ref_claims else 0.0
                 if return_all_judgments:
-                    recall_judgments = [{"claim": c, "supported": bool(topic_cache.get(c))} for c in ref_claims]
+                    recall_judgments = [
+                        {
+                            "claim": c,
+                            "supported": bool(topic_cache.get(c)),
+                            "cached": True,
+                            "decision_trace": [],
+                        }
+                        for c in ref_claims
+                    ]
                 logger.info("recall: %d/%d claims fully cached", len(ref_claims), len(ref_claims))
             else:
                 if topic_cache and uncached_claims:
@@ -212,21 +353,31 @@ def judge_inference_llm(
                     system_prompt=r_sys,
                     user_prompt=r_usr,
                     return_all_judgments=need_judgments,
-                    reference_claims=pred_claims,
-                    reference_sentences=pred_sents_i,
+                    reference_claims=rec_evidence_claims_i,
+                    reference_sentences=rec_evidence_sentences_i,
                     window_size=window_size,
                 )
 
                 if topic_cache:
                     _, fresh_judgments = result
-                    fresh_verdicts = {j["claim"]: j["supported"] for j in fresh_judgments}
+                    fresh_by_claim = {j["claim"]: j for j in fresh_judgments}
                     merged = []
                     n_sup = 0.0
                     for c in ref_claims:
-                        supported = bool(topic_cache[c]) if c in topic_cache else bool(fresh_verdicts.get(c))
+                        if c in topic_cache:
+                            judgment = {
+                                "claim": c,
+                                "supported": bool(topic_cache[c]),
+                                "cached": True,
+                                "decision_trace": [],
+                            }
+                        else:
+                            judgment = dict(fresh_by_claim[c])
+                            judgment["cached"] = False
+                        supported = bool(judgment["supported"])
                         if supported:
                             n_sup += 1.0
-                        merged.append({"claim": c, "supported": supported})
+                        merged.append(judgment)
                     recall = n_sup / len(ref_claims) if ref_claims else 0.0
                     recall_judgments = merged if return_all_judgments else None
                 else:
@@ -248,8 +399,8 @@ def judge_inference_vlm(
     predicted_contexts: List[str],
     reference_videos: List[List[str]],
     scorer: str,
-    system_prompt: str = CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT,
-    user_prompt: str = CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
+    system_prompt: str = CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_SYSTEM_PROMPT,
+    user_prompt: str = CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_USER_PROMPT,
     collection_type: str = "single_source",
     unli_config: Optional[Dict[str, Any]] = None,
     api_config: Optional[Dict[str, Any]] = None,
@@ -258,12 +409,17 @@ def judge_inference_vlm(
 ) -> List[Dict[str, Any]]:
     """
     Performs all inferences where VLM inference is needed.
+
+    Auxiliary claim context is omitted unless *predicted_claim_contexts* is
+    supplied explicitly.  This does not change which videos are used as
+    verification evidence.
     """
     model = create_scorer(scorer, modality="video", api_config=api_config, unli_config=unli_config)
+    _warn_clue_context_ignored(model, predicted_claim_contexts, "precision")
 
     scores = []
     for i, pred_claims in enumerate(predicted_claims):
-        prec_hyp_ctx = predicted_claim_contexts[i] if predicted_claim_contexts else predicted_contexts[i]
+        prec_hyp_ctx = _topic_claim_context(predicted_claim_contexts, i)
         ref_videos = reference_videos[i]
         result = score_claims_collection(
             hypothesis_claims=pred_claims,
@@ -277,6 +433,7 @@ def judge_inference_vlm(
         )
         if return_all_judgments:
             precision, precision_judgments = result
+            _attach_video_preparation_records(precision_judgments, model)
             scores.append({"precision": precision, "precision_judgments": precision_judgments})
         else:
             scores.append({"precision": result})
@@ -293,8 +450,8 @@ def f1_score(
     eval_type: str = "reference",
     text_scorer: str = "Qwen/Qwen2.5-7B-Instruct",
     video_scorer: str = "Qwen/Qwen2.5-VL-7B-Instruct",
-    user_prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
-    system_prompt: str = CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
+    user_prompt: str = CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
+    system_prompt: str = CLAIM_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT,
     unli_config: Optional[Dict[str, Any]] = None,
     api_config: Optional[Dict[str, Any]] = None,
     return_all_judgments: bool = False,
@@ -312,6 +469,10 @@ def f1_score(
     window_size: int = 100,
     predicted_sentences: Optional[List[List[str]]] = None,
     reference_sentences: Optional[List[List[str]]] = None,
+    precision_evidence_claims: Optional[List[List[str]]] = None,
+    recall_evidence_claims: Optional[List[List[str]]] = None,
+    precision_evidence_sentences: Optional[List[List[str]]] = None,
+    recall_evidence_sentences: Optional[List[List[str]]] = None,
     cached_recall_verdicts: Optional[List[Optional[Dict[str, bool]]]] = None,
 ) -> List[Dict[str, Any]]:
     """
@@ -343,13 +504,17 @@ def f1_score(
         window_size=window_size,
         predicted_sentences=predicted_sentences,
         reference_sentences=reference_sentences,
+        precision_evidence_claims=precision_evidence_claims,
+        recall_evidence_claims=recall_evidence_claims,
+        precision_evidence_sentences=precision_evidence_sentences,
+        recall_evidence_sentences=recall_evidence_sentences,
         cached_recall_verdicts=cached_recall_verdicts,
     )
 
     # only need to service VLM inference if eval_type is "collection"
     if eval_type == "collection":
-        v_sys = precision_video_system_prompt or CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT
-        v_usr = precision_video_user_prompt or CLAIM_VERIFICATION_VIDEOS_USER_PROMPT
+        v_sys = precision_video_system_prompt or CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_SYSTEM_PROMPT
+        v_usr = precision_video_user_prompt or CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_USER_PROMPT
         judged_outputs_vlm = judge_inference_vlm(
             predicted_claims=predicted_claims,
             predicted_contexts=predicted_contexts,

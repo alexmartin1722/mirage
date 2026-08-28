@@ -1,0 +1,11 @@
+Source passage:
+<evidence>
+{context}
+</evidence>
+
+Statement:
+<claim>
+{claim}
+</claim>
+
+Does this one source passage fully support the statement? Output exactly one lowercase token: yes or no.

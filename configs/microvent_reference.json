@@ -1,17 +1,53 @@
 {
     "eval_type": "reference",
     "model_name": "api",
-    "api_base": "http://localhost:8000/v1",
+    "verdict_method": "generated_token",
+    "verdict_max_retries": 2,
+    "verdict_logits_mode": "top_logprobs",
+    "verdict_token_ids": {
+        "yes": 9405,
+        "no": 2083
+    },
+    "api_base": "http://<judge-host>:<port>/v1",
+    "api_model": "qwen-27b",
     "api_key": "dummy",
     "temperature": 0.0,
     "max_tokens": 10,
-    "deduplicate_claims": "exact",
-    "decompose_claims": false,
+    "enable_thinking": false,
+    "stream": false,
+    "decompose_claims": true,
+    "decomp_max_tokens": 1024,
+    "decomp_concurrency": 32,
+    "precision_claim_context": "none",
+    "recall_claim_context": "none",
+    "precision_verification_strategy": "full_text",
+    "recall_verification_strategy": "claim_window",
+    "window_size": 100,
+    "deduplicate_claims": "none",
+    "citation_evidence_mode": "independent",
     "modality": "all",
+    "output_dir": "outputs/microvent/reference",
     "dump_claim_verdicts": true,
+    "dump_decompositions": true,
     "modality_tree": {
-        "audio": {"children": ["audio-speech", "audio-non-speech"]},
-        "video": {"children": ["video-text", "video-non-text"]},
-        "audiovisual": {"children": ["audio", "video"], "require_all": true}
+        "audio": {
+            "children": [
+                "audio-speech",
+                "audio-non-speech"
+            ]
+        },
+        "video": {
+            "children": [
+                "video-text",
+                "video-non-text"
+            ]
+        },
+        "audiovisual": {
+            "children": [
+                "audio",
+                "video"
+            ],
+            "require_all": true
+        }
     }
 }

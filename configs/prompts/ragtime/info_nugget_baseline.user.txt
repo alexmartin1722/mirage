@@ -1,0 +1,11 @@
+Reference nugget with one accepted answer:
+<nugget>
+{claim}
+</nugget>
+
+Report evidence:
+<report>
+{context}
+</report>
+
+Does the report evidence correctly provide the specified accepted answer to the complete nugget question? Output exactly one lowercase token: yes or no.

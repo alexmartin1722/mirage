@@ -1,0 +1,6 @@
+Claim associated with this one cited video:
+<claim>
+{claim}
+</claim>
+
+Does the visible video evidence directly establish every material factual component of the claim, including its entities, relationship, and essential qualifiers? Output exactly one lowercase token: yes or no.

@@ -4,7 +4,13 @@
     "reference": "data/wikivideo/human_eval_subset.json",
     "output_dir": "outputs/wikivideo",
     "model_name": "api",
+    "verdict_method": "generated_token",
+    "verdict_max_retries": 2,
+    "verdict_logits_mode": "forced_pair",
     "api_base": "http://localhost:8000/v1",
     "api_model": "Qwen/Qwen2.5-7B-Instruct",
-    "deduplicate_claims": "exact"
+    "precision_claim_context": "none",
+    "recall_claim_context": "none",
+    "deduplicate_claims": "exact",
+    "citation_evidence_mode": "independent"
 }

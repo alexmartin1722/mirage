@@ -221,7 +221,9 @@ class TestCiteF1JudgeLLM(unittest.TestCase):
             pred_videos_to_sents={},
             ref_claims={"ref_claim_1": ["v1.mp4"]},
             ref_videos_to_claims={},  # v_unknown not mapped
-            mock_batches=[["no"], []],  # precision batch; empty recall batch
+            # The unresolved precision citation makes no model call; only the
+            # unchanged recall path sends its empty batch to the scorer.
+            mock_batches=[[]],
         )
         self.assertAlmostEqual(results[0]["precision"], 0.0)
         self.assertAlmostEqual(results[0]["recall"],    0.0)

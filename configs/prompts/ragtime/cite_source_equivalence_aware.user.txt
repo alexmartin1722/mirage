@@ -1,0 +1,11 @@
+Source passage from one cited document:
+<evidence>
+{context}
+</evidence>
+
+Statement to verify:
+<claim>
+{claim}
+</claim>
+
+Does the passage fully support every material component of the statement, allowing only meaning-preserving paraphrase, direct logical equivalence, and locally unambiguous reference resolution? Output exactly one lowercase token: yes or no.

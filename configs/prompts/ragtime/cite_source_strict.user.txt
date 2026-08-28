@@ -1,0 +1,11 @@
+Source passage from one cited document:
+<evidence>
+{context}
+</evidence>
+
+Statement to verify:
+<claim>
+{claim}
+</claim>
+
+Does the passage directly support every material factual component of the statement, including its entities, relationship, and essential qualifiers? Output exactly one lowercase token: yes or no.

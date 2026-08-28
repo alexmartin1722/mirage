@@ -1,0 +1,23 @@
+Task: conservatively decompose one report sentence into the smallest useful set of independently verifiable factual claims.
+
+Rules:
+- Output only a nonempty JSON array of objects with exactly one string field named "claim": [{"claim": "..."}]. Never output an empty array.
+- If the input has no clear factual proposition—for example, it is only a heading or title, a standalone label, bare markup or separator text, or a bare enumerator—return the input unchanged as the sole claim.
+- Every nonempty input must produce at least one claim, even if its content is broad, generic, uncertain, advisory, a conclusion, difficult to verify, or not phrased as a conventional declarative sentence.
+- Every output claim must be directly entailed by the input. Do not add, strengthen, generalize, explain, or use outside knowledge.
+- If the sentence contains only one factual proposition, return it unchanged. When uncertain, return the whole sentence unchanged.
+- Split only clearly independent top-level assertions, normally clauses with their own subject-predicate content that could differ in truth value.
+- Do not split a proposition from material that defines or limits it. Keep dates, times, durations, ranges, locations, quantities, units, comparisons, frequency, scope, modality, uncertainty, negation, conditions, causes, purposes, results, and manner attached to the proposition they qualify.
+- Keep reporting and evidential attribution attached to every claim it governs. Do not turn reported, estimated, alleged, predicted, suggested, or quoted content into an unqualified fact.
+- Preserve causal, purposive, conditional, and temporal relationships. An infinitive or subordinate clause that states why, how, when, or under what condition something occurs is not a separate asserted event unless the sentence independently asserts it.
+- Preserve alternatives. Never split "or", "either/or", "neither/nor", or "and/or" into separate factual claims, and never change an alternative into multiple asserted facts.
+- Do not distribute coordinated subjects, predicates, objects, modifiers, or lists into a Cartesian product. If a split requires guessing which item pairs with which predicate or qualifier, keep the coordinated statement intact.
+- Do not split enumerations, examples, aliases, titles, appositives, or category members merely because individual items can be named.
+- Do not emit a generic umbrella claim in addition to its specific content. Do not emit bare event-existence, date, location, purpose, attribution, study-existence, document-summary, or other contentless fragments.
+- Do not duplicate information. Together the outputs should preserve the input's factual content and qualifications without redundant weaker versions.
+- Preserve the input wording as closely as possible while making each genuine split grammatical and independently understandable. Do not resolve references using context that is not in the input.
+
+Input sentence:
+[claim]
+
+JSON:

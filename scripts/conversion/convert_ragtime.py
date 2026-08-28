@@ -1,8 +1,8 @@
 """Convert RAGTime data to the MiRAGE generic evaluation format.
 
 Reads:
-  - Nuggets directory: per-topic JSON files with reference claims (questions)
-    and their answer variants with supporting document IDs
+  - Nuggets directory: per-topic JSON files with grouped question/answer
+    nuggets and answer-specific supporting document IDs
   - Run file: JSONL with system responses (sentences + citations per topic)
   - Topics file: JSONL with topic metadata (title, background, etc.)
 
@@ -10,8 +10,12 @@ Produces:
   - A reference JSON compatible with infof1.py / citef1.py
   - A prediction JSON compatible with infof1.py / citef1.py
 
-The nugget questions become the reference claims. Each sentence in the run
-becomes a predicted claim. Citations (document IDs) are treated as sources.
+Each top-level nugget remains one grouped reference item.  Its accepted answer
+variants and the document IDs supporting each particular answer are retained;
+flattening answer variants would change the official RAGTIME denominator.
+Each sentence in the run becomes a predicted claim. Citations (document IDs)
+are treated as sources, and the run-level ``references`` list is retained as
+the system-retrieved document set for optional faithfulness analysis.
 
 Usage:
     python scripts/convert_ragtime.py \
@@ -29,6 +33,67 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+NO_REFERENCE_DOC = "no-reference-doc"
+
+
+def _ordered_unique_strings(values):
+    result = []
+    for value in values if isinstance(values, list) else []:
+        value = str(value)
+        if value and value != NO_REFERENCE_DOC and value not in result:
+            result.append(value)
+    return result
+
+
+def parse_nugget(question, value):
+    """Convert one official RAGTIME nugget without losing group semantics."""
+    if not isinstance(value, list) or len(value) < 2:
+        raise ValueError(f"Malformed nugget for {question!r}: expected [operator, answers]")
+    operator, raw_answers = value[0], value[1]
+    if not isinstance(operator, str) or operator.upper() not in {"OR", "AND"}:
+        raise ValueError(f"Malformed nugget for {question!r}: invalid operator {operator!r}")
+    if not isinstance(raw_answers, dict) or not raw_answers:
+        raise ValueError(f"Malformed nugget for {question!r}: answers must be a non-empty object")
+
+    answers = []
+    unattributed_sources = []
+    for answer, source_ids in raw_answers.items():
+        sources = _ordered_unique_strings(source_ids)
+        if not str(answer).strip():
+            logger.warning(
+                "Nugget %r has a blank answer key; excluding it from scoring "
+                "and retaining its %d document(s) as unattributed gold "
+                "collection sources",
+                question, len(sources),
+            )
+            for source in sources:
+                if source not in unattributed_sources:
+                    unattributed_sources.append(source)
+            continue
+        answers.append({
+            "answer": str(answer).strip(),
+            "sources": sources,
+        })
+    if not answers:
+        raise ValueError(
+            f"Malformed nugget for {question!r}: no non-empty accepted answers"
+        )
+    nugget = {"operator": operator.upper(), "answers": answers}
+    if unattributed_sources:
+        nugget["unattributed_sources"] = unattributed_sources
+    return nugget
+
+
+def format_nugget_proxy(question, nugget):
+    """Render a grouped nugget as a textual reference proxy for precision."""
+    answer_lines = "\n".join(
+        f"- {answer['answer']}" for answer in nugget["answers"]
+    )
+    return (
+        f"Question: {question}\n"
+        f"Accepted answers ({nugget['operator']}):\n{answer_lines}"
+    )
+
 
 def load_topics(topics_path):
     """Load topic JSONL → {topic_id: topic_dict}."""
@@ -42,22 +107,19 @@ def load_topics(topics_path):
     return topics
 
 
-def load_nuggets(nuggets_dir):
-    """Load all nugget files → {topic_id: {claim: {"sources": [doc_ids]}}}."""
+def load_nuggets(nuggets_dir, topic_selection="all"):
+    """Load grouped nuggets, optionally selecting odd/even topic IDs."""
     nuggets = {}
     for fpath in sorted(glob.glob(os.path.join(nuggets_dir, "nuggets_*.json"))):
         topic_id = os.path.basename(fpath).replace("nuggets_", "").replace(".json", "")
+        if topic_selection != "all" and int(topic_id) % 2 != (1 if topic_selection == "odd" else 0):
+            continue
         with open(fpath) as f:
             data = json.load(f)
 
         claims = {}
         for question, value in data.items():
-            all_docs = set()
-            if isinstance(value, list) and len(value) >= 2 and isinstance(value[1], dict):
-                for answer_variant, doc_ids in value[1].items():
-                    if isinstance(doc_ids, list):
-                        all_docs.update(doc_ids)
-            claims[question] = {"sources": sorted(all_docs)}
+            claims[question] = parse_nugget(question, value)
         nuggets[topic_id] = claims
     return nuggets
 
@@ -81,15 +143,13 @@ def build_reference(nuggets, topics):
     reference = {}
     for topic_id, claims in nuggets.items():
         topic = topics.get(topic_id, {})
-        article_parts = []
-        for question in claims:
-            answers = []
-            # We don't have the actual nugget answer text in the claims dict,
-            # so we use the question itself as the reference claim.
-            article_parts.append(question)
+        article_parts = [
+            format_nugget_proxy(question, nugget)
+            for question, nugget in claims.items()
+        ]
 
         reference[topic_id] = {
-            "article": " ".join(article_parts),
+            "article": "\n\n".join(article_parts),
             "claims": claims,
             "title": topic.get("title", ""),
             "topic_id": topic_id,
@@ -105,13 +165,17 @@ def build_prediction(run_entries):
         sentences = [r["text"] for r in responses]
         full_text = " ".join(sentences)
         claims = [[r["text"]] for r in responses]
-        citations = [r.get("citations", []) for r in responses]
+        citations = []
+        for response in responses:
+            raw = response.get("citations", [])
+            citations.append(list(raw.keys()) if isinstance(raw, dict) else raw)
 
         prediction[topic_id] = {
             "prediction": full_text,
             "sentences": sentences,
             "claims": claims,
             "citations": citations,
+            "documents": _ordered_unique_strings(entry.get("references", [])),
         }
     return prediction
 
@@ -127,16 +191,20 @@ def main():
                         help="Path to topics JSONL")
     parser.add_argument("--output_dir", type=str, required=True,
                         help="Output directory for reference and prediction JSONs")
+    parser.add_argument(
+        "--topic_selection", choices=["all", "odd", "even"], default="all",
+        help="Select a topic parity explicitly (the official judged 2025 subset uses odd)",
+    )
     args = parser.parse_args()
 
     topics = load_topics(args.topics)
     logger.info("Loaded %d topics", len(topics))
 
-    nuggets = load_nuggets(args.nuggets_dir)
+    nuggets = load_nuggets(args.nuggets_dir, args.topic_selection)
     logger.info("Loaded nuggets for %d topics", len(nuggets))
 
     run_entries = load_run(args.run)
-    run_name = os.path.basename(args.run)
+    run_name = os.path.splitext(os.path.basename(args.run))[0]
     logger.info("Loaded run '%s' with %d topic entries", run_name, len(run_entries))
 
     reference = build_reference(nuggets, topics)

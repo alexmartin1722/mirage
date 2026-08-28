@@ -20,10 +20,13 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
   * [RAGTIME Evaluation](#ragtime-evaluation)
   * [Config Files](#config-files)
   * [Scorer Models](#scorer-models)
+  * [Binary Judge Verdicts](#binary-judge-verdicts)
+  * [Visual-Only Collection Evidence](#visual-only-collection-evidence)
 * [Preprocessing Options](#preprocessing-options)
   * [Claim Decomposition](#claim-decomposition)
   * [Claim Decontextualization](#claim-decontextualization)
   * [Claim Deduplication](#claim-deduplication)
+  * [Citation Evidence Modes](#citation-evidence-modes)
   * [Verification Strategies](#verification-strategies)
   * [Claim Context Modes](#claim-context-modes)
   * [Gist Mode](#gist-mode)
@@ -33,17 +36,15 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
 
 ## Features
 - Evaluating retrieval-augmented generation systems over any source type (text, video, audio, documents).
-- Integration with vLLM, DeepSpeed, FlashAttention, and other efficient inference techniques.
-- Easy-to-use command line interface for running various metrics.
 - Dataset-specific drivers for WikiVideo, MAGMaR, MicroVent, and RAGTIME, plus generic drivers for custom data.
 - Multiple scorer backends: local vLLM models, remote API servers, CLUE NLI models.
 - Claim decomposition and decontextualization for fine-grained evaluation.
 - Claim deduplication (exact and semantic) for cleaner evaluation.
 - Configurable verification strategies (full text, paired, windowed) with per-direction overrides.
+- Configurable claim context with no auxiliary context as the safe default for both precision and recall.
 - Per-modality evaluation breakdowns (audio, video, audiovisual) via configurable modality trees.
 - Gist mode (`--max_claims`) for fast approximate scoring.
 - Recall caching across evaluation scopes for efficient multi-pass evaluation.
-- Streaming API support and content filter handling.
 - JSON config file support for reproducible evaluations.
 
 ## Supported Datasets
@@ -52,9 +53,8 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
 |---------|--------|------------|---------|
 | **Generic** | Any RAG system | Reference | `infof1.py` / `citef1.py` |
 | **[WikiVideo](https://github.com/alexmartin1722/wikivideo)** | Video RAG | Reference, Collection | `infof1_wikivideo.py` / `citef1_wikivideo.py` |
-| **[MAGMaR](https://nlp.jhu.edu/magmar/)** (WikiVideo-25) | Video RAG (multi-video) | Reference, Collection | `infof1_magmar.py` / `citef1_magmar.py` |
-| **MicroVent** | Video RAG (chunk-based) | Reference, Collection | `infof1_microvent.py` / `citef1_microvent.py` |
-| **[RAGTIME](https://trec-ragtime.github.io/)** | Text RAG | Reference | `infof1_ragtime.py` / `citef1_ragtime.py` |
+| **[MAGMaR](https://nlp.jhu.edu/magmar/)** (WikiVideo-25) | Video RAG | Reference, Collection | `infof1_magmar.py` / `citef1_magmar.py` |
+| **[RAGTIME](https://trec-ragtime.github.io/)** | Text RAG | Reference, Collection | `infof1_ragtime.py` / `citef1_ragtime.py` |
 
 ## Installation
 
@@ -185,6 +185,11 @@ python citef1.py \
 </details>
 
 ### WikiVideo Evaluation
+
+See the [WikiVideo data guide](data/wikivideo/README.md) for the directory
+layout, the three human judgment types and how they differ, and the visual-only
+collection policy.
+
 <details><summary><b>Data Prep</b></summary>
 
 When evaluating VideoRAG, you will need the following data:
@@ -210,7 +215,7 @@ To run our code as is, you'll need to format your data and system predictions in
   - `prediction`: The generated text from the RAG system. We recommend stripping the citations from this so it is pure text. 
   - `sentences`: The sentence tokenized version of the prediction.
   - `claims`: A list where each index corresponds to a sentence and at each index is the subclaims for that sentence
-  - `citations`: A list where each index corresponds to a sentence and at each index is the citations for that sentence. We use the video path as the citation text
+  - `citations`: A list where each index corresponds to a sentence and at each index contains that sentence's source identifiers. Prefer the stable video IDs used by `supporting_videos`; filename and path forms are accepted for compatibility.
     
     Example:
     ```json
@@ -219,7 +224,7 @@ To run our code as is, you'll need to format your data and system predictions in
         "prediction": "Generated text here...",
         "sentences": ["Generated sentence 1.", "Generated sentence 2."],
         "claims": [["Subclaim 1 for sentence 1.", "Subclaim 2 for sentence 1."], ["Subclaim 1 for sentence 2."]],
-        "citations": [["path to citation 1", "path to citation 2"], ["path to citation 3"]]
+        "citations": [["video_id_1", "video_id_2"], ["video_id_3"]]
       }
     }
     ```
@@ -250,6 +255,68 @@ To run our code as is, you'll need to format your data and system predictions in
         }
     }
     ```
+
+#### Source IDs and collection media paths
+
+WikiVideo citations are matched by canonical dataset source ID, not by literal
+filesystem path. For example, if a reference names source `abc123`, the
+prediction forms `abc123`, `abc123.mp4`, `videos/abc123.mp4`, an absolute path
+ending in `abc123.mp4`, and an equivalent `file://` URI all identify the same
+source. Windows path separators are accepted as well. Repeated aliases in one
+sentence are canonicalized and deduplicated while preserving first-citation
+order.
+
+Known media suffixes are `.mp4`, `.mov`, `.mkv`, `.webm`, `.m4v`, and `.avi`
+(case-insensitive); exactly one such suffix is removed for ID matching.
+Arbitrary suffixes and MAGMaR occurrence-like endings such as `_0` are not
+guessed away. Recognized YouTube watch and short URLs are matched by their `v`
+video ID, including the legacy `watch?v=...` values in the WikiVideo reference.
+An unknown submitted ID is retained and appears as unavailable in CiteF1
+provenance; it does not abort the entire run. Ambiguity between known IDs is a
+separate error because choosing either source would change the attribution.
+
+Reference CiteF1 uses only the canonical IDs. In collection evaluation,
+`--video_dir` is a separate media-loading concern: after citation matching, the
+driver resolves each canonical ID to a unique media file below that directory
+and passes that filesystem path to the video judge. Thus a path recorded on the
+machine that produced a submission does not need to exist on the evaluation
+machine. Verdict provenance keeps the canonical citation ID and the resolved
+evaluator-local media path as separate fields.
+
+#### Visual-only collection evidence
+
+The official WikiVideo and Microvent Collection configs use
+`video_stream_policy: visual_only` and
+`video_verification_policy: strict_visual`. Before either Info or Cite
+collection judgment, MiRAGE uses `ffmpeg` and `ffprobe` to build and validate a
+content-addressed MP4 with one video stream and no audio, subtitle, data,
+attachment, metadata, or hidden H.264/HEVC caption SEI payloads. Unsupported
+codecs or preparation/probe failures stop the run; the original container is
+never substituted. Install both command-line tools on the execution node.
+
+Derived media and `*.provenance.json` sidecars persist under
+`outputs/<task>/visual_only_cache`. Verdict traces link to the sidecar and
+record the source/output hashes. The strict prompt treats only sampled visible
+frames and rendered on-screen text as evidence and requires every material
+claim element. Audio, hidden captions, filenames, metadata, outside knowledge,
+and plausibility cannot establish support. These settings remain optional;
+the CLI compatibility defaults are `container` and `default`. See
+[`configs/README.md`](configs/README.md#video-collection-evidence-policies) for
+the exact guarantees, cache provenance, and AV limitation.
+
+For WikiVideo InfoF1 collection precision, the authoritative gold collection
+is the ordered set of keys in the topic's `videos` object. Its values are video
+metadata, not paths. The `supporting_videos` mappings determine claim support
+for reference/Cite evaluation but are not an exhaustive replacement for that
+gold collection. Every gold collection ID must resolve under `--video_dir`;
+missing media stops the run instead of silently shrinking the evidence set.
+
+Use bare canonical IDs in new predictions when possible. If two reference
+sources or two files under `--video_dir` would have the same basename/stem
+alias, a shortened citation is ambiguous and evaluation stops with an error;
+use unique canonical IDs or an explicit verified alias/manifest, and
+rename/disambiguate colliding media files. Directory prefixes are not used to
+guess between colliding basenames.
 
 </details>
 
@@ -302,6 +369,11 @@ python infof1_wikivideo.py --config configs/wikivideo_reference.json
 </details>
 
 ### MAGMaR Shared Task Evaluation
+
+See the [MAGMaR data guide](data/MAGMaR26/README.md) for the directory layout,
+which of the two reference files to use, the citation-identifier pitfall that
+silently produces zero scores, and the report-preference judgments.
+
 <details><summary><b>Data Prep</b></summary>
 
 MAGMaR uses the WikiVideo-25 dataset for query-driven evaluation over multi-video topics. The reference data is keyed by `query_id`, with each query mapping to a topic's annotated claims and supporting videos.
@@ -314,6 +386,7 @@ python scripts/conversion/build_magmar_reference.py \
     --notes_dir /path/to/magmar/notes \
     --queries data/MAGMaR26/MAGMaR2026_queries.jsonl \
     --video_mapping data/MAGMaR26/topic_video_mapping.json \
+    --source_id_aliases data/MAGMaR26/source_id_aliases.json \
     --output data/MAGMaR26/magmar_reference.json
 ```
 
@@ -331,6 +404,45 @@ System predictions should follow the same format as WikiVideo, keyed by `query_i
   }
 }
 ```
+
+MAGMaR uses the same canonical source-ID policy as WikiVideo. Keep the video
+IDs from `supporting_videos` in prediction citations. Legacy filename,
+relative-path, absolute-path, `file://`, and Windows-path forms are normalized
+to those IDs when unambiguous; collection evaluation resolves the canonical ID
+against `--video_dir` only when loading media. Ambiguous basename/stem aliases
+raise an error instead of being guessed.
+
+The drivers also require every source named by `supporting_videos` to belong to
+that query's declared `videos` collection. The bundled MAGMaR reference
+currently fails this invariant for query IDs 7, 8, 10, and 11:
+
+- QIDs 7 and 8 contain stale Canadian-election claims/sources mixed into the
+  Liberation-Day-tariffs reference.
+- QIDs 10 and 11 contain Alaska claims whose source attributions all come from
+  an incompatible older Alaska video pool, not the declared official pool.
+
+The full MAGMaR drivers therefore stop with the affected query and missing
+source IDs. This is intentional: otherwise Cite Recall would be structurally
+impossible and collection InfoF1 would use a different source universe.
+Scoped evaluation of valid query IDs works, but the bundled full MAGMaR configs
+must not be described as official aggregate settings until QIDs 7/8 are cleaned
+and QIDs 10/11 are re-attested against the official video pool (or regenerated
+from matching notes).
+
+The checked-in MAGMaR configs declare the verified legacy identifier correction
+explicitly:
+
+```json
+"source_id_aliases": {
+  "S0C0crjCBvM": "S0C0crjCBvM3"
+}
+```
+
+Alias keys are submitted/local identifiers and values are canonical reference
+IDs. This maps the actual media/workshop form to the pool/reference form. It
+does not enable fuzzy matching: identifiers such as `S0C0crjCBvM3_0` remain
+distinct unless separately declared. This verified spelling alias does not
+repair the unrelated cross-version reference problems above.
 
 </details>
 
@@ -366,160 +478,102 @@ python citef1_magmar.py --config configs/magmar_reference.json
 
 </details>
 
-### MicroVent Evaluation
-
-<details><summary><b>Overview</b></summary>
-
-MicroVent uses a chunk-based reference format where claims map to video chunks rather than whole videos. The reference schema supports per-claim evidence modality labels (e.g., `audio-speech`, `video-text`), enabling per-modality breakdowns.
-
-Predictions are keyed by `query_id` and use a per-sentence format with citations:
-```json
-{
-  "1": [
-    {"text": "Sentence 1.", "citations": ["chunk_id_1", "chunk_id_2"]},
-    {"text": "Sentence 2.", "citations": ["chunk_id_3"]}
-  ]
-}
-```
-
-A `queries.jsonl` file maps `query_id` to `topic_id` in the reference.
-
-</details>
-
-<details><summary><b>Scoped Evaluation</b></summary>
-
-MicroVent supports filtering reference claims at different levels of granularity by using scope-specific reference files and queries mappings. Each scope evaluates the same predictions against a different set of reference claims:
-
-| Scope | Reference Contains | Evaluates |
-|-------|-------------------|-----------|
-| **Query** | Claims specific to a single search query | Does the response answer the query? |
-| **Persona** | Claims for a user persona's information need | Does the response satisfy the persona? |
-| **Event** | All claims about an event/topic | Does the response cover the event? |
-| **Video** | Claims tied to a specific video chunk | Does the response reflect the video content? |
-
-To evaluate at a given scope, point `--reference` and `--queries` at the corresponding scope-specific files:
-
-```bash
-# Query-scoped evaluation:
-python infof1_microvent.py \
-    --prediction predictions.json \
-    --reference annotations/reference_query.json \
-    --queries annotations/queries_query.jsonl \
-    --model_name api
-
-# Event-scoped evaluation:
-python infof1_microvent.py \
-    --prediction predictions.json \
-    --reference annotations/reference_event.json \
-    --queries annotations/queries_event.jsonl \
-    --model_name api
-```
-
-Recall caching (`--recall_cache`) allows reusing recall verdicts from a broader scope (e.g., event) when evaluating a narrower scope (e.g., query), avoiding redundant LLM calls for claims that overlap.
-
-</details>
-
-<details><summary><b>Running</b></summary>
-
-```bash
-# Reference evaluation:
-python infof1_microvent.py \
-    --prediction predictions.json \
-    --reference reference.json \
-    --queries queries.jsonl \
-    --model_name api \
-    --output_dir outputs/microvent
-
-# Collection evaluation (needs extracted video chunks):
-python infof1_microvent.py \
-    --config configs/microvent_collection.json \
-    --prediction predictions.json \
-    --reference reference.json \
-    --queries queries.jsonl \
-    --video_dir /path/to/extracted/chunks
-
-# With claim decomposition and deduplication:
-python infof1_microvent.py \
-    --prediction predictions.json \
-    --reference reference.json \
-    --queries queries.jsonl \
-    --model_name api \
-    --decompose_claims \
-    --deduplicate_claims exact
-```
-
-</details>
-
 ### RAGTIME Evaluation
 
 <details><summary><b>Data Prep</b></summary>
 
-[RAGTIME](https://trec-ragtime.github.io/) is a text RAG benchmark. RAGTIME data must first be converted to MiRAGE format using the provided conversion scripts:
+[RAGTIME](https://trec-ragtime.github.io/) is a text RAG benchmark with
+grouped question-and-answer nuggets and document citations. The official 2025
+judged subset has 543 top-level OR nugget groups across 34 odd-numbered topics;
+the 1,072 evaluable Q+A variants are alternatives within those groups, not
+separate denominator items. Three additional empty answer entries are excluded
+from judging while their document provenance remains in the gold collection.
+See the [official RAGTIME task guide](data/ragtime/README.md) for the canonical
+schema and detailed evidence policy.
 
 ```bash
-# Convert raw RAGTIME data (nuggets + run files + topics) to MiRAGE format:
+# Convert one run and the official judged topic subset:
 python scripts/conversion/convert_ragtime.py \
     --nuggets_dir /path/to/nuggets/ \
     --run /path/to/run_file.jsonl \
     --topics /path/to/topics.jsonl \
+    --topic_selection odd \
     --output_dir data/ragtime
 
-# Batch convert multiple runs:
+# Batch convert runs. Add --scores_dir to keep only runs with score files:
 python scripts/conversion/convert_ragtime_batch.py \
     --nuggets_dir /path/to/nuggets/ \
     --runs_dir /path/to/runs/ \
-    --topics /path/to/topics.jsonl \
-    --output_dir data/ragtime/predictions
+    --scores_dir /path/to/human-scores/ \
+    --topic_selection odd \
+    --output_dir data/ragtime
 ```
 
-For CiteF1 evaluation, you also need a document text lookup (`cited_docs.json`) mapping document IDs to their full text content.
+Reference evaluation uses the grouped Q+A nuggets. Collection evaluation uses
+raw documents and requires a complete compact lookup:
+
+```bash
+python scripts/conversion/build_ragtime_docs_lookup.py \
+    --reference data/ragtime/ragtime_reference.json \
+    --preds_dir data/ragtime/predictions \
+    --corpus /path/to/mlirtrans-docs-even-date.jsonl \
+    --existing_lookup data/ragtime/cited_docs.json \
+    --output data/ragtime/cited_docs.json
+```
 
 </details>
 
 <details><summary><b>Evaluation</b></summary>
 
-#### InfoF1:
-```bash
-# Single prediction file:
-python infof1_ragtime.py \
-    --prediction data/ragtime/ragtime_pred_extractive-rag.json \
-    --reference data/ragtime/ragtime_reference.json \
-    --model_name api --api_base http://localhost:8000/v1
+The official configs use no auxiliary claim context in either direction,
+decompose predicted sentences, preserve repeated claim occurrences, split
+complete documents into overlapping bounded chunks, and use independent
+multi-citation evidence by default.
 
-# Batch mode (all ragtime_pred_*.json files in a directory):
-python infof1_ragtime.py \
-    --preds_dir data/ragtime/predictions \
-    --reference data/ragtime/ragtime_reference.json \
-    --model_name api --api_base http://localhost:8000/v1 --resume
+| Metric | Reference precision | Collection precision | Recall in both settings |
+|--------|---------------------|----------------------|-------------------------|
+| InfoF1 | Q+A nugget proxies | Gold nugget-attesting documents | OR over accepted answers for each grouped nugget |
+| CiteF1 | Q+A proxies attested by the occurrence's cited sources | Raw text of the occurrence's cited documents | The same Q+A variant must be attested in a sentence citing one of that variant's sources |
+
+```bash
+# Reference setting:
+python infof1_ragtime.py --config configs/ragtime_reference.json
+python citef1_ragtime.py --config configs/ragtime_reference.json
+
+# Collection setting (build cited_docs.json first):
+python infof1_ragtime.py --config configs/ragtime_collection.json
+python citef1_ragtime.py --config configs/ragtime_collection.json
 ```
 
-#### CiteF1:
-```bash
-# Single prediction file:
-python citef1_ragtime.py \
-    --prediction data/ragtime/ragtime_pred_extractive-rag.json \
-    --reference data/ragtime/ragtime_reference.json \
-    --docs_lookup data/ragtime/cited_docs.json \
-    --model_name api --api_base http://localhost:8000/v1
+For Info Collection, `collection_document_scope=gold` is the official setting;
+`retrieved` is an optional run-context faithfulness variant. Cite Collection
+always uses the documents cited by each claim occurrence. Missing raw document
+text for a gold Info collection source is an error; missing submitted
+citations warn, remain visible as unavailable, and score unsupported.
+Reference answers without a valid source remain in the denominator and cannot
+earn Cite Recall credit.
 
-# Batch mode:
-python citef1_ragtime.py \
-    --preds_dir data/ragtime/predictions \
-    --reference data/ragtime/ragtime_reference.json \
-    --docs_lookup data/ragtime/cited_docs.json \
-    --model_name api --api_base http://localhost:8000/v1 --resume
-```
-
-Or with a config file:
-```bash
-python infof1_ragtime.py --config configs/ragtime_api.json
-```
+`configs/ragtime_api.json` remains as a legacy alias for
+`configs/ragtime_reference.json`.
 
 </details>
 
 ### Config Files
 
 All drivers support `--config` to load settings from a JSON file. CLI arguments override config values. See `configs/` for examples.
+The bundled evaluation configs explicitly set both `precision_claim_context`
+and `recall_claim_context` to `none`; this makes the evidence boundary visible
+and keeps results reproducible if library defaults change later. See
+[`configs/README.md`](configs/README.md) for precedence, alternatives, and
+context-leakage cautions.
+
+Because direction-specific settings take precedence over the shared setting,
+`--claim_context full` alone does not override those pinned config values. To
+change both directions for a config-backed run, pass both
+`--precision_claim_context full --recall_claim_context full`, or edit/remove
+the two direction-specific keys in a copy of the config.
+
+The test suite under `tests/` covers the metric calculations, decomposition, deduplication, judge verdicts, and every context, verification, citation aggregation, and verdict branch. Run it with `python -m pytest tests/ -q`.
 
 | Config | Description |
 |--------|-------------|
@@ -531,7 +585,9 @@ All drivers support `--config` to load settings from a JSON file. CLI arguments 
 | `configs/magmar_api.json` | MAGMaR with remote API scorer |
 | `configs/microvent_reference.json` | MicroVent reference evaluation |
 | `configs/microvent_collection.json` | MicroVent collection evaluation |
-| `configs/ragtime_api.json` | RAGTIME with remote API scorer |
+| `configs/ragtime_reference.json` | Official RAGTIME grouped-nugget reference evaluation |
+| `configs/ragtime_collection.json` | Official RAGTIME raw-document collection evaluation |
+| `configs/ragtime_api.json` | Legacy alias for `ragtime_reference.json` |
 
 ### Scorer Models
 
@@ -543,9 +599,120 @@ MiRAGE supports multiple scorer backends via `--model_name`:
 | `qwen_72b` | Qwen2.5-72B-Instruct | Qwen2.5-VL-72B-Instruct | Higher accuracy, requires more compute. |
 | `qwen_3_5` | Qwen3.5-9B | Qwen3.5-9B | Unified text+video scorer. |
 | `qwen3_omni` | API (Qwen3-Omni) | API (Qwen3-Omni) | Unified omni scorer with audio support. |
-| `clue` | CLUE | CLUE | Local CLUE NLI model. Requires `--model_path` and `--lora_path`. |
-| `clue_api` | CLUE_API | CLUE_API | Remote CLUE server. Requires `--api_base`. |
+| `clue` | CLUE | CLUE | Local CLUE NLI model. Requires `--model_path` and `--lora_path`. Supports no-context verification; see [Claim Context Modes](#claim-context-modes). |
+| `clue_api` | CLUE_API | CLUE_API | Remote CLUE server. Requires `--api_base`. Supports no-context verification; see [Claim Context Modes](#claim-context-modes). |
 | `api` | API | API | Remote OpenAI-compatible server. Requires `--api_base` and `--api_model`. |
+
+### Binary Judge Verdicts
+
+InfoF1 and CiteF1 currently consume binary support decisions. Use
+`--verdict_method` to select how a judge produces each decision:
+
+| Setting | Behavior |
+|---------|----------|
+| `auto` (CLI default) | Resolve to CLUE's `native` probability for `clue`/`clue_api`, and to `generated_token` for prompt-based scorers. |
+| `generated_token` | Generate one lowercase `yes` or `no` token and parse it as an exact, anchored answer. Malformed output is retried up to `--verdict_max_retries` times (default: 2), then the run fails. |
+| `logits` | Compare the first-token scores for `yes` and `no`, normalize those two scores into `probability_yes`, and use the larger score as the binary decision. |
+
+`logits` is a vLLM-only mode. `--verdict_logits_mode` controls its deterministic
+extraction path:
+
+| Setting | Behavior |
+|---------|----------|
+| `forced_pair` (default) | Make two requests, separately force exact lowercase `yes` and `no`, and compare their raw logprobs. |
+| `top_logprobs` | Allow only the exact `yes`/`no` token IDs for generation, then make one temperature-0, one-token request with thinking disabled and `top_logprobs=20`; compare the labels' raw full-vocabulary logprobs. |
+
+#### Logprob ties
+
+With bf16 logits the `yes` and `no` logprobs can come back *exactly* equal, so
+there is no larger score to pick. `--verdict_tie_policy` decides what happens:
+
+| Setting | Behavior |
+|---------|----------|
+| `error` (default) | Fail the run. A tie is genuinely undecidable, so it is surfaced rather than guessed. |
+| `conservative_negative` | Resolve to unsupported, record `tie_resolution: "conservative_negative"` and `probability_yes: 0.5` on the decision, and continue. |
+
+A recorded tie can never be `supported=True`, and the resolution is written into
+the verdict record so tie-affected judgments stay auditable after the fact.
+
+Ties are not merely theoretical: they were measured at roughly 0.5% of decisions
+on one sweep. Note also that batch composition can change these logprobs by
+around ±0.125 nats unless the server is started with `VLLM_BATCH_INVARIANT=1`
+and a deterministic attention backend.
+
+Neither path samples stochastically. Leading-space tokens, uppercase aliases,
+missing labels, duplicates, invalid values, and ties fail closed. The emitted
+token must itself be exact lowercase `yes` or `no`, and its position logprob
+must match the corresponding candidate. A remote `api` scorer must point to a
+compatible vLLM server. Both logits modes discover the two token IDs from the
+server's `/tokenize` endpoint. If an OpenAI-compatible proxy does not expose
+that route, set
+`verdict_token_ids` to an object containing exactly the integer `yes` and `no`
+IDs from the endpoint's exact tokenizer:
+
+```json
+{
+  "verdict_method": "logits",
+  "verdict_logits_mode": "forced_pair",
+  "verdict_token_ids": {"yes": 9405, "no": 2083}
+}
+```
+
+Those IDs are the verified lowercase-label IDs for the Qwen3.5-27B tokenizer;
+they must not be copied to a server using a different model or tokenizer. The
+equivalent CLI form is
+`--verdict_token_ids '{"yes": 9405, "no": 2083}'`. Explicit IDs bypass only
+token discovery: `forced_pair` still sends separate forced `yes` and `no`
+requests, while `top_logprobs` sends the two IDs together as the generation
+allowlist. The latter still requires raw full-vocabulary candidates: the
+allowlist constrains the emitted label, not the candidate logprobs being
+compared. If a local model, API endpoint, tokenizer, or server configuration
+cannot provide the selected capability, evaluation stops with an error; it
+does not silently omit the allowlist or fall back to another extraction path
+or token generation.
+
+CLUE has its own calibrated confidence-token output, exposed as the resolved
+`native` method. It is selected with `--verdict_method auto`; prompt-token and
+vLLM-logit methods are not substitutes for CLUE's native scorer.
+
+All three resolved paths are binary-normalized before the metric sees them.
+Generated text, native probability, or yes/no logprobs are retained only as
+judgment provenance; the current metric formulas still average Boolean support
+decisions. With `--dump_claim_verdicts`, that provenance includes the resolved
+method, `logits_mode`, and available raw token, probability/logprob, and attempt
+metadata. Output filenames always include the resolved verdict method, logits
+extraction mode, and retry setting, so runs using different judge behavior
+cannot overwrite one another. When explicit IDs are configured, filenames add
+a compact tag such as
+`verdict_token_ids-yes9405-no2083` rather than embedding the JSON object.
+
+The active RAGTIME, Microvent, and WikiVideo configs deliberately keep the
+stable generated-token verdict setting. They also record the one-pass logits
+path validated for the hosted Qwen3.5-27B endpoint; that field is dormant until
+`verdict_method` is changed to `logits`:
+
+```json
+{
+  "verdict_method": "generated_token",
+  "verdict_max_retries": 2,
+  "verdict_logits_mode": "top_logprobs",
+  "stream": false
+}
+```
+
+The library default remains `forced_pair` for compatibility with other vLLM
+deployments. On the configured hosted endpoint, a singleton forced-token
+request was not reliable, while the fail-closed `top_logprobs` path completed
+the RAGTIME, Microvent, and WikiVideo live probes without a malformed verdict.
+
+To audit logits without changing an official config, override it explicitly:
+
+```bash
+python infof1_ragtime.py \
+    --config configs/ragtime_reference.json \
+    --verdict_method logits \
+    --verdict_logits_mode top_logprobs
+```
 
 ### Hosting Scorer Servers
 
@@ -643,7 +810,85 @@ python infof1_microvent.py --decompose_claims --prediction predictions.json ...
 
 This calls an LLM (via `--api_base` / `--api_model`) to split multi-fact sentences into individual claims. Control concurrency with `--decomp_concurrency` (default: 32) and max tokens with `--decomp_max_tokens` (default: 1024).
 
+Set `--decomp_max_tokens 2048` for long inputs. At 1024, long sentences (for
+example RAGTIME's ticker-table rows) hit `finish_reason=length` and surface as
+parse failures rather than as a clear truncation error. The shipped dataset
+configs use 2048.
+
+A sentence is treated as already decomposed unless it carries exactly one claim
+identical to the sentence text, so predictions that ship per-sentence `claims`
+are passed through untouched.
+
+#### Frozen decomposition artifacts
+
+Decomposition is not perfectly stable even at temperature 0, so CiteF1 and
+InfoF1 — and the `reference` and `collection` settings of each — would otherwise
+score slightly different claims, confounding any comparison between them. Build
+the claims once and have every run consume them:
+
+```bash
+python scripts/build_decomposition_cache.py \
+    --predictions-dir data/ragtime/predictions \
+    --output prediction_decomposition_cache.json \
+    --api-base http://<judge-host>:<port>/v1 \
+    --max-tokens 2048 --concurrency 16 --resume
+```
+
+Then point the config at it:
+
+```json
+{
+  "decomposition_cache": "prediction_decomposition_cache.json",
+  "allow_uncached_decompositions": false
+}
+```
+
+The artifact is keyed by the SHA-256 of the exact sentence text and records the
+decomposition prompt hash, so a changed prompt invalidates it rather than
+silently mixing claim sets. With `allow_uncached_decompositions: false` a cache
+miss aborts the run instead of quietly falling back to a live call. Identity
+fallbacks are never cached: a truncated or unparseable response fails the build
+rather than becoming "the sentence itself".
+
+This is also what lets two different judges score *byte-identical* claims, which
+is the only way a judge comparison measures the judge rather than decomposition
+drift.
+
+#### Custom prompts
+
+`--prompts <dir>` overrides the built-in prompt for any role, reading
+`<role>.system.txt` / `<role>.user.txt` (see `configs/prompts/` for worked
+examples). Overrides are validated against the sentinels the template must
+contain, so a prompt that drops a required field is rejected at load time
+instead of silently degrading every verdict.
+
 Predictions that already include a `claims` field per sentence are left as-is.
+When a config enables decomposition, pass `--no-decompose_claims` to disable it
+for a comparison run without editing the config.
+
+Use `--dump_decompositions` when auditing a run. It writes a sibling
+`*_decomp_report.json` file without changing the score filename. The report is
+keyed by instance and sentence and records the input sentence and claims, the
+decomposed claims used as recall evidence, and the final precision claims after
+any decontextualization. Each operation records whether it was requested,
+whether the API was actually called, and its parse/fallback status. In
+particular, a successfully parsed identity response is distinguishable from an
+identity result caused by an API or JSON-parse failure. A skipped
+pre-decomposed input has `parse_success: null`; unavailable provenance is also
+reported as `null`, never guessed to be successful. If
+`recall_claim_context=decontextualize`, the same instance also contains a
+`reference_decontextualization` block with every original reference
+hypothesis, every transformed output and scoring claim, call attempts and
+fallback status, and occurrence-preserving output-to-input lineage. This makes
+unsupported details introduced during a reference rewrite visible even though
+only transformed claims reach verification. The block is additive: version-1
+reports from `none` mode retain their prediction-only shape.
+
+Score filenames remain fully descriptive when they fit. Names longer than 180
+UTF-8 bytes retain their readable prefix and end in a deterministic
+`_cfg-<hash>` tag computed from the complete name. This prevents collisions
+while leaving room beneath common 255-byte filesystem limits for
+`_claim_verdicts`, `_dedup_report`, and `_decomp_report` sidecars.
 
 ### Claim Decontextualization
 
@@ -655,6 +900,13 @@ python infof1_microvent.py --claim_context decontextualize --prediction predicti
 
 This implies `--decompose_claims` and uses the full prediction text as context for coreference resolution. The decontextualized claims are then verified without the surrounding context.
 
+Decontextualization and verification context are separate decisions. A
+decontextualization-capable preprocessing path may use the source text to
+rewrite a claim into a self-contained form, but that source text is not then
+passed to the verification judge. If a dataset driver does not perform this
+rewrite, provide already decontextualized claims or select `sentence`/`full`
+context intentionally.
+
 ### Claim Deduplication
 
 Use `--deduplicate_claims` to remove duplicate predicted claims before scoring:
@@ -664,6 +916,55 @@ Use `--deduplicate_claims` to remove duplicate predicted claims before scoring:
 - `semantic`: Use the scorer LLM to detect paraphrased duplicates.
 
 When deduplication is enabled, a dedup report JSON is written alongside the scores.
+
+### Citation Evidence Modes
+
+CiteF1 precision evaluates each predicted subclaim using only the citations
+attached to the sentence from which that subclaim was decomposed. Citations
+from other sentences or claim occurrences are never pooled into its evidence.
+An uncited claim, or a claim whose citations cannot be resolved, is unsupported.
+
+Use `--citation_evidence_mode` to choose how a sentence's multiple citations
+are evaluated for **Cite Precision**:
+
+| Mode | Behavior |
+|------|----------|
+| `independent` (default) | Verify the subclaim against each cited source separately, in citation order. The binary verdict is `yes` if any source supports it, and evaluation stops after the first `yes`. |
+| `joint` | Combine the cited textual evidence into one verification context, with each source placed in a separate labeled `<source id="...">...</source>` block, and make one binary judgment. |
+
+```bash
+python citef1.py \
+    --prediction predictions.json \
+    --reference reference.json \
+    --citation_evidence_mode independent \
+    --model_name api
+```
+
+The same setting can be placed in a JSON config:
+
+```json
+{
+  "citation_evidence_mode": "joint"
+}
+```
+
+With `--deduplicate_claims none`, repeated claim text in different sentences
+remains separate claim occurrences and keeps each sentence's citations. Exact
+and semantic deduplication retain the first occurrence and its citations.
+
+`joint` is currently supported only for textual reference evidence. Raw-media
+collection evaluation must use `independent`; combining multiple videos or
+other media into a single inference is not yet supported. These modes use
+binary support judgments. Scalar support scoring is not implemented yet.
+
+Cite Recall does not use `citation_evidence_mode`. For each reference claim,
+MiRAGE independently judges every prediction-sentence occurrence that cites a
+source valid for that claim, then takes the binary maximum over sentence
+occurrences and valid sources. Separate report sentences are never
+concatenated into one verification context. Evaluation follows deterministic
+source/occurrence order and stops after the first supporting occurrence; the
+judgment trace records the source ID, stable occurrence ID (when supplied),
+sentence index, and all evaluated or skipped occurrences.
 
 ### Verification Strategies
 
@@ -689,25 +990,84 @@ python infof1.py \
 
 ### Claim Context Modes
 
-Control how much context accompanies each claim during verification:
+Claim context is auxiliary text describing where the *hypothesis claim* came
+from. It is separate from the evidence against which that claim is verified.
+By default, neither precision nor recall supplies auxiliary claim context.
 
 | Mode | Description |
 |------|-------------|
-| `full` (default) | Pass the entire source text |
-| `sentence` | Pass only the source sentence the claim came from |
-| `none` | Omit claim context entirely |
-| `decontextualize` | Resolve coreferences, then verify without context |
+| `none` (default) | Supply no auxiliary claim context |
+| `sentence` | Supply only the source sentence from which the claim originated |
+| `full` | Supply the complete source text from which the claim originated |
+| `decontextualize` | Verify a self-contained/decontextualized claim without auxiliary context |
 
 ```bash
 python infof1.py --claim_context sentence ...
 ```
 
-Per-direction overrides:
+The shared setting applies to both directions. Direction-specific values take
+precedence over it, so this command uses no context for precision and full
+context for recall:
+
 ```bash
 python infof1.py \
+    --claim_context sentence \
     --precision_claim_context none \
     --recall_claim_context full ...
 ```
+
+The effective order is:
+
+```text
+direction-specific setting -> shared claim_context -> none
+```
+
+The source of optional claim context and the actual verification evidence are:
+
+| Judgment | Optional claim context comes from | Verification evidence |
+|----------|-----------------------------------|-----------------------|
+| Info Precision | The prediction | The reference text/claims or collection |
+| Info Recall | The reference | The prediction |
+| Cite Precision | The predicted claim's originating sentence (or prediction for `full`) | Only that occurrence's cited source evidence |
+| Cite Recall | The reference claim/reference | Each individual prediction-sentence occurrence carrying a source valid for that reference claim |
+
+For Cite Precision, `sentence` is tied to the exact claim occurrence, so two
+identical claims in different sentences keep their own sentence contexts and
+citations. Cite Recall never pools separate prediction sentences: it takes the
+binary maximum over the individual sentence/source occurrences. For Cite
+Recall, `full` uses the reference text—not the prediction—as the reference
+claim's origin context.
+
+`full` and `sentence` remain valid for claims that are not independently
+interpretable, but they are leakage-sensitive. In particular, recall with
+`full` context places the target reference information in auxiliary context and
+can make an overly permissive judge say “supported” even when the prediction
+does not attest it. Treat context-bearing results as a separately named eval
+setting, calibrate the judge on negative controls, and do not compare them to
+the default no-context scores as if the settings were identical.
+
+#### CLUE compatibility
+
+The current `clue` and `clue_api` scorer interfaces accept a claim and its
+verification evidence, but do not have a separate field for auxiliary claim
+context. Consequently, they support `none` and `decontextualize` at
+verification time. MiRAGE still accepts `full` or `sentence` so configs remain
+portable across scorer backends, but CLUE ignores that auxiliary context and
+emits an explicit warning; the effective verification behavior is `none`.
+Reference, collection, and cited-source evidence are unchanged.
+
+Output filenames record the requested context modes. When a CLUE warning is
+present, retain the run log with the scores because it records that the
+backend's effective context behavior differed from the requested mode. Use a
+prompt-based scorer backend if a run must actually include `full` or `sentence`
+auxiliary context.
+
+Claim context is orthogonal to [verification strategy](#verification-strategies):
+the former describes the hypothesis claim, while the latter partitions the
+evidence searched for support. It is also orthogonal to
+[`citation_evidence_mode`](#citation-evidence-modes), which controls how
+multiple citations on one predicted sentence are combined for Cite Precision
+only.
 
 ### Gist Mode
 
@@ -717,11 +1077,22 @@ Truncate claims for fast approximate scoring:
 python infof1.py --max_claims 10 ...
 ```
 
+The limit is applied after claim decomposition and deduplication. WikiVideo
+and MicroVent retain the first *N* predicted claim occurrences and the first
+*N* flat reference claims; aligned claim contexts, citations, and paired
+evidence are sliced with those claims. The full prediction/reference text and
+sentence-window evidence are not truncated. RAGTIME likewise limits predicted
+claim occurrences, but leaves its grouped nugget reference denominator intact.
+
 ### Additional Options
 
 | Flag | Description |
 |------|-------------|
 | `--dump_claim_verdicts` | Write per-claim verification verdicts to a separate JSON file |
+| `--dump_decompositions` | Write sentence-level decomposition and decontextualization provenance to `*_decomp_report.json` |
+| `--verdict_method` | Binary judge path: `auto`, `generated_token`, or vLLM-only `logits` |
+| `--verdict_logits_mode` | Logits extraction: two-request `forced_pair` (default) or one-request fail-closed `top_logprobs` |
+| `--verdict_max_retries` | Retries for malformed generated-token answers (default: 2) |
 | `--precision_only` | Skip recall computation (use with `--ref_scores` to copy recall from a prior run) |
 | `--collection_modality` | Override modality for collection scoring: `video`, `audio`, `av`, or `all` |
 | `--modality` | Filter reference claims by modality (e.g. `audio`, `video`, `audiovisual`) |
@@ -729,6 +1100,47 @@ python infof1.py --max_claims 10 ...
 | `--enable_thinking` | Enable chain-of-thought mode for API scorer |
 | `--fps` | Frames per second for video sampling (default: 1.0) |
 | `--stream` | Use streaming mode for API calls (required by some proxy endpoints) |
+
+
+## Reproducing the Published Agreement Tables
+
+The agreement tables report Kendall's tau between MiRAGE components and the human
+judgments that exist for each dataset, for two judges (Qwen3.5-27B and CLUE).
+
+**Configs.** `configs/<dataset>_<eval_type>.json` are the exact settings used,
+with machine-specific paths left as placeholders. `configs/<dataset>_<eval_type>_clue.json`
+are the same settings with the CLUE judge. Fill in `prediction`/`preds_dir`,
+`output_dir`, `api_base`, and (for collection) `video_dir`.
+
+**Pipeline.**
+
+1. Host a judge (see [Hosting Scorer Servers](#hosting-scorer-servers)) and set
+   `api_base`.
+2. Build the frozen decomposition artifact once per dataset and reference it
+   from every config (see [Frozen decomposition artifacts](#frozen-decomposition-artifacts)),
+   so both judges score identical claims.
+3. Run all four quadrants per dataset: `{citef1,infof1} x {reference,collection}`.
+4. Correlate the resulting per-topic scores with the human judgments, following
+   each dataset's published convention below.
+
+**Each dataset uses its own agreement convention**, matching its published
+reference implementation. They are not interchangeable:
+
+| Dataset | Human signals | Convention |
+|---|---|---|
+| RAGTIME | sentence/source support; question attestation | system-level tau over 38-39 systems |
+| WikiVideo | EQJ, ICJ (3 annotators each), GJ | per-topic tau computed per annotator, then averaged; all annotators reported |
+| MAGMaR | report preference (3 annotators) | annotators averaged *first*, then ranked once, over the canonical 11-system list |
+
+**Interpretation notes.**
+
+- `eval_type` affects precision only; recall is identical by construction, so
+  collection tables repeat the reference recall values.
+- CLUE saturates precision on RAGTIME collection (mean InfoP ~0.92), compressing
+  between-system variance and weakening those precision cells.
+- WikiVideo collection under CLUE uses `video_verification_policy=default`
+  rather than `strict_visual`, because CLUE's native claim/media interface
+  cannot consume the strict visual-evidence prompt.
 
 
 ## Citation

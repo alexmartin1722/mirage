@@ -1,21 +1,81 @@
-import os
+from collections.abc import Mapping, Sequence
 from typing import List, Dict, Any, Optional, Tuple, Union
 
 from mirage.utils import _sanity_check_sources
+from mirage.verdicts import (
+    BinaryDecision,
+    BinaryDecisionError,
+    parse_generated_token,
+    request_binary_decisions,
+)
 
 import logging
 logger = logging.getLogger(__name__)
 
 
-def _parse_verdict(generated_text, scorer_name):
-    """Return True/False/None from a model response."""
+def _parse_verdict(generated_text, scorer_name=None):
+    """Strict compatibility wrapper returning a Boolean verdict.
+
+    New code should use :func:`request_binary_decisions`.  This name remains
+    available for callers that imported the old helper, but malformed output
+    now raises instead of being silently converted to an unsupported claim.
+    """
+
     if scorer_name == "CLUE":
-        return True if generated_text > 0.5 else False
-    if "yes" in generated_text.lower():
-        return True
-    if "no" in generated_text.lower():
-        return False
-    return None
+        if isinstance(generated_text, bool) or not isinstance(generated_text, (int, float)):
+            raise BinaryDecisionError("CLUE verdict must be a numeric probability.")
+        decision = request_binary_decisions(
+            _StaticScorer([generated_text]), expected_count=1, prompts=[""]
+        )[0]
+        return decision.supported
+    return parse_generated_token(generated_text).supported
+
+
+class _StaticScorer:
+    """Internal adapter used only by the legacy ``_parse_verdict`` wrapper."""
+
+    def __init__(self, values):
+        self.values = values
+
+    def score(self, **_kwargs):
+        return self.values
+
+
+def _request_score_batch(
+    scorer,
+    *,
+    prompts: List[str],
+    system_prompt: str,
+    claims: Optional[List[str]] = None,
+    contexts: Optional[List[str]] = None,
+    context_path: Optional[str] = None,
+) -> List[BinaryDecision]:
+    """Request one validated decision per prompt from any scorer backend."""
+
+    if not prompts:
+        return []
+    if scorer.model_name == "CLUE":
+        if claims is None or contexts is None:
+            raise BinaryDecisionError("CLUE scoring requires aligned claims and contexts.")
+        return request_binary_decisions(
+            scorer,
+            expected_count=len(prompts),
+            claims=claims,
+            contexts=contexts,
+        )
+
+    kwargs = {"prompts": prompts, "system_prompt": system_prompt}
+    if context_path is not None:
+        kwargs["context_path"] = context_path
+    return request_binary_decisions(
+        scorer,
+        expected_count=len(prompts),
+        **kwargs,
+    )
+
+
+def _trace(decision: BinaryDecision, **metadata: Any) -> Dict[str, Any]:
+    return {**metadata, "decision": decision.to_dict()}
 
 
 def score_claims_reference_paired(
@@ -35,8 +95,11 @@ def score_claims_reference_paired(
         return (0.0, []) if return_all_judgments else 0.0
 
     verified = [False] * len(hypothesis_claims)
+    decision_traces: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
 
-    for ref_claim in reference_claims:
+    for reference_claim_index, ref_claim in enumerate(reference_claims):
         unverified = [(i, hypothesis_claims[i]) for i in range(len(hypothesis_claims)) if not verified[i]]
         if not unverified:
             break
@@ -49,23 +112,32 @@ def score_claims_reference_paired(
             prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", ref_claim)
             prompts.append(prompt_text)
 
-        if scorer.model_name == "CLUE":
-            claims_batch = [c for _, c in unverified]
-            responses = scorer.score(claims=claims_batch, contexts=[ref_claim] * len(claims_batch))
-        else:
-            responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+        claims_batch = [claim for _, claim in unverified]
+        decisions = _request_score_batch(
+            scorer,
+            prompts=prompts,
+            system_prompt=system_prompt,
+            claims=claims_batch,
+            contexts=[ref_claim] * len(claims_batch),
+        )
 
-        for j, generated_text in enumerate(responses):
-            verdict = _parse_verdict(generated_text, scorer.model_name)
-            if verdict is True:
-                verified[unverified[j][0]] = True
-            elif verdict is None:
-                logger.warning("Unclear response for claim '%s': '%s', treating as unsupported.",
-                               hypothesis_claims[unverified[j][0]], generated_text)
+        for (original_index, _), decision in zip(unverified, decisions):
+            decision_traces[original_index].append(
+                _trace(decision, reference_claim_index=reference_claim_index)
+            )
+            if decision.supported:
+                verified[original_index] = True
 
     score = sum(1.0 for v in verified if v) / len(hypothesis_claims)
     if return_all_judgments:
-        judgments = [{"claim": c, "supported": verified[i]} for i, c in enumerate(hypothesis_claims)]
+        judgments = [
+            {
+                "claim": claim,
+                "supported": verified[index],
+                "decision_trace": decision_traces[index],
+            }
+            for index, claim in enumerate(hypothesis_claims)
+        ]
         return score, judgments
     return score
 
@@ -94,8 +166,11 @@ def score_claims_reference_windowed(
         windows.append(" ".join(window_claims))
 
     verified = [False] * len(hypothesis_claims)
+    decision_traces: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
 
-    for window_text in windows:
+    for window_index, window_text in enumerate(windows):
         unverified = [(i, hypothesis_claims[i]) for i in range(len(hypothesis_claims)) if not verified[i]]
         if not unverified:
             break
@@ -108,23 +183,32 @@ def score_claims_reference_windowed(
             prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", window_text)
             prompts.append(prompt_text)
 
-        if scorer.model_name == "CLUE":
-            claims_batch = [c for _, c in unverified]
-            responses = scorer.score(claims=claims_batch, contexts=[window_text] * len(claims_batch))
-        else:
-            responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+        claims_batch = [claim for _, claim in unverified]
+        decisions = _request_score_batch(
+            scorer,
+            prompts=prompts,
+            system_prompt=system_prompt,
+            claims=claims_batch,
+            contexts=[window_text] * len(claims_batch),
+        )
 
-        for j, generated_text in enumerate(responses):
-            verdict = _parse_verdict(generated_text, scorer.model_name)
-            if verdict is True:
-                verified[unverified[j][0]] = True
-            elif verdict is None:
-                logger.warning("Unclear response for claim '%s': '%s', treating as unsupported.",
-                               hypothesis_claims[unverified[j][0]], generated_text)
+        for (original_index, _), decision in zip(unverified, decisions):
+            decision_traces[original_index].append(
+                _trace(decision, window_index=window_index)
+            )
+            if decision.supported:
+                verified[original_index] = True
 
     score = sum(1.0 for v in verified if v) / len(hypothesis_claims)
     if return_all_judgments:
-        judgments = [{"claim": c, "supported": verified[i]} for i, c in enumerate(hypothesis_claims)]
+        judgments = [
+            {
+                "claim": claim,
+                "supported": verified[index],
+                "decision_trace": decision_traces[index],
+            }
+            for index, claim in enumerate(hypothesis_claims)
+        ]
         return score, judgments
     return score
 
@@ -153,8 +237,11 @@ def score_claims_reference_sentence_windowed(
         windows.append(" ".join(window_sents))
 
     verified = [False] * len(hypothesis_claims)
+    decision_traces: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
 
-    for window_text in windows:
+    for window_index, window_text in enumerate(windows):
         unverified = [(i, hypothesis_claims[i]) for i in range(len(hypothesis_claims)) if not verified[i]]
         if not unverified:
             break
@@ -167,23 +254,32 @@ def score_claims_reference_sentence_windowed(
             prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", window_text)
             prompts.append(prompt_text)
 
-        if scorer.model_name == "CLUE":
-            claims_batch = [c for _, c in unverified]
-            responses = scorer.score(claims=claims_batch, contexts=[window_text] * len(claims_batch))
-        else:
-            responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+        claims_batch = [claim for _, claim in unverified]
+        decisions = _request_score_batch(
+            scorer,
+            prompts=prompts,
+            system_prompt=system_prompt,
+            claims=claims_batch,
+            contexts=[window_text] * len(claims_batch),
+        )
 
-        for j, generated_text in enumerate(responses):
-            verdict = _parse_verdict(generated_text, scorer.model_name)
-            if verdict is True:
-                verified[unverified[j][0]] = True
-            elif verdict is None:
-                logger.warning("Unclear response for claim '%s': '%s', treating as unsupported.",
-                               hypothesis_claims[unverified[j][0]], generated_text)
+        for (original_index, _), decision in zip(unverified, decisions):
+            decision_traces[original_index].append(
+                _trace(decision, sentence_window_index=window_index)
+            )
+            if decision.supported:
+                verified[original_index] = True
 
     score = sum(1.0 for v in verified if v) / len(hypothesis_claims)
     if return_all_judgments:
-        judgments = [{"claim": c, "supported": verified[i]} for i, c in enumerate(hypothesis_claims)]
+        judgments = [
+            {
+                "claim": claim,
+                "supported": verified[index],
+                "decision_trace": decision_traces[index],
+            }
+            for index, claim in enumerate(hypothesis_claims)
+        ]
         return score, judgments
     return score
 
@@ -229,35 +325,24 @@ def score_claims_reference(
         claims.append(claim)
         verification_contexts.append(reference_context)
 
-    # get the responses from the model
-    if scorer.model_name == "CLUE":
-        responses = scorer.score(claims=claims, contexts=verification_contexts)
-    else:
-        responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+    decisions = _request_score_batch(
+        scorer,
+        prompts=prompts,
+        system_prompt=system_prompt,
+        claims=claims,
+        contexts=verification_contexts,
+    )
 
-    # evaluate the responses
-    score = 0.0
+    score = sum(1.0 for decision in decisions if decision.supported)
     if return_all_judgments:
-        judgments = []
-
-    for generated_text, claim in zip(responses, hypothesis_claims):
-        if scorer.model_name == "CLUE":
-            score += 1 if generated_text > 0.5 else 0
-            # score += generated_text
-            if return_all_judgments:
-                judgments.append({"claim": claim, "supported": True if generated_text > 0.5 else False})
-        elif "yes" in generated_text.lower():
-            score += 1.0
-            if return_all_judgments:
-                judgments.append({"claim": claim, "supported": True})
-        elif "no" in generated_text.lower():
-            if return_all_judgments:
-                judgments.append({"claim": claim, "supported": False})
-        else:
-
-            logger.warning(f"Unclear response for claim '{claim}': '{generated_text}', treating as unsupported.")
-            if return_all_judgments:
-                judgments.append({"claim": claim, "supported": None})
+        judgments = [
+            {
+                "claim": claim,
+                "supported": decision.supported,
+                "decision_trace": [_trace(decision)],
+            }
+            for claim, decision in zip(hypothesis_claims, decisions)
+        ]
 
     # proportion of claims supported
     score = score / len(hypothesis_claims) if hypothesis_claims else 0.0
@@ -308,32 +393,37 @@ def score_claims_collection_single_source(
         prompts.append(prompt_text)
         claims.append(claim)
 
-    # get the responses from the model
     verified_prompt = [False] * len(prompts)
-    for context in reference_contexts:
+    decision_traces: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
+    for context_index, context in enumerate(reference_contexts):
         unverified = [(i, prompts[i], claims[i]) for i in range(len(prompts)) if not verified_prompt[i]]
+        if not unverified:
+            break
         prompts_for_batch_inference = [p for _, p, _ in unverified]
         logger.info(f"Scoring {len(prompts_for_batch_inference)} claims against current context.")
 
-        if scorer.model_name == "CLUE":
-            claims_for_batch = [c for _, _, c in unverified]
-            responses = scorer.score(claims=claims_for_batch, contexts=[context])
-        else:
-            responses = scorer.score(
-                prompts=prompts_for_batch_inference,
-                context_path=context,
-                system_prompt=system_prompt
-            )
+        claims_for_batch = [claim for _, _, claim in unverified]
+        decisions = _request_score_batch(
+            scorer,
+            prompts=prompts_for_batch_inference,
+            system_prompt=system_prompt,
+            claims=claims_for_batch,
+            contexts=[context],
+            context_path=context,
+        )
 
-        for j, generated_text in enumerate(responses):
-            original_index = unverified[j][0]
-            if scorer.model_name == "CLUE":
-                if generated_text > 0.5:
-                    verified_prompt[original_index] = True
-            elif "yes" in generated_text.lower():
+        for (original_index, _, _), decision in zip(unverified, decisions):
+            decision_traces[original_index].append(
+                _trace(
+                    decision,
+                    context_index=context_index,
+                    context_path=context,
+                )
+            )
+            if decision.supported:
                 verified_prompt[original_index] = True
-            elif "no" not in generated_text.lower():
-                logger.warning(f"Unclear response for claim '{hypothesis_claims[original_index]}': '{generated_text}', treating as unsupported.")
 
         if all(verified_prompt):
             logger.info("All claims have been verified as supported; stopping further checks.")
@@ -343,12 +433,14 @@ def score_claims_collection_single_source(
     score = sum(1.0 for v in verified_prompt if v) / len(hypothesis_claims) if hypothesis_claims else 0.0
 
     if return_all_judgments:
-        judgments = []
-        for i, claim in enumerate(hypothesis_claims):
-            if verified_prompt[i]:
-                judgments.append({"claim": claim, "supported": True})
-            else:
-                judgments.append({"claim": claim, "supported": False})
+        judgments = [
+            {
+                "claim": claim,
+                "supported": verified_prompt[index],
+                "decision_trace": decision_traces[index],
+            }
+            for index, claim in enumerate(hypothesis_claims)
+        ]
         return score, judgments
 
     return score
@@ -408,67 +500,235 @@ def score_claims_collection(
         raise ValueError(f"Unknown collection eval type: {collection_type}. Must be 'single_source' or 'multi_source'.")
 
 
+def _sentence_occurrence_provenance(
+    raw_occurrence: Any,
+    *,
+    source_id: Optional[str],
+    sentence_group_index: int,
+    sentence_occurrence_index: int,
+) -> Optional[Dict[str, Any]]:
+    """Normalize one Cite Recall sentence occurrence without deduplicating it."""
+
+    if isinstance(raw_occurrence, str):
+        sentence = raw_occurrence
+        occurrence: Mapping[str, Any] = {}
+    elif isinstance(raw_occurrence, Mapping):
+        sentence = raw_occurrence.get("sentence", raw_occurrence.get("text"))
+        occurrence = raw_occurrence
+    else:
+        raise TypeError(
+            "Cite Recall sentence occurrences must be strings or mappings."
+        )
+
+    if not isinstance(sentence, str):
+        raise TypeError("Each Cite Recall sentence occurrence must contain string text.")
+    if not sentence.strip():
+        return None
+
+    provenance: Dict[str, Any] = {
+        "sentence_group_index": sentence_group_index,
+        "sentence_occurrence_index": sentence_occurrence_index,
+        "sentence": sentence,
+    }
+    resolved_source = source_id
+    if resolved_source is None:
+        raw_source = occurrence.get(
+            "source_id", occurrence.get("source", occurrence.get("video_id"))
+        )
+        if raw_source is not None:
+            resolved_source = str(raw_source)
+    if resolved_source is not None:
+        provenance["source_id"] = resolved_source
+
+    occurrence_id = occurrence.get(
+        "occurrence_id", occurrence.get("sentence_occurrence_id", occurrence.get("id"))
+    )
+    if occurrence_id is not None:
+        provenance["occurrence_id"] = str(occurrence_id)
+    if "sentence_index" in occurrence:
+        provenance["sentence_index"] = occurrence["sentence_index"]
+    return provenance
+
+
+def _normalize_sentence_evidence_groups(
+    sentence_groups: Any,
+    *,
+    claim: str,
+) -> List[Dict[str, Any]]:
+    """Flatten source groups to ordered, independently judged occurrences.
+
+    New callers pass groups shaped as ``{"source_id": ..., "occurrences": [...]}``.
+    Legacy ``[[sentence, ...], ...]`` inputs remain accepted, but cannot provide
+    source IDs or stable report-level occurrence IDs.
+    """
+
+    if not isinstance(sentence_groups, Sequence) or isinstance(
+        sentence_groups, (str, bytes)
+    ):
+        raise TypeError(
+            "Each Cite Recall claim must map to a sequence of source sentence groups."
+        )
+
+    flattened: List[Dict[str, Any]] = []
+    for group_index, raw_group in enumerate(sentence_groups):
+        source_id: Optional[str] = None
+        if isinstance(raw_group, Mapping):
+            raw_source = raw_group.get(
+                "source_id", raw_group.get("source", raw_group.get("video_id"))
+            )
+            if raw_source is not None:
+                source_id = str(raw_source)
+            if "occurrences" in raw_group:
+                raw_occurrences = raw_group["occurrences"]
+            elif "sentence_occurrences" in raw_group:
+                raw_occurrences = raw_group["sentence_occurrences"]
+            elif "sentences" in raw_group:
+                raw_occurrences = raw_group["sentences"]
+            elif "sentence" in raw_group or "text" in raw_group:
+                raw_occurrences = [raw_group]
+            else:
+                raise ValueError(
+                    "Cite Recall source groups must contain occurrences or sentences."
+                )
+        else:
+            raw_occurrences = raw_group
+
+        if isinstance(raw_occurrences, (str, Mapping)):
+            raw_occurrences = [raw_occurrences]
+        elif not isinstance(raw_occurrences, Sequence):
+            raise TypeError(
+                "Cite Recall source-group occurrences must be a sequence."
+            )
+
+        group_had_evidence = False
+        for occurrence_index, raw_occurrence in enumerate(raw_occurrences):
+            provenance = _sentence_occurrence_provenance(
+                raw_occurrence,
+                source_id=source_id,
+                sentence_group_index=group_index,
+                sentence_occurrence_index=occurrence_index,
+            )
+            if provenance is not None:
+                group_had_evidence = True
+                flattened.append(provenance)
+        if not group_had_evidence:
+            logger.warning(
+                "Empty sentence group for claim '%s', skipping citation",
+                claim[:80],
+            )
+    return flattened
+
+
 def score_claims_sentences(
     hypothesis_claims: List[str],
     hypothesis_context: Union[str, List[str]],
-    sentences_from_prediction: List[List[str]],
+    sentences_from_prediction: List[Any],
     scorer,
     system_prompt: str,
     user_prompt: str,
     return_all_judgments: bool = False,
 ) -> float | Tuple[float, List[Dict[str, Any]]]:
+    """Score binary Cite Recall over individual sentence/source cells.
+
+    For each reference claim, every prediction sentence occurrence that cites a
+    valid source is a separate verification context.  The claim is supported
+    when any occurrence is supported (the binary max over occurrences and
+    sources).  Separate report sentences are never concatenated.  Evidence is
+    visited in deterministic source/occurrence order and later cells are skipped
+    after the first positive decision for that claim.
     """
-    Scores claims against a list of sentences.
 
-    This function is unique to CiteF1 - Recall
-    """
+    if len(sentences_from_prediction) != len(hypothesis_claims):
+        raise ValueError(
+            "sentences_from_prediction must contain one source-group sequence "
+            "per hypothesis claim."
+        )
+    if isinstance(hypothesis_context, list) and len(hypothesis_context) != len(
+        hypothesis_claims
+    ):
+        raise ValueError(
+            "Per-claim hypothesis_context must be parallel to hypothesis_claims."
+        )
+    if not hypothesis_claims:
+        return (0.0, []) if return_all_judgments else 0.0
 
-    score = 0.0
-    if return_all_judgments:
-        judgments = []
+    evidence_by_claim = [
+        _normalize_sentence_evidence_groups(groups, claim=claim)
+        for claim, groups in zip(hypothesis_claims, sentences_from_prediction)
+    ]
+    positions = [0] * len(hypothesis_claims)
+    supported = [False] * len(hypothesis_claims)
+    decision_traces: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
+    evaluated_evidence: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
+    skipped_evidence: List[List[Dict[str, Any]]] = [
+        [] for _ in hypothesis_claims
+    ]
 
-    for i, claim in enumerate(hypothesis_claims):
-        prompts = []
-        sentence_groups = sentences_from_prediction[i] # list of lists where each inner list is the sentences from a specific citation
-        claims = []
-        contexts = []
-        for sentences in sentence_groups:
-            if len(sentences) == 0:
-                logger.warning(f"Empty sentence group for claim '{claim[:80]}', skipping citation")
+    # Evaluate at most one next occurrence per unresolved claim in each batch.
+    # This keeps batching across claims while making the early-stop order exact.
+    while True:
+        pending = []
+        for claim_index, claim in enumerate(hypothesis_claims):
+            if supported[claim_index] or positions[claim_index] >= len(
+                evidence_by_claim[claim_index]
+            ):
                 continue
-            if scorer.model_name == "CLUE":
-                sentences_from_citation = ' '.join(sentences)
-                claims.append(claim)
-                contexts.append(sentences_from_citation)
-            else:
-                sentences_from_citation = ' '.join(sentences)
-                prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", hypothesis_context)
-                prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
-                prompt_text = prompt_text.replace("[PUT_VERIFICATION_CONTEXT_HERE]", sentences_from_citation)
-                prompts.append(prompt_text)
+            evidence = evidence_by_claim[claim_index][positions[claim_index]]
+            positions[claim_index] += 1
+            claim_context = (
+                hypothesis_context[claim_index]
+                if isinstance(hypothesis_context, list)
+                else hypothesis_context
+            )
+            prompt_text = user_prompt.replace("[PUT_CONTEXT_HERE]", claim_context)
+            prompt_text = prompt_text.replace("[PUT_CLAIM_HERE]", claim)
+            prompt_text = prompt_text.replace(
+                "[PUT_VERIFICATION_CONTEXT_HERE]", evidence["sentence"]
+            )
+            pending.append((claim_index, claim, evidence, prompt_text))
 
-        if scorer.model_name == "CLUE":
-            responses = scorer.score(claims=claims, contexts=contexts)
-        else:
-            responses = scorer.score(prompts=prompts, system_prompt=system_prompt)
+        if not pending:
+            break
 
-        claim_supported = False
-        for response in responses:
-            if scorer.model_name == "CLUE":
-                if response > 0.5:
-                    score += 1.0
-                    claim_supported = True
-                    break
-            elif "yes" in response.lower():
-                score += 1.0
-                claim_supported = True
-                break
+        decisions = _request_score_batch(
+            scorer,
+            prompts=["" if scorer.model_name == "CLUE" else item[3] for item in pending],
+            system_prompt=system_prompt,
+            claims=[item[1] for item in pending],
+            contexts=[item[2]["sentence"] for item in pending],
+        )
+        for (claim_index, _claim, evidence, _prompt), decision in zip(
+            pending, decisions
+        ):
+            trace = _trace(decision, **evidence)
+            decision_traces[claim_index].append(trace)
+            evaluated_evidence[claim_index].append({
+                **evidence,
+                "supported": decision.supported,
+                "decision": decision.to_dict(),
+            })
+            if decision.supported:
+                supported[claim_index] = True
+                skipped_evidence[claim_index] = [
+                    dict(item)
+                    for item in evidence_by_claim[claim_index][positions[claim_index]:]
+                ]
 
-        if return_all_judgments:
-            judgments.append({"claim": claim, "supported": claim_supported})
-
-    score = score / len(hypothesis_claims) if hypothesis_claims else 0.0
-
+    score = sum(1.0 for value in supported if value) / len(hypothesis_claims)
     if return_all_judgments:
+        judgments = [
+            {
+                "claim": claim,
+                "supported": supported[index],
+                "decision_trace": decision_traces[index],
+                "evaluated_evidence": evaluated_evidence[index],
+                "skipped_evidence": skipped_evidence[index],
+            }
+            for index, claim in enumerate(hypothesis_claims)
+        ]
         return score, judgments
     return score

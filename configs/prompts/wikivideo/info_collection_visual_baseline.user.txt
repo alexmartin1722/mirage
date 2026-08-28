@@ -1,0 +1,6 @@
+Claim to check against this one collection video:
+<claim>
+{claim}
+</claim>
+
+Does this video's visible evidence, including any text visibly rendered in the frames, fully support the claim? Output exactly one lowercase token: yes or no.

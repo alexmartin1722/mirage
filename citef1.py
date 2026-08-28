@@ -35,14 +35,13 @@ import datasets
 import evaluate
 
 from mirage.metrics.citef1 import f1_score
-from mirage.dedup import (
-    deduplicate_claims_exact, deduplicate_claims_semantic,
-    deduplicate_claim_dict_exact, deduplicate_claim_dict_semantic,
-    create_text_scorer,
-)
+from mirage.dedup import create_text_scorer
 from mirage.driver_common import (
     resolve_model_config, add_common_args, parse_args_with_config,
-    extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
+    extract_scores_and_verdicts, write_outputs, build_claim_occurrences,
+    resolve_claim_context_modes, claim_context_output_flags,
+    verdict_output_flags,
+    transform_claims_per_sentence, decontextualize_claim_source_mapping,
 )
 
 logger = logging.getLogger(__name__)
@@ -79,6 +78,9 @@ class CiteF1(evaluate.Metric):
         api_config=None,
         unli_config=None,
         return_all_judgments=False,
+        citation_evidence_mode="independent",
+        precision_claim_context="none",
+        recall_claim_context="none",
     ):
         return f1_score(
             predicted_contexts=predictions,
@@ -93,6 +95,9 @@ class CiteF1(evaluate.Metric):
             api_config=api_config,
             unli_config=unli_config,
             return_all_judgments=return_all_judgments,
+            citation_evidence_mode=citation_evidence_mode,
+            precision_claim_context=precision_claim_context,
+            recall_claim_context=recall_claim_context,
         )
 
 
@@ -143,6 +148,8 @@ def parse_args():
                         help='Path to the reference JSON')
     parser.add_argument('--output_dir', type=str, default='outputs')
     args = parse_args_with_config(parser)
+    if args.eval_type == "collection" and args.citation_evidence_mode == "joint":
+        parser.error("--citation_evidence_mode joint is not supported for collection evaluation")
     os.makedirs(args.output_dir, exist_ok=True)
     return args
 
@@ -157,6 +164,7 @@ def main():
         reference_data = json.load(f)
 
     text_verifier, _, api_config, unli_config = resolve_model_config(args)
+    precision_mode, recall_mode = resolve_claim_context_modes(args)
 
     dedup_scorer = None
     if args.deduplicate_claims == 'semantic':
@@ -166,6 +174,10 @@ def main():
     ref_sources_to_claims = {}
     for instance in reference_data:
         c2s, s2c = _load_ref_claims(reference_data[instance])
+        if recall_mode == "decontextualize":
+            c2s = decontextualize_claim_source_mapping(
+                args, c2s, reference_data[instance]['article'],
+            )
         ref_claims_to_sources[instance] = c2s
         ref_sources_to_claims[instance] = s2c
 
@@ -179,46 +191,47 @@ def main():
             continue
 
         pred_sources_to_sentences[instance] = {}
-        pred_claims_to_sources[instance] = {}
+        pred_claims_to_sources[instance] = []
 
         claims = prediction_data[instance]['claims']
         citations = prediction_data[instance]['citations']
         sentences = prediction_data[instance]['sentences']
+        if args.decompose_claims or precision_mode == "decontextualize":
+            claims = transform_claims_per_sentence(
+                args,
+                sentences,
+                claims,
+                prediction_data[instance]['prediction'],
+                decontextualize=precision_mode == "decontextualize",
+            )
 
-        all_claim_instances = []
+        normalized_citations = []
         for i, sentence in enumerate(sentences):
-            sentence_claims = claims[i]
-            sentence_citations = citations[i]
+            sentence_citations = []
+            for citation in citations[i]:
+                if citation not in sentence_citations:
+                    sentence_citations.append(citation)
+            normalized_citations.append(sentence_citations)
             for citation in sentence_citations:
                 if citation not in pred_sources_to_sentences[instance]:
                     pred_sources_to_sentences[instance][citation] = []
-                pred_sources_to_sentences[instance][citation].append(sentence)
-            for claim in sentence_claims:
-                if isinstance(claim, dict):
-                    claim = claim.get('claim', '')
-                all_claim_instances.append(claim)
-                if args.deduplicate_claims != 'none' and claim in pred_claims_to_sources[instance]:
-                    continue
-                if claim not in pred_claims_to_sources[instance]:
-                    pred_claims_to_sources[instance][claim] = []
-                for citation in sentence_citations:
-                    if citation not in pred_claims_to_sources[instance][claim]:
-                        pred_claims_to_sources[instance][claim].append(citation)
+                pred_sources_to_sentences[instance][citation].append({
+                    "occurrence_id": f"{instance}:s{i}",
+                    "sentence_index": i,
+                    "sentence": sentence,
+                })
 
-        before_semantic_keys = list(pred_claims_to_sources[instance].keys())
-        if args.deduplicate_claims == 'semantic':
-            if dedup_scorer is None:
-                logger.warning("Semantic dedup requested for '%s' but scorer is None, skipping", instance)
-            else:
-                pred_claims_to_sources[instance] = deduplicate_claim_dict_semantic(
-                    pred_claims_to_sources[instance], dedup_scorer
-                )
-
-        if args.deduplicate_claims != 'none':
-            dedup_report[instance] = build_dedup_report_entry(
-                args.deduplicate_claims, all_claim_instances,
-                pred_claims_to_sources[instance], before_semantic_keys,
-            )
+        occurrences, report = build_claim_occurrences(
+            instance,
+            claims,
+            normalized_citations,
+            deduplicate_claims=args.deduplicate_claims,
+            dedup_scorer=dedup_scorer,
+            sentences=sentences,
+        )
+        pred_claims_to_sources[instance] = occurrences
+        if report is not None:
+            dedup_report[instance] = report
 
     predictions_inputs = {
         "predictions": [],
@@ -253,6 +266,9 @@ def main():
         api_config=api_config,
         unli_config=unli_config,
         return_all_judgments=args.dump_claim_verdicts,
+        citation_evidence_mode=args.citation_evidence_mode,
+        precision_claim_context=precision_mode,
+        recall_claim_context=recall_mode,
     )
 
     output_scores, claim_verdicts = extract_scores_and_verdicts(
@@ -261,7 +277,12 @@ def main():
     write_outputs(
         args.output_dir, args.prediction, "reference", args.model_name,
         "cite_f1_scores", output_scores, claim_verdicts, dedup_report,
-        extra_flags={"deduplicate_claims": args.deduplicate_claims},
+        extra_flags={
+            "deduplicate_claims": args.deduplicate_claims,
+            "citation_evidence_mode": args.citation_evidence_mode,
+            **claim_context_output_flags(args),
+            **verdict_output_flags(args),
+        },
     )
 
 

@@ -35,6 +35,7 @@ from mirage.scoring_functions import (       # noqa: E402
 )
 from mirage.metrics.citef1 import judge_inference_vlm as citef1_judge_vlm  # noqa: E402
 from mirage.metrics.infof1 import judge_inference_llm as infof1_judge_llm  # noqa: E402
+from mirage.verdicts import BinaryDecisionError  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -136,9 +137,9 @@ class TestScoreClaimsReference(unittest.TestCase):
         )
         self.assertAlmostEqual(result, 0.0)
 
-    def test_unclear_response_treated_as_unsupported(self):
-        # Ambiguous model output (neither "yes" nor "no") counts as 0
-        self.assertAlmostEqual(self._run(["maybe", "yes"]), 0.5)
+    def test_unclear_response_fails_closed(self):
+        with self.assertRaises(BinaryDecisionError):
+            self._run(["maybe", "yes"])
 
     def test_return_all_judgments_structure(self):
         claims = ["claim_0", "claim_1", "claim_2"]
@@ -153,9 +154,14 @@ class TestScoreClaimsReference(unittest.TestCase):
             return_all_judgments=True,
         )
         self.assertAlmostEqual(score, 2 / 3)
-        self.assertEqual(judgments[0], {"claim": "claim_0", "supported": True})
-        self.assertEqual(judgments[1], {"claim": "claim_1", "supported": False})
-        self.assertEqual(judgments[2], {"claim": "claim_2", "supported": True})
+        self.assertEqual(
+            [(item["claim"], item["supported"]) for item in judgments],
+            [("claim_0", True), ("claim_1", False), ("claim_2", True)],
+        )
+        self.assertEqual(
+            judgments[0]["decision_trace"][0]["decision"]["raw_text"],
+            "yes",
+        )
 
 
 # ---------------------------------------------------------------------------

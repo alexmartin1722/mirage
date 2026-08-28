@@ -27,20 +27,19 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-EVALUATED_TOPICS = None
+NO_REFERENCE_DOC = "no-reference-doc"
 
 
-def get_evaluated_topics(nuggets_dir):
-    """Return the set of odd-numbered topic IDs that have nugget annotations."""
-    global EVALUATED_TOPICS
-    if EVALUATED_TOPICS is not None:
-        return EVALUATED_TOPICS
-    EVALUATED_TOPICS = set()
+def get_evaluated_topics(nuggets_dir, topic_selection="odd"):
+    """Return annotated topic IDs selected by an explicit parity policy."""
+    evaluated_topics = set()
     for fpath in glob.glob(os.path.join(nuggets_dir, "nuggets_*.json")):
         tid = os.path.basename(fpath).replace("nuggets_", "").replace(".json", "")
-        if int(tid) % 2 == 1:
-            EVALUATED_TOPICS.add(tid)
-    return EVALUATED_TOPICS
+        if topic_selection == "all":
+            evaluated_topics.add(tid)
+        elif int(tid) % 2 == (1 if topic_selection == "odd" else 0):
+            evaluated_topics.add(tid)
+    return evaluated_topics
 
 
 def get_scored_runs(scores_dir):
@@ -52,9 +51,59 @@ def get_scored_runs(scores_dir):
     return runs
 
 
-def load_nuggets(nuggets_dir):
-    """Load nuggets for evaluated (odd) topics -> {topic_id: {claim: {"sources": [doc_ids]}}}."""
-    evaluated = get_evaluated_topics(nuggets_dir)
+def _ordered_unique_sources(values):
+    result = []
+    for value in values if isinstance(values, list) else []:
+        value = str(value)
+        if value and value != NO_REFERENCE_DOC and value not in result:
+            result.append(value)
+    return result
+
+
+def _parse_nugget(question, value):
+    if not isinstance(value, list) or len(value) < 2:
+        raise ValueError(f"Malformed nugget for {question!r}: expected [operator, answers]")
+    operator, raw_answers = value[0], value[1]
+    if not isinstance(operator, str) or operator.upper() not in {"OR", "AND"}:
+        raise ValueError(f"Malformed nugget for {question!r}: invalid operator {operator!r}")
+    if not isinstance(raw_answers, dict) or not raw_answers:
+        raise ValueError(f"Malformed nugget for {question!r}: answers must be a non-empty object")
+    answers = []
+    unattributed_sources = []
+    for answer, doc_ids in raw_answers.items():
+        sources = _ordered_unique_sources(doc_ids)
+        if not str(answer).strip():
+            logger.warning(
+                "Nugget %r has a blank answer key; excluding it from scoring "
+                "and retaining its %d document(s) as unattributed gold "
+                "collection sources",
+                question, len(sources),
+            )
+            for source in sources:
+                if source not in unattributed_sources:
+                    unattributed_sources.append(source)
+            continue
+        answers.append({"answer": str(answer).strip(), "sources": sources})
+    if not answers:
+        raise ValueError(
+            f"Malformed nugget for {question!r}: no non-empty accepted answers"
+        )
+    nugget = {
+        "operator": operator.upper(),
+        "answers": answers,
+    }
+    if unattributed_sources:
+        nugget["unattributed_sources"] = unattributed_sources
+    return nugget
+
+
+def _format_nugget_proxy(question, nugget):
+    answers = "\n".join(f"- {item['answer']}" for item in nugget["answers"])
+    return f"Question: {question}\nAccepted answers ({nugget['operator']}):\n{answers}"
+
+
+def load_nuggets(nuggets_dir, evaluated):
+    """Load official grouped nuggets without flattening answer variants."""
     nuggets = {}
     for fpath in sorted(glob.glob(os.path.join(nuggets_dir, "nuggets_*.json"))):
         topic_id = os.path.basename(fpath).replace("nuggets_", "").replace(".json", "")
@@ -63,14 +112,10 @@ def load_nuggets(nuggets_dir):
         with open(fpath) as f:
             data = json.load(f)
 
-        claims = {}
-        for question, value in data.items():
-            all_docs = set()
-            if isinstance(value, list) and len(value) >= 2 and isinstance(value[1], dict):
-                for answer_variant, doc_ids in value[1].items():
-                    if isinstance(doc_ids, list):
-                        all_docs.update(d for d in doc_ids if d != "no-reference-doc")
-            claims[question] = {"sources": sorted(all_docs)}
+        claims = {
+            question: _parse_nugget(question, value)
+            for question, value in data.items()
+        }
         nuggets[topic_id] = claims
     return nuggets
 
@@ -79,9 +124,12 @@ def build_reference(nuggets):
     """Build MiRAGE reference JSON from nuggets."""
     reference = {}
     for topic_id, claims in nuggets.items():
-        article_parts = list(claims.keys())
+        article_parts = [
+            _format_nugget_proxy(question, nugget)
+            for question, nugget in claims.items()
+        ]
         reference[topic_id] = {
-            "article": " ".join(article_parts),
+            "article": "\n\n".join(article_parts),
             "claims": claims,
             "topic_id": topic_id,
         }
@@ -124,6 +172,7 @@ def load_and_convert_run(run_path, evaluated_topics):
                 "sentences": sentences,
                 "claims": claims,
                 "citations": raw_citations,
+                "documents": _ordered_unique_sources(entry.get("references", [])),
             }
     return prediction
 
@@ -133,22 +182,32 @@ def main():
     parser = argparse.ArgumentParser(description="Batch-convert RAGTime runs to MiRAGE format")
     parser.add_argument("--nuggets_dir", type=str, required=True)
     parser.add_argument("--runs_dir", type=str, required=True)
-    parser.add_argument("--scores_dir", type=str, required=True)
+    parser.add_argument(
+        "--scores_dir", type=str,
+        help="Optional score directory; when supplied, convert only scored runs",
+    )
     parser.add_argument("--output_dir", type=str, default="data/ragtime")
+    parser.add_argument(
+        "--topic_selection", choices=["all", "odd", "even"], default="odd",
+        help="Topic parity to convert (official judged 2025 subset: odd)",
+    )
     args = parser.parse_args()
 
-    evaluated_topics = get_evaluated_topics(args.nuggets_dir)
-    logger.info("Found %d evaluated (odd) topics", len(evaluated_topics))
+    evaluated_topics = get_evaluated_topics(args.nuggets_dir, args.topic_selection)
+    logger.info("Found %d %s topic(s)", len(evaluated_topics), args.topic_selection)
 
-    nuggets = load_nuggets(args.nuggets_dir)
+    nuggets = load_nuggets(args.nuggets_dir, evaluated_topics)
     logger.info("Loaded nuggets for %d topics", len(nuggets))
 
-    scored_runs = get_scored_runs(args.scores_dir)
-    logger.info("Found %d runs with human scores", len(scored_runs))
-
     available_runs = set(os.listdir(args.runs_dir))
-    convertible = scored_runs & available_runs
-    logger.info("Runs with both scores and run files: %d", len(convertible))
+    if args.scores_dir:
+        scored_runs = get_scored_runs(args.scores_dir)
+        logger.info("Found %d runs with human scores", len(scored_runs))
+        convertible = scored_runs & available_runs
+        logger.info("Runs with both scores and run files: %d", len(convertible))
+    else:
+        convertible = available_runs
+        logger.info("No score filter supplied; converting %d available runs", len(convertible))
 
     reference = build_reference(nuggets)
     os.makedirs(args.output_dir, exist_ok=True)

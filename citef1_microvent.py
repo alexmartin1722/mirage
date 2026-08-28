@@ -3,14 +3,11 @@
 Same metric as ``citef1.py`` but reads the microvent ``reference.json`` schema.
 See ``mirage/microvent.py`` for the reference normalization.
 
-Video identifier scheme by eval type (used consistently on the reference and
-prediction sides so they match):
-
-- ``reference`` mode needs no video files -- identifiers are bare ``chunk_id``
-  strings, exactly as they appear in reference evidence and prediction citations.
-- ``collection`` mode scores claims against real videos -- identifiers are the
-  extracted ``{chunk_id}.mp4`` paths under ``--video_dir`` (the bash wrapper
-  untars the shards into ``$TMPDIR``).
+Reference evidence and prediction citations always use canonical bare
+``chunk_id`` strings. Collection mode separately maps each available ID to the
+extracted ``{chunk_id}.mp4`` path under ``--video_dir``. Keeping identity and
+media location separate means a missing file remains an unavailable citation
+instead of disappearing from the prediction or reference mappings.
 """
 
 import os
@@ -23,11 +20,7 @@ import datasets
 import evaluate
 
 from mirage.metrics.citef1 import f1_score
-from mirage.dedup import (
-    deduplicate_claim_dict_exact, deduplicate_claim_dict_semantic,
-    create_text_scorer,
-)
-from mirage.decomposition import decompose_claims_per_sentence
+from mirage.dedup import create_text_scorer
 from microvent import (
     load_reference, resolve_chunk_paths,
     load_query_to_topic, parse_prediction_entry,
@@ -35,9 +28,16 @@ from microvent import (
 from mirage.driver_common import (
     resolve_model_config, add_common_args, add_modality_args,
     parse_args_with_config, COLLECTION_MODALITIES,
-    extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
+    extract_scores_and_verdicts, write_outputs,
     filter_claims_to_chunks_by_modality, validate_scorer_modality,
-    get_modality_config,
+    get_modality_config, build_claim_occurrences,
+    resolve_claim_context_modes, claim_context_output_flags,
+    verdict_output_flags, resolve_video_verification_policy,
+    video_policy_output_flags,
+    decontextualize_claim_mapping_with_lineage,
+    prepare_prediction_claim_views,
+    new_decomposition_report, add_decomposition_report_entry,
+    add_reference_decontextualization_report,
 )
 
 os.environ["DECORD_EOF_RETRY_MAX"] = "20480"
@@ -82,6 +82,11 @@ class CiteF1(evaluate.Metric):
         return_all_judgments: bool = False,
         precision_only: bool = False,
         cached_recall_verdicts=None,
+        citation_evidence_mode: str = "independent",
+        precision_claim_context: str = "none",
+        recall_claim_context: str = "none",
+        collection_source_paths=None,
+        video_verification_policy: str = "default",
     ):
         return f1_score(
             predicted_contexts=predictions,
@@ -98,6 +103,11 @@ class CiteF1(evaluate.Metric):
             return_all_judgments=return_all_judgments,
             precision_only=precision_only,
             cached_recall_verdicts=cached_recall_verdicts,
+            citation_evidence_mode=citation_evidence_mode,
+            precision_claim_context=precision_claim_context,
+            recall_claim_context=recall_claim_context,
+            collection_source_paths=collection_source_paths,
+            video_verification_policy=video_verification_policy,
         )
 
 
@@ -112,9 +122,27 @@ def normalize_to_chunk_id(citation: str) -> str:
 
 
 def make_resolver(eval_type: str, video_dir: str) -> Callable[[str], List[str]]:
-    if eval_type == "collection":
-        return lambda cid: resolve_chunk_paths([cid], video_dir, warn=False)
-    return lambda cid: [cid]
+    """Return canonical citation IDs independently of local media availability.
+
+    The arguments remain for compatibility with existing callers. Collection
+    paths are resolved separately by :func:`build_collection_source_paths`.
+    """
+    return lambda cid: [normalize_to_chunk_id(cid)]
+
+
+def build_collection_source_paths(
+    occurrences: List[dict], video_dir: str,
+) -> Dict[str, str]:
+    """Map cited canonical chunk IDs to the local files that actually exist."""
+    source_paths: Dict[str, str] = {}
+    for occurrence in occurrences:
+        for chunk_id in occurrence.get("citations", []):
+            if chunk_id in source_paths:
+                continue
+            paths = resolve_chunk_paths([chunk_id], video_dir, warn=False)
+            if paths:
+                source_paths[chunk_id] = paths[0]
+    return source_paths
 
 
 def build_reference_mappings(reference: dict, resolve: Callable[[str], List[str]]):
@@ -148,33 +176,49 @@ def build_prediction_mappings(
     decomp_api_base: str = "http://localhost:8000/v1",
     decomp_api_model: str = None,
     decomp_concurrency: int = 32,
+    decomp_max_tokens: int = 1024,
+    decomp_temperature: float = 0.0,
+    decontextualize_claims: bool = False,
+    dump_decompositions: bool = False,
 ):
-    pred_videos_to_sentences: Dict[str, Dict[str, List[str]]] = {}
-    pred_claims_to_videos: Dict[str, Dict[str, List[str]]] = {}
+    pred_videos_to_sentences: Dict[str, Dict[str, List[dict]]] = {}
+    pred_claims_to_videos: Dict[str, List[dict]] = {}
     dedup_report: Dict[str, dict] = {}
+    decomp_report = new_decomposition_report() if dump_decompositions else None
+
+    decomp_args = argparse.Namespace(
+        decompose_claims=decompose_claims,
+        api_base=decomp_api_base,
+        api_model=decomp_api_model,
+        decomp_concurrency=decomp_concurrency,
+        decomp_max_tokens=decomp_max_tokens,
+        temperature=decomp_temperature,
+    )
 
     for query_id in prediction_json:
-        v2s: Dict[str, List[str]] = {}
-        c2v: Dict[str, List[str]] = {}
-
-        _, sentences, claims_per_sentence, citations_per_sentence, pre_decomp = parse_prediction_entry(
+        v2s: Dict[str, List[dict]] = {}
+        prediction, sentences, claims_per_sentence, citations_per_sentence, pre_decomp = parse_prediction_entry(
             prediction_json[query_id]
         )
 
-        if decompose_claims:
-            claims_per_sentence = decompose_claims_per_sentence(
-                sentences, claims_per_sentence,
-                api_base=decomp_api_base,
-                api_model=decomp_api_model,
-                concurrency=decomp_concurrency,
-                pre_decomposed_indices=pre_decomp,
-            )
-            for si, sent in enumerate(prediction_json[query_id]):
-                sent["claims"] = claims_per_sentence[si]
+        prepared_claims = prepare_prediction_claim_views(
+            decomp_args,
+            sentences,
+            claims_per_sentence,
+            prediction,
+            "decontextualize" if decontextualize_claims else "none",
+            return_audit=decomp_report is not None,
+            instance_id=query_id,
+            predecomposed_indices=pre_decomp,
+        )
+        if decomp_report is not None:
+            claims_per_sentence, _, decomp_entry = prepared_claims
+            add_decomposition_report_entry(decomp_report, decomp_entry)
+        else:
+            claims_per_sentence, _ = prepared_claims
 
-        all_claim_instances: List[str] = []
+        resolved_citations_per_sentence: List[List[str]] = []
         for i, sentence in enumerate(sentences):
-            sentence_claims = claims_per_sentence[i]
             sentence_citations = citations_per_sentence[i]
 
             resolved_cites: List[str] = []
@@ -182,36 +226,34 @@ def build_prediction_mappings(
                 for ident in resolve(normalize_to_chunk_id(cite)):
                     if ident not in resolved_cites:
                         resolved_cites.append(ident)
+            resolved_citations_per_sentence.append(resolved_cites)
 
             for ident in resolved_cites:
-                v2s.setdefault(ident, []).append(sentence)
+                v2s.setdefault(ident, []).append({
+                    "occurrence_id": f"{query_id}:s{i}",
+                    "sentence_index": i,
+                    "sentence": sentence,
+                })
 
-            for claim in sentence_claims:
-                all_claim_instances.append(claim)
-                if deduplicate_claims != "none" and claim in c2v:
-                    continue
-                bucket = c2v.setdefault(claim, [])
-                for ident in resolved_cites:
-                    if ident not in bucket:
-                        bucket.append(ident)
+        occurrences, report = build_claim_occurrences(
+            query_id,
+            claims_per_sentence,
+            resolved_citations_per_sentence,
+            deduplicate_claims=deduplicate_claims,
+            dedup_scorer=dedup_scorer,
+            sentences=sentences,
+        )
 
-        before_semantic_keys = list(c2v.keys())
-        if deduplicate_claims == "semantic":
-            if dedup_scorer is None:
-                logger.warning("Semantic dedup requested for query '%s' but dedup_scorer is None, skipping", query_id)
-            else:
-                c2v = deduplicate_claim_dict_semantic(c2v, dedup_scorer)
-
-        if deduplicate_claims != "none":
-            report = build_dedup_report_entry(
-                deduplicate_claims, all_claim_instances,
-                c2v, before_semantic_keys,
-            )
-            kept_set = set(c2v.keys())
+        if report is not None:
+            kept_ids = {occurrence["claim_id"] for occurrence in occurrences}
             per_sentence = []
             for si, sent_claims in enumerate(claims_per_sentence):
-                kept = [c for c in sent_claims if c in kept_set]
-                removed = [c for c in sent_claims if c not in kept_set]
+                kept = []
+                removed = []
+                for ci, claim in enumerate(sent_claims):
+                    claim_text = claim.get("claim", "") if isinstance(claim, dict) else str(claim)
+                    occurrence_id = f"{query_id}:s{si}:c{ci}"
+                    (kept if occurrence_id in kept_ids else removed).append(claim_text)
                 per_sentence.append({
                     "sentence": sentences[si],
                     "original_claims": sent_claims,
@@ -222,8 +264,15 @@ def build_prediction_mappings(
             dedup_report[query_id] = report
 
         pred_videos_to_sentences[query_id] = v2s
-        pred_claims_to_videos[query_id] = c2v
+        pred_claims_to_videos[query_id] = occurrences
 
+    if dump_decompositions:
+        return (
+            pred_claims_to_videos,
+            pred_videos_to_sentences,
+            dedup_report,
+            decomp_report,
+        )
     return pred_claims_to_videos, pred_videos_to_sentences, dedup_report
 
 
@@ -242,6 +291,8 @@ def parse_args():
                              "reused (claims with cached verdicts skip the LLM call)")
     add_modality_args(parser)
     args = parse_args_with_config(parser)
+    if args.eval_type == "collection" and args.citation_evidence_mode == "joint":
+        parser.error("--citation_evidence_mode joint is not supported for collection evaluation")
     os.makedirs(args.output_dir, exist_ok=True)
     return args
 
@@ -270,6 +321,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         effective_args.collection_modality = collection_modality
 
     text_verifier, video_verifier, api_config, unli_config = resolve_model_config(effective_args)
+    precision_mode, recall_mode = resolve_claim_context_modes(effective_args)
     validate_scorer_modality(video_verifier, effective_args.modality, effective_args.eval_type,
                              modality_config=modality_config)
 
@@ -279,7 +331,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
 
     resolve = make_resolver(effective_args.eval_type, effective_args.video_dir)
     ref_claims_to_videos, ref_videos_to_claims = build_reference_mappings(reference, resolve)
-    pred_claims_to_videos, pred_videos_to_sentences, dedup_report = build_prediction_mappings(
+    prediction_mapping_result = build_prediction_mappings(
         prediction_json, resolve,
         deduplicate_claims=effective_args.deduplicate_claims,
         dedup_scorer=dedup_scorer,
@@ -287,14 +339,30 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         decomp_api_base=effective_args.api_base,
         decomp_api_model=effective_args.api_model,
         decomp_concurrency=effective_args.decomp_concurrency,
+        decomp_max_tokens=effective_args.decomp_max_tokens,
+        decomp_temperature=effective_args.temperature,
+        decontextualize_claims=precision_mode == "decontextualize",
+        dump_decompositions=getattr(effective_args, "dump_decompositions", False),
     )
+    if getattr(effective_args, "dump_decompositions", False):
+        (
+            pred_claims_to_videos,
+            pred_videos_to_sentences,
+            dedup_report,
+            decomp_report,
+        ) = prediction_mapping_result
+    else:
+        pred_claims_to_videos, pred_videos_to_sentences, dedup_report = prediction_mapping_result
+        decomp_report = None
 
     predictions_inputs = {
         "predictions": [], "references": [],
         "pred_claims_to_videos": [], "pred_videos_to_sentences": [],
         "ref_claims_to_videos": [], "ref_videos_to_claims": [],
+        "collection_source_paths": [],
         "topics": [],
     }
+    effective_claims_to_modalities = {}
     for query_id in prediction_json:
         topic_id = query_to_topic.get(query_id)
         if topic_id is None:
@@ -328,8 +396,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
 
         if effective_args.max_claims is not None:
             pred_c2v = pred_claims_to_videos[query_id]
-            pred_keys = list(pred_c2v.keys())[:effective_args.max_claims]
-            pred_claims_to_videos[query_id] = {k: pred_c2v[k] for k in pred_keys}
+            pred_claims_to_videos[query_id] = pred_c2v[:effective_args.max_claims]
 
             ref_keys = list(topic_c2v.keys())[:effective_args.max_claims]
             topic_c2v = {k: topic_c2v[k] for k in ref_keys}
@@ -340,6 +407,39 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
                     if claim not in topic_v2c[vid]:
                         topic_v2c[vid].append(claim)
 
+        topic_claim_modalities = {
+            claim: list(reference[ref_key]["claims_to_modalities"].get(claim, []))
+            for claim in topic_c2v
+        }
+        if recall_mode == "decontextualize":
+            # Recall uses transformed reference claims, while precision keeps
+            # the original source->claim evidence proxy. Direction-specific
+            # context settings must not change the opposite direction's input.
+            transformed_reference = decontextualize_claim_mapping_with_lineage(
+                effective_args,
+                topic_c2v,
+                reference[ref_key]["structured_context"],
+                return_audit=decomp_report is not None,
+                instance_id=query_id,
+            )
+            if decomp_report is not None:
+                topic_c2v, lineage, reference_decontextualization = transformed_reference
+                add_reference_decontextualization_report(
+                    decomp_report,
+                    query_id,
+                    reference_decontextualization,
+                )
+            else:
+                topic_c2v, lineage = transformed_reference
+            transformed_modalities = {}
+            for transformed_claim, original_claims in lineage.items():
+                modalities = transformed_modalities.setdefault(transformed_claim, [])
+                for original_claim in original_claims:
+                    for modality in topic_claim_modalities.get(original_claim, []):
+                        if modality not in modalities:
+                            modalities.append(modality)
+            topic_claim_modalities = transformed_modalities
+
         predictions_inputs["topics"].append(query_id)
         predictions_inputs["predictions"].append(prediction)
         predictions_inputs["references"].append(reference[ref_key]["structured_context"])
@@ -347,6 +447,13 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         predictions_inputs["pred_videos_to_sentences"].append(pred_videos_to_sentences[query_id])
         predictions_inputs["ref_claims_to_videos"].append(topic_c2v)
         predictions_inputs["ref_videos_to_claims"].append(topic_v2c)
+        if effective_args.eval_type == "collection":
+            predictions_inputs["collection_source_paths"].append(
+                build_collection_source_paths(
+                    pred_claims_to_videos[query_id], effective_args.video_dir,
+                )
+            )
+        effective_claims_to_modalities[query_id] = topic_claim_modalities
 
     need_modality_breakdown = effective_args.modality == "all"
     need_verdicts = effective_args.dump_claim_verdicts or need_modality_breakdown
@@ -373,22 +480,25 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         return_all_judgments=need_verdicts,
         precision_only=getattr(effective_args, 'precision_only', False),
         cached_recall_verdicts=per_topic_cache,
+        citation_evidence_mode=effective_args.citation_evidence_mode,
+        precision_claim_context=precision_mode,
+        recall_claim_context=recall_mode,
+        video_verification_policy=resolve_video_verification_policy(effective_args),
+        collection_source_paths=(
+            predictions_inputs["collection_source_paths"]
+            if effective_args.eval_type == "collection" else None
+        ),
     )
 
     per_modality_data = None
     if need_modality_breakdown:
-        per_modality_data = {}
-        for query_id in predictions_inputs["topics"]:
-            topic_id = query_to_topic.get(query_id)
-            ref_key = topic_id if topic_id in reference else query_id
-            if ref_key in reference:
-                per_modality_data[query_id] = reference[ref_key]["claims_to_modalities"]
+        per_modality_data = effective_claims_to_modalities
 
     output_scores, claim_verdicts = extract_scores_and_verdicts(
         scores, predictions_inputs["topics"], effective_args.dump_claim_verdicts,
         per_modality_data=per_modality_data, modality_config=modality_config,
     )
-    return output_scores, claim_verdicts, dedup_report
+    return output_scores, claim_verdicts, dedup_report, decomp_report
 
 
 def _merge_recall_from_ref(scores, ref_scores_path):
@@ -438,9 +548,10 @@ def main():
         merged_scores = {}
         merged_verdicts = {}
         merged_dedup = {}
+        merged_decomp = None
         for mod in COLLECTION_MODALITIES:
             logger.info("=== collection_modality: %s ===", mod)
-            scores, verdicts, dedup = _run_scoring(
+            scores, verdicts, dedup, decomp = _run_scoring(
                 args, prediction_json, reference, query_to_topic,
                 collection_modality=mod, modality_config=mc,
                 recall_cache=recall_cache,
@@ -454,6 +565,8 @@ def main():
                     merged_verdicts.setdefault(topic, {})[mod] = v
             if dedup and not merged_dedup:
                 merged_dedup = dedup
+            if decomp is not None and merged_decomp is None:
+                merged_decomp = decomp
 
         if args.precision_only and args.ref_scores:
             _merge_recall_from_ref(merged_scores, args.ref_scores)
@@ -467,12 +580,19 @@ def main():
                 "modality": getattr(args, "modality", None),
                 "collection_modality": "all",
                 "deduplicate_claims": args.deduplicate_claims,
+                "citation_evidence_mode": args.citation_evidence_mode,
                 "max_claims": getattr(args, "max_claims", None),
+                **claim_context_output_flags(args),
+                **verdict_output_flags(args),
+                **video_policy_output_flags(args),
             },
+            decomp_report=merged_decomp,
         )
     else:
-        scores, verdicts, dedup = _run_scoring(args, prediction_json, reference, query_to_topic,
-                                                modality_config=mc, recall_cache=recall_cache)
+        scores, verdicts, dedup, decomp = _run_scoring(
+            args, prediction_json, reference, query_to_topic,
+            modality_config=mc, recall_cache=recall_cache,
+        )
 
         if args.precision_only and args.ref_scores:
             _merge_recall_from_ref(scores, args.ref_scores)
@@ -484,8 +604,13 @@ def main():
                 "modality": getattr(args, "modality", None),
                 "collection_modality": getattr(args, "collection_modality", None),
                 "deduplicate_claims": args.deduplicate_claims,
+                "citation_evidence_mode": args.citation_evidence_mode,
                 "max_claims": getattr(args, "max_claims", None),
+                **claim_context_output_flags(args),
+                **verdict_output_flags(args),
+                **video_policy_output_flags(args),
             },
+            decomp_report=decomp,
         )
 
 

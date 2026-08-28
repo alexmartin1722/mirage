@@ -17,10 +17,10 @@ Usage:
     export CLUE_LORA_PATH=/path/to/CLUE/lora
 
     # Start the server:
-    uvicorn scripts.serve_clue:app --host 0.0.0.0 --port 8092
+    uvicorn scripts.servers.serve_clue:app --host 0.0.0.0 --port 8092
 
     # Or via the sbatch wrapper:
-    sbatch scripts/serve_clue.sh
+    sbatch scripts/servers/serve_clue.sh
 
     # Then run evaluation against it:
     python infof1_wikivideo.py \\
@@ -36,8 +36,10 @@ import base64
 import copy
 import hashlib
 import logging
+import math
 import pathlib
 import pickle
+import re
 import threading
 
 sys.path.insert(0, os.environ.get("CLUE_PATH", ""))
@@ -354,12 +356,30 @@ def _infer_batch_cached(claims: list, context: str, modality: str) -> list:
 # ---------------------------------------------------------------------------
 
 
-def _parse_answer(answer_str: str) -> float:
-    try:
-        return float(answer_str.split("<answer>")[1].split("</answer>")[0])
-    except (IndexError, ValueError):
-        logger.warning("Malformed model output, could not parse <answer> tag: %r. Returning 0.0.", answer_str[:200])
-        return 0.0
+def _parse_answer(answer_value) -> float:
+    """Validate CLUE's numeric confidence without converting failures to zero."""
+    if isinstance(answer_value, bool):
+        raise ValueError("CLUE score cannot be Boolean")
+    if isinstance(answer_value, (int, float)):
+        score = float(answer_value)
+    elif isinstance(answer_value, str):
+        text = answer_value.strip()
+        tagged = re.fullmatch(r"<answer>\s*([^<>]+?)\s*</answer>", text)
+        numeric_text = tagged.group(1) if tagged else text
+        try:
+            score = float(numeric_text)
+        except ValueError as exc:
+            raise ValueError(
+                "Malformed CLUE output; expected a bare numeric probability or "
+                f"one numeric <answer>...</answer> value, got {answer_value!r}"
+            ) from exc
+    else:
+        raise ValueError(
+            f"Malformed CLUE output; expected a numeric probability, got {type(answer_value).__name__}"
+        )
+    if not math.isfinite(score) or not 0.0 <= score <= 1.0:
+        raise ValueError(f"CLUE score must be finite and in [0, 1], got {score!r}")
+    return score
 
 
 def _infer_single(claim: str, context: str, modality: str) -> float:
@@ -396,11 +416,11 @@ def _infer_single(claim: str, context: str, modality: str) -> float:
                         return_tensors="pt", padding=True, use_audio_in_video=False,
                     )
                 except Exception as e2:
-                    logger.warning("Video-only fallback also failed: %s. Returning 0.0.", e2, exc_info=True)
-                    return 0.0
+                    raise RuntimeError(
+                        "Both audio/video preprocessing and the video-only fallback failed"
+                    ) from e2
             else:
-                logger.warning("Media processing failed for modality=%s: %s. Returning 0.0.", modality, e, exc_info=True)
-                return 0.0
+                raise RuntimeError(f"Media preprocessing failed for modality={modality}") from e
 
     inputs = inputs.to(model.device).to(model.dtype)
     with torch.no_grad():

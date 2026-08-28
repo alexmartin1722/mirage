@@ -1,0 +1,11 @@
+Reference nugget with one accepted answer:
+<nugget>
+{claim}
+</nugget>
+
+Report evidence:
+<report>
+{context}
+</report>
+
+Does the evidence state the complete Question-and-Answer proposition with the required entities, relationship, and essential qualifiers? Output exactly one lowercase token: yes or no.

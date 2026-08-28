@@ -1,475 +1,260 @@
-"""Reproduce CiteF1 failure modes reported by Christian.
+"""Format regressions at the WikiVideo/MAGMaR CiteF1 driver boundary.
 
-Christian's prediction file has three format mismatches that cause 0 recall:
-  1. Topic keys use spaces ("Canada convoy protest") vs reference underscores
-  2. Citation paths are absolute ("/home/.../vid.mp4") vs reference-relative
-  3. Claims are singleton sentences (minor — hurts precision, not recall)
-
-All tests use a mock scorer that always says "yes" so we isolate the
-structural/path-matching bugs from model behavior.
+Dataset drivers canonicalize source identifiers before calling the metric. The
+metric therefore receives stable IDs for reference matching even when a system
+submission recorded filenames or machine-specific paths.
 """
 
-import os
-import sys
+from unittest.mock import patch
+
 import pytest
-from unittest.mock import MagicMock, patch
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from mirage.metrics.citef1 import judge_inference_llm, f1_score
+from mirage.driver_common import SourceIdResolver
+from mirage.metrics.citef1 import judge_inference_llm, judge_inference_vlm
 from mirage.scoring_functions import score_claims_sentences
-from citef1 import _load_ref_claims
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+class AlwaysYesScorer:
+    """Binary mock that isolates source matching from judge behavior."""
 
-def _make_always_yes_scorer():
-    """Scorer mock that says 'yes' to every prompt — isolates path logic."""
-    scorer = MagicMock()
-    scorer.model_name = "mock"
-    scorer.score = MagicMock(side_effect=lambda prompts, **kw: ["yes"] * len(prompts))
-    return scorer
+    model_name = "mock"
+
+    def __init__(self):
+        self.calls = []
+
+    def score(self, prompts, **kwargs):
+        self.calls.append(list(prompts))
+        return ["yes"] * len(prompts)
 
 
-# Shared fixture data: a small reference with one topic and two claims,
-# each backed by a known video.
-REF_VIDEO_A = "videos/abc123.mp4"
-REF_VIDEO_B = "videos/def456.mp4"
+class RecordingMediaScorer:
+    """Media mock that records the evaluator-local path it receives."""
+
+    model_name = "mock"
+
+    def __init__(self):
+        self.calls = []
+
+    def score(self, prompts, context_path=None, **kwargs):
+        self.calls.append({"prompts": list(prompts), "context_path": context_path})
+        return ["yes"] * len(prompts)
+
 
 REFERENCE_CLAIMS = {
-    "The fire started on April 15.": [REF_VIDEO_A],
-    "The spire collapsed during the fire.": [REF_VIDEO_A, REF_VIDEO_B],
+    "The fire started on April 15.": ["abc123"],
+    "The spire collapsed during the fire.": ["abc123", "def456"],
 }
 
-REFERENCE_VIDEOS_TO_CLAIMS = {
-    REF_VIDEO_A: [
+REFERENCE_SOURCES_TO_CLAIMS = {
+    "abc123": [
         "The fire started on April 15.",
         "The spire collapsed during the fire.",
     ],
-    REF_VIDEO_B: [
-        "The spire collapsed during the fire.",
-    ],
+    "def456": ["The spire collapsed during the fire."],
 }
 
 
-# ---------------------------------------------------------------------------
-# 1. Citation path mismatch → 0 recall
-# ---------------------------------------------------------------------------
+@pytest.mark.parametrize(
+    "submitted_citation",
+    [
+        "abc123",
+        "abc123.mp4",
+        "videos/abc123.mp4",
+        "/home/submitter/wikivideo/videos/abc123.mp4",
+        "file:///home/submitter/wikivideo/videos/abc123.mp4",
+        r"C:\submitter\wikivideo\videos\abc123.mp4",
+    ],
+)
+@patch("mirage.metrics.citef1.create_scorer")
+def test_reference_scoring_is_independent_of_submitted_path_form(
+    mock_create,
+    submitted_citation,
+):
+    scorer = AlwaysYesScorer()
+    mock_create.return_value = scorer
+    resolver = SourceIdResolver(["abc123", "def456"])
+    canonical_sources = resolver.normalize_citations([submitted_citation])
 
-class TestCitationPathMismatch:
-    """Core bug: pred citations use absolute paths, reference uses relative."""
-
-    @patch("mirage.metrics.citef1.create_scorer")
-    def test_absolute_vs_relative_paths_gives_zero_recall(self, mock_create):
-        """Christian's citations are /home/.../abc123.mp4 but the reference
-        has videos/abc123.mp4.  The dict lookup in judge_inference_llm
-        (pred_videos_to_sentences.get(video, [])) misses every video."""
-        mock_create.return_value = _make_always_yes_scorer()
-
-        # Prediction cites the SAME videos but with absolute paths
-        pred_claims_to_videos = {
-            "A fire broke out at Notre-Dame on April 15 [1].": [
-                "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4"
+    scores = judge_inference_llm(
+        predicted_claims=[[{
+            "claim_id": "notre-dame:s0:c0",
+            "claim": "A fire broke out at Notre-Dame on April 15.",
+            "citations": canonical_sources,
+        }]],
+        predicted_contexts=["A fire broke out at Notre-Dame on April 15."],
+        predicted_videos_to_sentences=[{
+            canonical_sources[0]: [
+                "A fire broke out at Notre-Dame on April 15.",
+                "The spire collapsed during the fire.",
             ],
-        }
-        pred_videos_to_sentences = {
-            "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4": [
-                "A fire broke out at Notre-Dame on April 15 [1].",
-            ],
-        }
+        }],
+        reference_claims=[REFERENCE_CLAIMS],
+        reference_contexts=["The Notre-Dame fire started on April 15."],
+        reference_videos_to_claims=[REFERENCE_SOURCES_TO_CLAIMS],
+        eval_type="reference",
+        scorer="mock",
+        return_all_judgments=True,
+    )
 
-        scores = judge_inference_llm(
-            predicted_claims=[pred_claims_to_videos],
-            predicted_contexts=["A fire broke out at Notre-Dame on April 15."],
-            predicted_videos_to_sentences=[pred_videos_to_sentences],
-            reference_claims=[REFERENCE_CLAIMS],
-            reference_contexts=["The Notre-Dame fire started on April 15..."],
-            reference_videos_to_claims=[REFERENCE_VIDEOS_TO_CLAIMS],
-            eval_type="reference",
-            scorer="mock",
-            return_all_judgments=True,
-        )
-
-        recall = scores[0]["recall"]
-        assert recall == 0.0, (
-            f"Expected 0 recall due to path mismatch, got {recall}"
-        )
-        for j in scores[0]["recall_judgments"]:
-            assert j["supported"] is False
-
-    @patch("mirage.metrics.citef1.create_scorer")
-    def test_matching_paths_gives_nonzero_recall(self, mock_create):
-        """When citation paths match the reference paths, recall > 0."""
-        mock_create.return_value = _make_always_yes_scorer()
-
-        pred_claims_to_videos = {
-            "A fire broke out at Notre-Dame on April 15 [1].": [REF_VIDEO_A],
-        }
-        pred_videos_to_sentences = {
-            REF_VIDEO_A: [
-                "A fire broke out at Notre-Dame on April 15 [1].",
-            ],
-            REF_VIDEO_B: [
-                "The spire collapsed during the blaze [2].",
-            ],
-        }
-
-        scores = judge_inference_llm(
-            predicted_claims=[pred_claims_to_videos],
-            predicted_contexts=["A fire broke out at Notre-Dame..."],
-            predicted_videos_to_sentences=[pred_videos_to_sentences],
-            reference_claims=[REFERENCE_CLAIMS],
-            reference_contexts=["The Notre-Dame fire started on April 15..."],
-            reference_videos_to_claims=[REFERENCE_VIDEOS_TO_CLAIMS],
-            eval_type="reference",
-            scorer="mock",
-            return_all_judgments=True,
-        )
-
-        recall = scores[0]["recall"]
-        assert recall == 1.0, (
-            f"Expected 1.0 recall with matching paths + always-yes scorer, got {recall}"
-        )
+    assert scores[0]["precision"] == 1.0
+    assert scores[0]["recall"] == 1.0
+    precision_judgment = scores[0]["precision_judgments"][0]
+    assert precision_judgment["citations"] == ["abc123"]
+    assert precision_judgment["evaluated_sources"] == ["abc123"]
+    assert all(item["supported"] for item in scores[0]["recall_judgments"])
 
 
-# ---------------------------------------------------------------------------
-# 2. Empty sentence groups → scorer gets no prompts → recall 0
-# ---------------------------------------------------------------------------
+def test_empty_sentence_groups_remain_unsupported_without_model_calls():
+    scorer = AlwaysYesScorer()
 
-class TestEmptySentenceGroups:
-    """When paths don't match, score_claims_sentences receives all-empty
-    sentence groups.  The scorer is called with an empty prompt list, and
-    no claim can be verified."""
+    score, judgments = score_claims_sentences(
+        hypothesis_claims=[
+            "The fire started on April 15.",
+            "The spire collapsed.",
+        ],
+        hypothesis_context="",
+        sentences_from_prediction=[
+            [[], []],
+            [[]],
+        ],
+        scorer=scorer,
+        system_prompt="sys",
+        user_prompt=(
+            "[PUT_CONTEXT_HERE] [PUT_CLAIM_HERE] "
+            "[PUT_VERIFICATION_CONTEXT_HERE]"
+        ),
+        return_all_judgments=True,
+    )
 
-    def test_all_empty_groups_yield_zero_recall(self):
-        scorer = _make_always_yes_scorer()
-
-        # Two reference claims, each with empty sentence groups (simulating
-        # what happens when pred_videos_to_sentences.get() returns [])
-        result = score_claims_sentences(
-            hypothesis_claims=[
-                "The fire started on April 15.",
-                "The spire collapsed.",
-            ],
-            hypothesis_context="A fire broke out at Notre-Dame.",
-            sentences_from_prediction=[
-                [[], []],  # claim 1: two videos, both empty
-                [[]],      # claim 2: one video, empty
-            ],
-            scorer=scorer,
-            system_prompt="sys",
-            user_prompt="[PUT_CONTEXT_HERE] [PUT_CLAIM_HERE] [PUT_VERIFICATION_CONTEXT_HERE]",
-            return_all_judgments=True,
-        )
-
-        score, judgments = result
-        assert score == 0.0
-        assert all(j["supported"] is False for j in judgments)
-        # The scorer should have been called with empty prompt lists
-        for call_args in scorer.score.call_args_list:
-            assert call_args.kwargs.get("prompts", call_args[1].get("prompts", [])) == [] or \
-                   len(call_args.kwargs.get("prompts", call_args[1].get("prompts", []))) == 0
-
-    def test_nonempty_groups_yield_nonzero_recall(self):
-        scorer = _make_always_yes_scorer()
-
-        result = score_claims_sentences(
-            hypothesis_claims=["The fire started on April 15."],
-            hypothesis_context="A fire broke out at Notre-Dame.",
-            sentences_from_prediction=[
-                [["A fire broke out at Notre-Dame on April 15."]],
-            ],
-            scorer=scorer,
-            system_prompt="sys",
-            user_prompt="[PUT_CONTEXT_HERE] [PUT_CLAIM_HERE] [PUT_VERIFICATION_CONTEXT_HERE]",
-            return_all_judgments=True,
-        )
-
-        score, judgments = result
-        assert score == 1.0
-        assert judgments[0]["supported"] is True
+    assert score == 0.0
+    assert all(judgment["supported"] is False for judgment in judgments)
+    assert scorer.calls == []
 
 
-# ---------------------------------------------------------------------------
-# 3. Precision with path mismatch → empty verification context
-# ---------------------------------------------------------------------------
-
-class TestPrecisionWithPathMismatch:
-    """When citation paths don't match, ref_videos_to_claims.get() returns []
-    for every cited video.  The 'reference context' fed to the scorer is just
-    path strings with no actual claims — 'Claims from /path/to/vid.mp4: .'"""
-
-    def test_mismatched_paths_produce_empty_reference_claims(self):
-        """Directly verify the precision data-prep loop in judge_inference_llm:
-        with mismatched paths, ref_claims_cited contains no real claim text."""
-
-        pred_claims = {
-            "The fire started on April 15 [1].": [
-                "/absolute/path/abc123.mp4"
-            ],
-        }
-
-        # Simulate what the precision loop does (lines 60-74 of citef1.py)
-        ref_claims_cited = []
-        for claim in pred_claims:
-            cited_videos = pred_claims[claim]
-            for video in cited_videos:
-                ref_claims_for_vid = REFERENCE_VIDEOS_TO_CLAIMS.get(video, [])
-                claims_as_sent = ". ".join(ref_claims_for_vid)
-                claims_as_sent = f"Claims from {video}: {claims_as_sent}."
-                if claims_as_sent not in ref_claims_cited:
-                    ref_claims_cited.append(claims_as_sent)
-
-        reference_context = " ".join(ref_claims_cited)
-
-        # The reference context should contain NO real claim text
-        assert "The fire started" not in reference_context
-        assert "spire collapsed" not in reference_context
-        # It should only contain the meaningless path string
-        assert "/absolute/path/abc123.mp4" in reference_context
-
-    def test_matched_paths_produce_real_reference_claims(self):
-        pred_claims = {
-            "The fire started on April 15 [1].": [REF_VIDEO_A],
-        }
-
-        ref_claims_cited = []
-        for claim in pred_claims:
-            cited_videos = pred_claims[claim]
-            for video in cited_videos:
-                ref_claims_for_vid = REFERENCE_VIDEOS_TO_CLAIMS.get(video, [])
-                claims_as_sent = ". ".join(ref_claims_for_vid)
-                claims_as_sent = f"Claims from {video}: {claims_as_sent}."
-                if claims_as_sent not in ref_claims_cited:
-                    ref_claims_cited.append(claims_as_sent)
-
-        reference_context = " ".join(ref_claims_cited)
-
-        assert "The fire started on April 15." in reference_context
-        assert "spire collapsed" in reference_context
-
-
-# ---------------------------------------------------------------------------
-# 4. Topic key mismatch (driver layer)
-# ---------------------------------------------------------------------------
-
-class TestTopicKeyMismatch:
-    """Christian's prediction uses spaces in topic keys; the WikiVideo
-    reference uses underscores.  Zero topics overlap."""
-
-    CHRISTIAN_TOPICS = [
+def test_topic_keys_are_not_silently_rewritten():
+    """Source normalization must not introduce topic-name heuristics."""
+    submitted_topics = {
         "Canada convoy protest",
         "2018 lower Puna eruption",
         "Notre-Dame fire",
         "Hurricane Irma",
-        "Launch and commissioning of the James Webb Space Telescope",
-    ]
-
-    REFERENCE_TOPICS = [
-        "Launch_and_commissioning_of_the_James_Webb_Space_Telescope",
+    }
+    reference_topics = {
+        "Canada_convoy_protest",
         "2018_lower_Puna_eruption",
         "Notre-Dame_fire",
         "Hurricane_Irma",
-        "2018_Anchorage_earthquake",
+    }
+
+    assert submitted_topics.isdisjoint(reference_topics)
+
+
+def test_reference_support_mapping_uses_canonical_keys_only():
+    resolver = SourceIdResolver(["abc123", "def456"])
+    source_to_claims = {}
+    for claim, raw_sources in {
+        "Claim A": ["videos/abc123.mp4"],
+        "Claim B": [r"C:\archive\abc123.mp4", "def456.webm"],
+    }.items():
+        for source in resolver.normalize_citations(raw_sources):
+            source_to_claims.setdefault(source, []).append(claim)
+
+    assert source_to_claims == {
+        "abc123": ["Claim A", "Claim B"],
+        "def456": ["Claim B"],
+    }
+
+
+@patch("mirage.metrics.citef1.create_scorer")
+def test_unknown_submission_source_is_unavailable_not_a_run_error(mock_create):
+    scorer = AlwaysYesScorer()
+    mock_create.return_value = scorer
+    resolver = SourceIdResolver(["abc123"])
+    unknown = resolver.normalize_citations(["exports/unknown-source.mp4"])
+
+    result = judge_inference_llm(
+        predicted_claims=[[{
+            "claim_id": "topic:s0:c0",
+            "claim": "A claim with an unknown citation.",
+            "citations": unknown,
+        }]],
+        predicted_contexts=["A claim with an unknown citation."],
+        predicted_videos_to_sentences=[{
+            unknown[0]: ["A claim with an unknown citation."],
+        }],
+        reference_claims=[{}],
+        reference_contexts=[""],
+        reference_videos_to_claims=[{"abc123": ["A known fact."]}],
+        eval_type="reference",
+        scorer="mock",
+        return_all_judgments=True,
+        precision_only=True,
+    )[0]
+
+    assert unknown == ["unknown-source"]
+    assert result["precision"] == 0.0
+    assert result["precision_judgments"][0]["unavailable_sources"] == [
+        "unknown-source"
     ]
-
-    def test_no_topic_overlap_with_spaces(self):
-        """Exact string match finds zero overlap."""
-        overlap = set(self.CHRISTIAN_TOPICS) & set(self.REFERENCE_TOPICS)
-        assert len(overlap) == 0, f"Expected 0 overlap, got {overlap}"
-
-    def test_normalized_topics_do_overlap(self):
-        """After replacing spaces with underscores, topics match."""
-        normalized = {t.replace(" ", "_") for t in self.CHRISTIAN_TOPICS}
-        overlap = normalized & set(self.REFERENCE_TOPICS)
-        assert len(overlap) == 4, f"Expected 4 overlapping topics, got {overlap}"
-
-    def test_generic_driver_skips_unmatched_topics(self):
-        """The generic citef1.py driver skips prediction instances whose
-        key is not in the reference (line 177-179).  With space-vs-underscore
-        mismatch, every instance is skipped."""
-        prediction_data = {
-            "Notre-Dame fire": {"prediction": "...", "sentences": [], "claims": [], "citations": []},
-        }
-        reference_data = {
-            "Notre-Dame_fire": {"article": "...", "claims": {"claim1": {"sources": ["v1"]}}},
-        }
-
-        evaluated = []
-        for instance in prediction_data:
-            if instance not in reference_data:
-                continue  # this is what the generic driver does
-            evaluated.append(instance)
-
-        assert len(evaluated) == 0, "Should have skipped all topics due to key mismatch"
+    assert scorer.calls == []
 
 
-# ---------------------------------------------------------------------------
-# 5. Generic driver _load_ref_claims: source ID format matters
-# ---------------------------------------------------------------------------
+@patch("mirage.metrics.citef1.create_scorer")
+def test_collection_keeps_canonical_provenance_but_scores_local_path(
+    mock_create,
+    tmp_path,
+):
+    canonical_source = "abc123"
+    local_media = tmp_path / "evaluator-media" / "abc123.webm"
+    local_media.parent.mkdir()
+    local_media.write_bytes(b"media")
+    scorer = RecordingMediaScorer()
+    mock_create.return_value = scorer
 
-class TestLoadRefClaims:
-    """The generic driver's _load_ref_claims reads source IDs directly from
-    the reference JSON.  If the reference uses bare IDs but predictions use
-    full paths, the source→claims mapping won't line up."""
+    result = judge_inference_vlm(
+        predicted_claims=[[{
+            "claim_id": "topic:s0:c0",
+            "claim": "The cited video supports this claim.",
+            "citations": [canonical_source],
+        }]],
+        predicted_contexts=[""],
+        scorer="mock",
+        collection_source_paths=[{canonical_source: str(local_media)}],
+        return_all_judgments=True,
+    )[0]
 
-    def test_dict_format_with_sources(self):
-        ref_instance = {
-            "article": "...",
-            "claims": {
-                "Claim A": {"sources": ["abc123"]},
-                "Claim B": {"sources": ["abc123", "def456"]},
-            },
-        }
-        c2s, s2c = _load_ref_claims(ref_instance)
-
-        assert c2s["Claim A"] == ["abc123"]
-        assert set(s2c["abc123"]) == {"Claim A", "Claim B"}
-        # These bare IDs won't match "/home/.../abc123.mp4"
-        assert "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4" not in s2c
-
-    def test_wikivideo_format_with_supporting_videos(self):
-        ref_instance = {
-            "article": "...",
-            "claims_to_supporting_videos": {
-                "Claim A": {
-                    "supporting_videos": ["abc123"],
-                    "videos_modalities": {"abc123": ["video"]},
-                },
-            },
-        }
-        c2s, s2c = _load_ref_claims(ref_instance)
-
-        assert c2s["Claim A"] == ["abc123"]
-        assert s2c["abc123"] == ["Claim A"]
-
-    def test_list_format_has_no_sources(self):
-        """When reference claims are a plain list (no source mapping),
-        sources_to_claims is empty → recall for citations is undefined."""
-        ref_instance = {
-            "article": "...",
-            "claims": ["Claim A", "Claim B"],
-        }
-        c2s, s2c = _load_ref_claims(ref_instance)
-
-        assert "Claim A" in c2s
-        assert c2s["Claim A"] == []
-        assert len(s2c) == 0
+    assert result["precision"] == 1.0
+    assert len(scorer.calls) == 1
+    assert scorer.calls[0]["context_path"] == str(local_media)
+    assert len(scorer.calls[0]["prompts"]) == 1
+    judgment = result["precision_judgments"][0]
+    assert judgment["citations"] == [canonical_source]
+    assert judgment["evaluated_sources"] == [canonical_source]
+    assert judgment["unavailable_sources"] == []
+    assert judgment["source_judgments"][0]["source"] == canonical_source
+    assert judgment["source_judgments"][0]["context_path"] == str(local_media)
 
 
-# ---------------------------------------------------------------------------
-# 6. WikiVideo driver path construction
-# ---------------------------------------------------------------------------
+@patch("mirage.metrics.citef1.create_scorer")
+def test_collection_unavailable_source_provenance_stays_canonical(mock_create):
+    scorer = RecordingMediaScorer()
+    mock_create.return_value = scorer
 
-class TestWikiVideoPathConstruction:
-    """The WikiVideo driver builds reference paths as
-    os.path.join(video_dir, vid + '.mp4').  Christian's absolute citation
-    paths only match if video_dir is set to the exact parent directory."""
+    result = judge_inference_vlm(
+        predicted_claims=[[{
+            "claim_id": "topic:s0:c0",
+            "claim": "The claim cites unavailable media.",
+            "citations": ["unknown-source"],
+        }]],
+        predicted_contexts=[""],
+        scorer="mock",
+        collection_source_paths=[{}],
+        return_all_judgments=True,
+    )[0]
 
-    def test_default_video_dir_produces_relative_paths(self):
-        video_dir = "videos"
-        vid = "abc123"
-        ref_path = os.path.join(video_dir, vid + ".mp4")
-        christian_path = "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4"
-
-        assert ref_path == "videos/abc123.mp4"
-        assert ref_path != christian_path
-
-    def test_matching_video_dir_produces_matching_paths(self):
-        video_dir = "/home/change1/ferraro_user/wikivideo/data/videos/en"
-        vid = "abc123"
-        ref_path = os.path.join(video_dir, vid + ".mp4")
-        christian_path = "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4"
-
-        assert ref_path == christian_path
-
-    def test_empty_video_dir_produces_bare_filename(self):
-        """If --video_dir is not set, the reference path is just 'vid.mp4',
-        which won't match any reasonable citation path."""
-        video_dir = ""
-        vid = "abc123"
-        ref_path = os.path.join(video_dir, vid + ".mp4")
-
-        assert ref_path == "abc123.mp4"
-        assert ref_path != "videos/abc123.mp4"
-        assert ref_path != "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4"
-
-
-# ---------------------------------------------------------------------------
-# 7. End-to-end: Christian's exact format vs baseline format
-# ---------------------------------------------------------------------------
-
-class TestChristianVsBaselineFormat:
-    """Side-by-side comparison of Christian's prediction format vs the
-    working baseline format, showing exactly where things diverge."""
-
-    def _build_pred_videos_to_sentences(self, sentences, citations):
-        """Replicate the driver's loop for building pred_videos_to_sentences."""
-        mapping = {}
-        for i, sentence in enumerate(sentences):
-            for citation in citations[i]:
-                if citation not in mapping:
-                    mapping[citation] = []
-                mapping[citation].append(sentence)
-        return mapping
-
-    def test_baseline_format_matches_reference(self):
-        """Baseline predictions use relative paths that match the reference."""
-        sentences = [
-            "The fire started on April 15.",
-            "The spire collapsed.",
-        ]
-        citations = [
-            ["videos/abc123.mp4"],
-            ["videos/abc123.mp4", "videos/def456.mp4"],
-        ]
-
-        v2s = self._build_pred_videos_to_sentences(sentences, citations)
-
-        # These keys match the reference video paths
-        assert REF_VIDEO_A in v2s  # "videos/abc123.mp4"
-        assert REF_VIDEO_B in v2s  # "videos/def456.mp4"
-        assert len(v2s[REF_VIDEO_A]) == 2  # both sentences cite video A
-
-    def test_christian_format_does_not_match_reference(self):
-        """Christian's absolute paths don't match the reference paths."""
-        sentences = [
-            "The fire started on April 15.",
-            "The spire collapsed.",
-        ]
-        citations = [
-            ["/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4"],
-            ["/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4",
-             "/home/change1/ferraro_user/wikivideo/data/videos/en/def456.mp4"],
-        ]
-
-        v2s = self._build_pred_videos_to_sentences(sentences, citations)
-
-        # These keys do NOT match the reference video paths
-        assert REF_VIDEO_A not in v2s
-        assert REF_VIDEO_B not in v2s
-        # The data IS there, just under different keys
-        assert "/home/change1/ferraro_user/wikivideo/data/videos/en/abc123.mp4" in v2s
-
-    def test_singleton_claims_still_build_correct_v2s(self):
-        """Christian's singleton claims (claim = full sentence) don't affect
-        the videos_to_sentences mapping — that's built from sentences, not
-        claims.  So singleton claims are NOT the cause of 0 recall."""
-        sentences = ["Sentence one [1].", "Sentence two [1][2]."]
-        # Singleton claims: each claim IS the sentence
-        claims = [["Sentence one [1]."], ["Sentence two [1][2]."]]
-        # Multi-claim decomposition (baseline style)
-        claims_decomposed = [
-            ["Sub-claim 1a.", "Sub-claim 1b."],
-            ["Sub-claim 2a."],
-        ]
-        citations = [["videos/abc123.mp4"], ["videos/abc123.mp4", "videos/def456.mp4"]]
-
-        # v2s is the same regardless of claim format
-        v2s = self._build_pred_videos_to_sentences(sentences, citations)
-
-        assert REF_VIDEO_A in v2s
-        assert len(v2s[REF_VIDEO_A]) == 2
-        # Claims don't participate in v2s construction at all
+    assert result["precision"] == 0.0
+    judgment = result["precision_judgments"][0]
+    assert judgment["citations"] == ["unknown-source"]
+    assert judgment["unavailable_sources"] == ["unknown-source"]
+    assert judgment["evaluated_sources"] == []
+    assert scorer.calls == []

@@ -20,17 +20,9 @@ import logging
 
 from mirage.metrics.infof1 import f1_score
 from mirage.prompts import (
-    CLAIM_VERIFICATION_TEXT_USER_PROMPT,
-    CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
-    CLAIM_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT,
     CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
-    CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT,
-    CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
-    CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_SYSTEM_PROMPT,
-    CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_USER_PROMPT,
 )
 from mirage.dedup import deduplicate_claims_exact, deduplicate_claims_semantic, create_text_scorer
-from mirage.decomposition import decompose_claims_per_sentence
 from microvent import (
     load_reference, resolve_chunk_paths,
     load_query_to_topic, parse_prediction_entry,
@@ -40,7 +32,16 @@ from mirage.driver_common import (
     parse_args_with_config, COLLECTION_MODALITIES,
     extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
     filter_claims_by_modality, validate_scorer_modality,
-    get_modality_config,
+    get_modality_config, resolve_claim_context_modes,
+    resolve_verification_strategies, claim_context_output_flags,
+    verification_strategy_output_flags, verdict_output_flags,
+    claim_verification_prompts, resolve_video_verification_policy,
+    video_policy_output_flags,
+    build_claim_contexts, flatten_claims_with_sentences,
+    align_claim_sentences, prepare_prediction_claim_views,
+    decontextualize_claim_mapping_with_lineage,
+    new_decomposition_report, add_decomposition_report_entry,
+    add_reference_decontextualization_report,
 )
 
 import datasets
@@ -81,7 +82,7 @@ class InfoF1(evaluate.Metric):
         eval_type: str = "reference",
         text_scorer: str = "Qwen/Qwen2.5-7B-Instruct",
         video_scorer: str = "Qwen/Qwen2.5-VL-7B-Instruct",
-        prompt: str = CLAIM_VERIFICATION_TEXT_USER_PROMPT,
+        prompt: str = CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
         api_config: dict = None,
         unli_config: dict = None,
         return_all_judgments: bool = False,
@@ -100,6 +101,10 @@ class InfoF1(evaluate.Metric):
         predicted_sentences=None,
         reference_sentences=None,
         cached_recall_verdicts=None,
+        precision_evidence_claims=None,
+        precision_evidence_sentences=None,
+        recall_evidence_claims=None,
+        recall_evidence_sentences=None,
     ):
         return f1_score(
             predicted_claims=predicted_claims,
@@ -129,6 +134,10 @@ class InfoF1(evaluate.Metric):
             predicted_sentences=predicted_sentences,
             reference_sentences=reference_sentences,
             cached_recall_verdicts=cached_recall_verdicts,
+            precision_evidence_claims=precision_evidence_claims,
+            precision_evidence_sentences=precision_evidence_sentences,
+            recall_evidence_claims=recall_evidence_claims,
+            recall_evidence_sentences=recall_evidence_sentences,
         )
 
 
@@ -167,53 +176,6 @@ def load_recall_cache(verdict_paths):
     return cache
 
 
-def _resolve_claim_context_modes(args):
-    base = args.claim_context
-    prec = args.precision_claim_context or base
-    rec = args.recall_claim_context or base
-    return prec, rec
-
-
-def _resolve_verification_strategies(args):
-    base = args.verification_strategy
-    prec = args.precision_verification_strategy or base
-    rec = args.recall_verification_strategy or base
-    return prec, rec
-
-
-def _prompts_for_mode(mode):
-    if mode in ("none", "decontextualize"):
-        return (
-            CLAIM_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT,
-            CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
-            CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_SYSTEM_PROMPT,
-            CLAIM_VERIFICATION_VIDEOS_NO_CONTEXT_USER_PROMPT,
-        )
-    return (
-        CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
-        CLAIM_VERIFICATION_TEXT_USER_PROMPT,
-        CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT,
-        CLAIM_VERIFICATION_VIDEOS_USER_PROMPT,
-    )
-
-
-def _build_claim_to_sentence(sentences, claims_per_sentence):
-    mapping = {}
-    for si, sent_claims in enumerate(claims_per_sentence):
-        for c in sent_claims:
-            if c not in mapping:
-                mapping[c] = sentences[si]
-    return mapping
-
-
-def _build_claim_context(mode, claims, full_text, claim_to_sentence=None):
-    if mode in ("none", "decontextualize"):
-        return ""
-    if mode == "sentence":
-        return [claim_to_sentence.get(c, "") for c in claims]
-    return full_text
-
-
 def _run_scoring(args, prediction_json, reference, query_to_topic,
                   collection_modality=None, modality_config=None,
                   recall_cache=None):
@@ -227,15 +189,16 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
     validate_scorer_modality(video_verifier, effective_args.modality, effective_args.eval_type,
                              modality_config=modality_config)
 
-    prec_mode, rec_mode = _resolve_claim_context_modes(effective_args)
-    prec_vstrat, rec_vstrat = _resolve_verification_strategies(effective_args)
-    need_decomp = effective_args.decompose_claims
-    if prec_mode == "decontextualize" and not need_decomp:
+    prec_mode, rec_mode = resolve_claim_context_modes(effective_args)
+    prec_vstrat, rec_vstrat = resolve_verification_strategies(effective_args)
+    if prec_mode == "decontextualize" and not effective_args.decompose_claims:
         logger.warning("--precision_claim_context=decontextualize implies --decompose_claims; enabling.")
-        need_decomp = True
 
-    prec_text_sys, prec_text_usr, prec_vid_sys, prec_vid_usr = _prompts_for_mode(prec_mode)
-    rec_text_sys, rec_text_usr, _, _ = _prompts_for_mode(rec_mode)
+    prec_text_sys, prec_text_usr, prec_vid_sys, prec_vid_usr = claim_verification_prompts(
+        prec_mode,
+        resolve_video_verification_policy(effective_args),
+    )
+    rec_text_sys, rec_text_usr, _, _ = claim_verification_prompts(rec_mode)
 
     dedup_scorer = None
     if effective_args.deduplicate_claims == "semantic":
@@ -247,10 +210,15 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         "relevant_videos": [], "topics": [],
         "predicted_claim_contexts": [], "reference_claim_contexts": [],
         "predicted_sentences": [], "reference_sentences": [],
+        "precision_evidence_claims": [], "precision_evidence_sentences": [],
+        "recall_evidence_claims": [], "recall_evidence_sentences": [],
     }
     dedup_report = {}
-    decomp_report = {}
-
+    decomp_report = (
+        new_decomposition_report()
+        if getattr(effective_args, "dump_decompositions", False) else None
+    )
+    effective_claims_to_modalities = {}
     for query_id in prediction_json:
         topic_id = query_to_topic.get(query_id)
         if topic_id is None:
@@ -261,31 +229,34 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
             logger.warning("topic %s (query %s) not in reference; skipping.", topic_id, query_id)
             continue
 
-        prediction, sentences, claims_per_sentence, _, pre_decomp = parse_prediction_entry(prediction_json[query_id])
+        prediction, sentences, raw_claims_per_sentence, _, predecomposed = parse_prediction_entry(
+            prediction_json[query_id]
+        )
+        prepared_claims = prepare_prediction_claim_views(
+            effective_args,
+            sentences,
+            raw_claims_per_sentence,
+            prediction,
+            prec_mode,
+            return_audit=decomp_report is not None,
+            instance_id=query_id,
+            predecomposed_indices=predecomposed,
+        )
+        if decomp_report is not None:
+            claims_per_sentence, recall_evidence_per_sentence, decomp_entry = prepared_claims
+            add_decomposition_report_entry(decomp_report, decomp_entry)
+        else:
+            claims_per_sentence, recall_evidence_per_sentence = prepared_claims
 
-        if need_decomp:
-            decontextualize = prec_mode == "decontextualize"
-            result = decompose_claims_per_sentence(
-                sentences, claims_per_sentence,
-                api_base=effective_args.api_base,
-                api_model=effective_args.api_model,
-                max_tokens=effective_args.decomp_max_tokens,
-                concurrency=effective_args.decomp_concurrency,
-                pre_decomposed_indices=pre_decomp,
-                decontextualize=decontextualize,
-                prediction_text=prediction,
-            )
-            if decontextualize:
-                claims_per_sentence, decontext_data = result
-                for si, sent in enumerate(prediction_json[query_id]):
-                    sent["claims"] = decontext_data[si]
-            else:
-                claims_per_sentence = result
-                for si, sent in enumerate(prediction_json[query_id]):
-                    sent["claims"] = claims_per_sentence[si]
-
-        predicted_claims = [c for sent_claims in claims_per_sentence for c in sent_claims]
+        predicted_claims, predicted_claim_sentences = flatten_claims_with_sentences(
+            sentences, claims_per_sentence,
+            require_sentences=prec_mode == "sentence",
+        )
         original_claims = list(predicted_claims)
+        original_claim_sentences = list(predicted_claim_sentences)
+        recall_evidence_claims, _ = flatten_claims_with_sentences(
+            sentences, recall_evidence_per_sentence,
+        )
 
         if effective_args.deduplicate_claims == "exact":
             predicted_claims = deduplicate_claims_exact(predicted_claims)
@@ -294,6 +265,20 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
                 logger.warning("Semantic dedup requested for query '%s' but dedup_scorer is None, skipping", query_id)
             else:
                 predicted_claims = deduplicate_claims_semantic(predicted_claims, dedup_scorer)
+
+        predicted_claim_sentences = align_claim_sentences(
+            predicted_claims, original_claims, original_claim_sentences,
+        )
+        if prec_mode == "decontextualize":
+            if effective_args.deduplicate_claims == "exact":
+                recall_evidence_claims = deduplicate_claims_exact(recall_evidence_claims)
+            elif effective_args.deduplicate_claims == "semantic" and dedup_scorer is not None:
+                recall_evidence_claims = deduplicate_claims_semantic(
+                    recall_evidence_claims, dedup_scorer,
+                )
+        else:
+            recall_evidence_claims = list(predicted_claims)
+        recall_evidence_sentences = list(sentences)
 
         if effective_args.deduplicate_claims != "none":
             kept_set = set(predicted_claims)
@@ -315,6 +300,8 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
 
         if effective_args.max_claims is not None:
             predicted_claims = predicted_claims[:effective_args.max_claims]
+            predicted_claim_sentences = predicted_claim_sentences[:effective_args.max_claims]
+            recall_evidence_claims = recall_evidence_claims[:effective_args.max_claims]
 
         ref_claims = filter_claims_by_modality(
             ref_topic["reference_claims"],
@@ -332,10 +319,42 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         if effective_args.max_claims is not None:
             ref_claims = ref_claims[:effective_args.max_claims]
 
-        pred_c2s = _build_claim_to_sentence(sentences, claims_per_sentence) if prec_mode == "sentence" else None
-        ref_c2s = {c: c for c in ref_claims} if rec_mode == "sentence" else None
-        prec_ctx = _build_claim_context(prec_mode, predicted_claims, prediction, claim_to_sentence=pred_c2s)
-        rec_ctx = _build_claim_context(rec_mode, ref_claims, ref_topic["structured_context"], claim_to_sentence=ref_c2s)
+        precision_evidence_claims = list(ref_claims)
+        precision_evidence_sentences = list(ref_claims)
+
+        topic_claim_modalities = {
+            claim: list(ref_topic["claims_to_modalities"].get(claim, []))
+            for claim in ref_claims
+        }
+        if rec_mode == "decontextualize":
+            transformed_reference = decontextualize_claim_mapping_with_lineage(
+                effective_args,
+                topic_claim_modalities,
+                ref_topic["structured_context"],
+                return_audit=decomp_report is not None,
+                instance_id=query_id,
+            )
+            if decomp_report is not None:
+                (
+                    topic_claim_modalities,
+                    _,
+                    reference_decontextualization,
+                ) = transformed_reference
+                add_reference_decontextualization_report(
+                    decomp_report,
+                    query_id,
+                    reference_decontextualization,
+                )
+            else:
+                topic_claim_modalities, _ = transformed_reference
+            ref_claims = list(topic_claim_modalities)
+
+        prec_ctx = build_claim_contexts(
+            prec_mode, predicted_claims, prediction, predicted_claim_sentences,
+        )
+        rec_ctx = build_claim_contexts(
+            rec_mode, ref_claims, ref_topic["structured_context"], ref_claims,
+        )
 
         predictions_inputs["topics"].append(query_id)
         predictions_inputs["predictions"].append(prediction)
@@ -346,6 +365,11 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         predictions_inputs["reference_claim_contexts"].append(rec_ctx)
         predictions_inputs["predicted_sentences"].append(sentences)
         predictions_inputs["reference_sentences"].append(ref_claims)
+        predictions_inputs["precision_evidence_claims"].append(precision_evidence_claims)
+        predictions_inputs["precision_evidence_sentences"].append(precision_evidence_sentences)
+        predictions_inputs["recall_evidence_claims"].append(recall_evidence_claims)
+        predictions_inputs["recall_evidence_sentences"].append(recall_evidence_sentences)
+        effective_claims_to_modalities[query_id] = topic_claim_modalities
 
         if effective_args.eval_type == "collection":
             predictions_inputs["relevant_videos"].append(
@@ -389,22 +413,21 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         predicted_sentences=predictions_inputs["predicted_sentences"],
         reference_sentences=predictions_inputs["reference_sentences"],
         cached_recall_verdicts=per_topic_cache,
+        precision_evidence_claims=predictions_inputs["precision_evidence_claims"],
+        precision_evidence_sentences=predictions_inputs["precision_evidence_sentences"],
+        recall_evidence_claims=predictions_inputs["recall_evidence_claims"],
+        recall_evidence_sentences=predictions_inputs["recall_evidence_sentences"],
     )
 
     per_modality_data = None
     if need_modality_breakdown:
-        per_modality_data = {}
-        for query_id in predictions_inputs["topics"]:
-            topic_id = query_to_topic.get(query_id)
-            ref_key = topic_id if topic_id in reference else query_id
-            if ref_key in reference:
-                per_modality_data[query_id] = reference[ref_key]["claims_to_modalities"]
+        per_modality_data = effective_claims_to_modalities
 
     output_scores, claim_verdicts = extract_scores_and_verdicts(
         scores, predictions_inputs["topics"], effective_args.dump_claim_verdicts,
         per_modality_data=per_modality_data, modality_config=modality_config,
     )
-    return output_scores, claim_verdicts, dedup_report
+    return output_scores, claim_verdicts, dedup_report, decomp_report
 
 
 def _merge_recall_from_ref(scores, ref_scores_path):
@@ -431,8 +454,6 @@ def main():
     args = parse_args()
     mc = get_modality_config(args)
 
-    prec_mode, rec_mode = _resolve_claim_context_modes(args)
-
     with open(args.prediction) as f:
         prediction_json = json.load(f)
     reference = load_reference(args.reference)
@@ -452,34 +473,21 @@ def main():
             logger.info("loaded recall cache: %d topics, %d claim verdicts from %d files",
                         len(recall_cache), total_claims, len(existing))
 
-    prec_vstrat, rec_vstrat = _resolve_verification_strategies(args)
-
-    claim_ctx_flags = {}
-    if prec_mode == rec_mode and prec_mode != "full":
-        claim_ctx_flags["claim_context"] = prec_mode
-    else:
-        if prec_mode != "full":
-            claim_ctx_flags["precision_claim_context"] = prec_mode
-        if rec_mode != "full":
-            claim_ctx_flags["recall_claim_context"] = rec_mode
-
-    if prec_vstrat == rec_vstrat and prec_vstrat != "full_text":
-        claim_ctx_flags["verification_strategy"] = prec_vstrat
-    else:
-        if prec_vstrat != "full_text":
-            claim_ctx_flags["precision_verification_strategy"] = prec_vstrat
-        if rec_vstrat != "full_text":
-            claim_ctx_flags["recall_verification_strategy"] = rec_vstrat
-    if args.window_size != 100 and (prec_vstrat != "full_text" or rec_vstrat != "full_text"):
-        claim_ctx_flags["window_size"] = args.window_size
+    claim_ctx_flags = {
+        **claim_context_output_flags(args),
+        **verification_strategy_output_flags(args),
+        **verdict_output_flags(args),
+        **video_policy_output_flags(args),
+    }
 
     if getattr(args, "collection_modality", None) == "all":
         merged_scores = {}
         merged_verdicts = {}
         merged_dedup = {}
+        merged_decomp = None
         for mod in COLLECTION_MODALITIES:
             logger.info("=== collection_modality: %s ===", mod)
-            scores, verdicts, dedup = _run_scoring(
+            scores, verdicts, dedup, decomp = _run_scoring(
                 args, prediction_json, reference, query_to_topic,
                 collection_modality=mod, modality_config=mc,
                 recall_cache=recall_cache,
@@ -493,6 +501,8 @@ def main():
                     merged_verdicts.setdefault(topic, {})[mod] = v
             if dedup and not merged_dedup:
                 merged_dedup = dedup
+            if decomp is not None and merged_decomp is None:
+                merged_decomp = decomp
 
         if args.precision_only and args.ref_scores:
             _merge_recall_from_ref(merged_scores, args.ref_scores)
@@ -509,10 +519,13 @@ def main():
                 "max_claims": getattr(args, "max_claims", None),
                 **claim_ctx_flags,
             },
+            decomp_report=merged_decomp,
         )
     else:
-        scores, verdicts, dedup = _run_scoring(args, prediction_json, reference, query_to_topic,
-                                                modality_config=mc, recall_cache=recall_cache)
+        scores, verdicts, dedup, decomp = _run_scoring(
+            args, prediction_json, reference, query_to_topic,
+            modality_config=mc, recall_cache=recall_cache,
+        )
 
         if args.precision_only and args.ref_scores:
             _merge_recall_from_ref(scores, args.ref_scores)
@@ -527,14 +540,8 @@ def main():
                 "max_claims": getattr(args, "max_claims", None),
                 **claim_ctx_flags,
             },
+            decomp_report=decomp,
         )
-
-    need_decomp = args.decompose_claims or prec_mode == "decontextualize"
-    if need_decomp:
-        with open(args.prediction, "w") as f:
-            json.dump(prediction_json, f, indent=2, ensure_ascii=False)
-        logger.info("wrote decomposed claims back to %s", args.prediction)
-
 
 if __name__ == "__main__":
     main()
