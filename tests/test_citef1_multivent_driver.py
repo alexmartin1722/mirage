@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-import citef1_microvent
+import citef1_multivent
 from mirage.metrics.citef1 import judge_inference_vlm
 
 
@@ -82,19 +82,19 @@ def test_microvent_collection_retains_missing_canonical_citations(
             return [{"precision": 0.0, "recall": 0.0, "f1": 0.0}]
 
     monkeypatch.setattr(
-        citef1_microvent,
+        citef1_multivent,
         "resolve_model_config",
         lambda args: ("text-mock", "video-mock", None, None),
     )
     monkeypatch.setattr(
-        citef1_microvent,
+        citef1_multivent,
         "resolve_claim_context_modes",
         lambda args: ("none", "none"),
     )
-    monkeypatch.setattr(citef1_microvent, "validate_scorer_modality", lambda *a, **k: None)
-    monkeypatch.setattr(citef1_microvent, "CiteF1", _CapturingCiteF1)
+    monkeypatch.setattr(citef1_multivent, "validate_scorer_modality", lambda *a, **k: None)
+    monkeypatch.setattr(citef1_multivent, "CiteF1", _CapturingCiteF1)
 
-    citef1_microvent._run_scoring(
+    citef1_multivent._run_scoring(
         _collection_args(video_dir),
         prediction,
         reference,

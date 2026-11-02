@@ -1,0 +1,58 @@
+{
+    "eval_type": "reference",
+    "model_name": "api",
+    "verdict_method": "generated_token",
+    "verdict_max_retries": 2,
+    "verdict_logits_mode": "top_logprobs",
+    "verdict_token_ids": {
+        "yes": 9405,
+        "no": 2083
+    },
+    "api_base": "http://<judge-host>:<port>/v1",
+    "api_model": "qwen-27b",
+    "api_key": "dummy",
+    "temperature": 0.0,
+    "max_tokens": 10,
+    "enable_thinking": false,
+    "stream": false,
+    "reference": "data/multivent/multivent-mixed/annotations/reference-claims-query.json",
+    "queries": "data/multivent/multivent-mixed/annotations/queries.jsonl",
+    "output_dir": "outputs/multivent/rag/reference",
+    "decompose_claims": true,
+    "decomposition_cache": "outputs/multivent/rag/decomposition_cache_decontext.json",
+    "allow_uncached_decompositions": false,
+    "decomp_max_tokens": 2048,
+    "decomp_concurrency": 32,
+    "precision_claim_context": "decontextualize",
+    "recall_claim_context": "decontextualize",
+    "precision_verification_context": "full_text",
+    "recall_verification_context": "claim_window",
+    "window_size": 100,
+    "deduplicate_claims": "none",
+    "citation_evidence_mode": "independent",
+    "modality": "all",
+    "dump_claim_verdicts": true,
+    "dump_decompositions": true,
+    "modality_tree": {
+        "audio": {
+            "children": [
+                "audio-speech",
+                "audio-non-speech"
+            ]
+        },
+        "video": {
+            "children": [
+                "video-text",
+                "video-non-text"
+            ]
+        },
+        "audiovisual": {
+            "children": [
+                "audio",
+                "video"
+            ],
+            "require_all": true
+        }
+    },
+    "decontextualize_reference": false
+}

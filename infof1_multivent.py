@@ -15,6 +15,7 @@ chunk_id resolves directly to ``{chunk_id}.mp4`` (no catalog lookup).
 
 import os
 import json
+import random
 import argparse
 import logging
 
@@ -23,18 +24,20 @@ from mirage.prompts import (
     CLAIM_VERIFICATION_TEXT_NO_CONTEXT_USER_PROMPT,
 )
 from mirage.dedup import deduplicate_claims_exact, deduplicate_claims_semantic, create_text_scorer
-from microvent import (
+from multivent import (
     load_reference, resolve_chunk_paths,
-    load_query_to_topic, parse_prediction_entry,
+    load_query_to_topic, load_query_to_persona, resolve_reference_entry,
+    parse_prediction_entry,
 )
 from mirage.driver_common import (
     resolve_model_config, add_common_args, add_modality_args,
+    apply_query_shard,
     parse_args_with_config, COLLECTION_MODALITIES,
     extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
     filter_claims_by_modality, validate_scorer_modality,
     get_modality_config, resolve_claim_context_modes,
-    resolve_verification_strategies, claim_context_output_flags,
-    verification_strategy_output_flags, verdict_output_flags,
+    resolve_verification_contexts, claim_context_output_flags,
+    verification_context_output_flags, verdict_output_flags,
     claim_verification_prompts, resolve_video_verification_policy,
     video_policy_output_flags,
     build_claim_contexts, flatten_claims_with_sentences,
@@ -95,8 +98,8 @@ class InfoF1(evaluate.Metric):
         recall_user_prompt=None,
         precision_video_system_prompt=None,
         precision_video_user_prompt=None,
-        precision_verification_strategy="full_text",
-        recall_verification_strategy="full_text",
+        precision_verification_context="full_text",
+        recall_verification_context="full_text",
         window_size=100,
         predicted_sentences=None,
         reference_sentences=None,
@@ -128,8 +131,8 @@ class InfoF1(evaluate.Metric):
             recall_user_prompt=recall_user_prompt,
             precision_video_system_prompt=precision_video_system_prompt,
             precision_video_user_prompt=precision_video_user_prompt,
-            precision_verification_strategy=precision_verification_strategy,
-            recall_verification_strategy=recall_verification_strategy,
+            precision_verification_context=precision_verification_context,
+            recall_verification_context=recall_verification_context,
             window_size=window_size,
             predicted_sentences=predicted_sentences,
             reference_sentences=reference_sentences,
@@ -178,7 +181,11 @@ def load_recall_cache(verdict_paths):
 
 def _run_scoring(args, prediction_json, reference, query_to_topic,
                   collection_modality=None, modality_config=None,
-                  recall_cache=None):
+                  recall_cache=None, query_to_persona=None):
+    # Persona-granularity references are keyed by persona_id; derive the map
+    # here so callers that predate it keep working.
+    if query_to_persona is None:
+        query_to_persona = load_query_to_persona(args.queries)
     effective_args = args
     if collection_modality is not None:
         import copy
@@ -190,7 +197,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
                              modality_config=modality_config)
 
     prec_mode, rec_mode = resolve_claim_context_modes(effective_args)
-    prec_vstrat, rec_vstrat = resolve_verification_strategies(effective_args)
+    prec_vstrat, rec_vstrat = resolve_verification_contexts(effective_args)
     if prec_mode == "decontextualize" and not effective_args.decompose_claims:
         logger.warning("--precision_claim_context=decontextualize implies --decompose_claims; enabling.")
 
@@ -224,7 +231,8 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         if topic_id is None:
             logger.warning("query %s not in queries.jsonl; skipping.", query_id)
             continue
-        ref_topic = reference.get(topic_id) or reference.get(query_id)
+        ref_topic = resolve_reference_entry(
+            reference, query_id, topic_id, query_to_persona.get(query_id))
         if ref_topic is None:
             logger.warning("topic %s (query %s) not in reference; skipping.", topic_id, query_id)
             continue
@@ -303,6 +311,19 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
             predicted_claim_sentences = predicted_claim_sentences[:effective_args.max_claims]
             recall_evidence_claims = recall_evidence_claims[:effective_args.max_claims]
 
+        cap = getattr(effective_args, "max_precision_claims", None)
+        if cap is not None and len(predicted_claims) > cap:
+            # Sample rather than take the first N: the head of a report is not a
+            # fair draw of its claims. Seeded by query id so the same claims are
+            # scored by every metric and judge, and so a rerun reproduces.
+            order = random.Random(f"mirage-precision-sample:{query_id}").sample(
+                range(len(predicted_claims)), cap)
+            order.sort()
+            predicted_claims = [predicted_claims[i] for i in order]
+            predicted_claim_sentences = [predicted_claim_sentences[i] for i in order]
+            # recall_evidence_claims deliberately untouched: recall must stay
+            # measured against the whole report.
+
         ref_claims = filter_claims_by_modality(
             ref_topic["reference_claims"],
             ref_topic["claims_to_modalities"],
@@ -326,7 +347,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
             claim: list(ref_topic["claims_to_modalities"].get(claim, []))
             for claim in ref_claims
         }
-        if rec_mode == "decontextualize":
+        if rec_mode == "decontextualize" and getattr(effective_args, "decontextualize_reference", True):
             transformed_reference = decontextualize_claim_mapping_with_lineage(
                 effective_args,
                 topic_claim_modalities,
@@ -407,8 +428,8 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         recall_user_prompt=rec_text_usr,
         precision_video_system_prompt=prec_vid_sys,
         precision_video_user_prompt=prec_vid_usr,
-        precision_verification_strategy=prec_vstrat,
-        recall_verification_strategy=rec_vstrat,
+        precision_verification_context=prec_vstrat,
+        recall_verification_context=rec_vstrat,
         window_size=effective_args.window_size,
         predicted_sentences=predictions_inputs["predicted_sentences"],
         reference_sentences=predictions_inputs["reference_sentences"],
@@ -456,8 +477,10 @@ def main():
 
     with open(args.prediction) as f:
         prediction_json = json.load(f)
+    prediction_json = apply_query_shard(prediction_json, getattr(args, "query_shard", None))
     reference = load_reference(args.reference)
     query_to_topic = load_query_to_topic(args.queries)
+    query_to_persona = load_query_to_persona(args.queries)
 
     if args.eval_type == "collection" and not args.video_dir:
         raise SystemExit("--video_dir is required for collection eval (extracted .mp4 dir)")
@@ -475,7 +498,7 @@ def main():
 
     claim_ctx_flags = {
         **claim_context_output_flags(args),
-        **verification_strategy_output_flags(args),
+        **verification_context_output_flags(args),
         **verdict_output_flags(args),
         **video_policy_output_flags(args),
     }
@@ -490,7 +513,7 @@ def main():
             scores, verdicts, dedup, decomp = _run_scoring(
                 args, prediction_json, reference, query_to_topic,
                 collection_modality=mod, modality_config=mc,
-                recall_cache=recall_cache,
+                recall_cache=recall_cache, query_to_persona=query_to_persona,
             )
             for topic, entry in scores.items():
                 if topic not in merged_scores:
@@ -517,6 +540,7 @@ def main():
                 "collection_modality": "all",
                 "deduplicate_claims": args.deduplicate_claims,
                 "max_claims": getattr(args, "max_claims", None),
+                "max_precision_claims": getattr(args, "max_precision_claims", None),
                 **claim_ctx_flags,
             },
             decomp_report=merged_decomp,
@@ -525,6 +549,7 @@ def main():
         scores, verdicts, dedup, decomp = _run_scoring(
             args, prediction_json, reference, query_to_topic,
             modality_config=mc, recall_cache=recall_cache,
+            query_to_persona=query_to_persona,
         )
 
         if args.precision_only and args.ref_scores:
@@ -538,6 +563,7 @@ def main():
                 "collection_modality": getattr(args, "collection_modality", None),
                 "deduplicate_claims": args.deduplicate_claims,
                 "max_claims": getattr(args, "max_claims", None),
+                "max_precision_claims": getattr(args, "max_precision_claims", None),
                 **claim_ctx_flags,
             },
             decomp_report=decomp,

@@ -45,7 +45,7 @@ from mirage.decomposition import (  # noqa: E402
     DECOMPOSITION_RESPONSE_PARSER,
     decompose_claims_per_sentence,
 )
-from mirage.prompts import DECOMP_PROMPT  # noqa: E402
+from mirage.prompts import DECOMP_PROMPT, DECOMP_DECONTEXTUALIZE_PROMPT  # noqa: E402
 
 
 SCHEMA = "mirage-prediction-decomposition-cache-v1"
@@ -82,9 +82,27 @@ def atomic_write(path: Path, payload: dict[str, Any]) -> None:
         raise
 
 
-def collect_sentences(prediction_paths: list[Path]) -> tuple[dict[str, str], dict[str, Any]]:
-    """Map sentence SHA-256 to its exact text, plus per-file coverage counts."""
-    unique: dict[str, str] = {}
+def context_key(sentence: str, context: str) -> str:
+    """Cache key for a decontextualized decomposition.
+
+    Decontextualization rewrites a claim using the report it came from, so the
+    same sentence in two reports yields two different claim sets. Keying by
+    sentence alone -- correct for the plain decomposition prompt -- would make
+    the first report's rewrite stand in for every later one. The key therefore
+    covers both, with a separator that cannot occur in either.
+    """
+    return sha256_text(f"{sentence}\x00{context}")
+
+
+def collect_sentences(
+    prediction_paths: list[Path], decontextualize: bool = False
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """Map cache key to sentence text, plus per-file coverage counts.
+
+    With *decontextualize*, the key covers the sentence and its report and the
+    value carries both; otherwise it is the sentence digest alone.
+    """
+    unique: dict[str, Any] = {}
     occurrences = 0
     per_file: dict[str, int] = {}
     for path in prediction_paths:
@@ -94,17 +112,41 @@ def collect_sentences(prediction_paths: list[Path]) -> tuple[dict[str, str], dic
             raise CacheError(f"could not read prediction {path}: {error}") from error
         count = 0
         for topic_id, record in sorted(payload.items()):
-            if not isinstance(record, dict):
+            # Two prediction schemas reach this script. RAGTIME/WikiVideo keep
+            # an object per topic with a "sentences" list; the MultiVENT
+            # leaderboard format keys each query straight to its sentence list.
+            if isinstance(record, dict):
+                sentences = record.get("sentences") or []
+            elif isinstance(record, list):
+                sentences = record
+            else:
                 raise CacheError(f"{path}:{topic_id} is not a prediction object")
-            for raw in record.get("sentences") or []:
-                text = raw if isinstance(raw, str) else str(raw.get("text", ""))
-                if not text.strip():
-                    continue
+            texts = []
+            for raw in sentences:
+                if isinstance(raw, str):
+                    text = raw
+                elif isinstance(raw, dict):
+                    text = str(raw.get("text", ""))
+                else:
+                    raise CacheError(
+                        f"{path}:{topic_id} holds a non-sentence entry: {type(raw).__name__}"
+                    )
+                if text.strip():
+                    texts.append(text)
+            # The report as the decontextualizer sees it: this record's own
+            # sentences, in order, and nothing from any other query.
+            report = " ".join(texts) if decontextualize else ""
+            for text in texts:
                 occurrences += 1
                 count += 1
-                digest = sha256_text(text)
-                previous = unique.setdefault(digest, text)
-                if previous != text:
+                if decontextualize:
+                    digest = context_key(text, report)
+                    entry = {"sentence": text, "context": report}
+                else:
+                    digest = sha256_text(text)
+                    entry = text
+                previous = unique.setdefault(digest, entry)
+                if previous != entry:
                     raise CacheError(f"SHA-256 collision for prediction sentence in {path}")
         per_file[path.name] = count
     return unique, {"sentence_occurrences": occurrences, "per_file": per_file}
@@ -114,17 +156,22 @@ def build(args: argparse.Namespace) -> int:
     prediction_paths = sorted(Path(args.predictions_dir).glob("*.json"))
     if not prediction_paths:
         raise CacheError(f"no prediction files under {args.predictions_dir}")
-    unique, coverage = collect_sentences(prediction_paths)
+    decon = bool(args.decontextualize)
+    unique, coverage = collect_sentences(prediction_paths, decontextualize=decon)
+    prompt = DECOMP_DECONTEXTUALIZE_PROMPT if decon else DECOMP_PROMPT
 
     configuration = {
         "api_model": args.api_model,
         "temperature": 0.0,
         "max_tokens": args.max_tokens,
-        "decontextualize": False,
-        "prompt_text": DECOMP_PROMPT,
-        "prompt_sha256": sha256_text(DECOMP_PROMPT),
+        "decontextualize": decon,
+        "prompt_text": prompt,
+        "prompt_sha256": sha256_text(prompt),
         "response_parser": DECOMPOSITION_RESPONSE_PARSER,
-        "keyed_by": "sha256_of_exact_sentence_text",
+        "keyed_by": (
+            "sha256_of_sentence_nul_report" if decon
+            else "sha256_of_exact_sentence_text"
+        ),
         "identity_fallbacks_cached": False,
     }
     artifact: dict[str, Any] = {
@@ -177,8 +224,17 @@ def build(args: argparse.Namespace) -> int:
         failures: list[str] = []
         for start in range(0, len(pending), args.checkpoint_size):
             batch = pending[start:start + args.checkpoint_size]
-            sentences = [unique[d] for d in batch]
-            claims, metadata = decompose_claims_per_sentence(
+            if decon:
+                sentences = [unique[d]["sentence"] for d in batch]
+                contexts = [unique[d]["context"] for d in batch]
+            else:
+                sentences = [unique[d] for d in batch]
+                contexts = None
+            # With decontextualize the function returns a third value: the
+            # per-claim {claim, decontextualized_claim} records. The cache
+            # stores the decontextualized text, which is what the verifier
+            # sees, so the raw pair is unpacked and dropped here.
+            returned = decompose_claims_per_sentence(
                 sentences,
                 [[s] for s in sentences],
                 api_base=args.api_base,
@@ -187,8 +243,15 @@ def build(args: argparse.Namespace) -> int:
                 max_tokens=args.max_tokens,
                 concurrency=args.concurrency,
                 return_metadata=True,
-                prompt_text=DECOMP_PROMPT,
+                prompt_text=prompt,
+                decontextualize=decon,
+                contexts=contexts,
+                request_timeout=args.request_timeout,
             )
+            if decon:
+                claims, _decontext_pairs, metadata = returned
+            else:
+                claims, metadata = returned
             metadata = metadata or [None] * len(batch)
             for digest, sentence, produced, meta in zip(batch, sentences, claims, metadata):
                 record = meta if isinstance(meta, dict) else {}
@@ -252,6 +315,20 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-rounds", type=int, default=4)
     parser.add_argument("--max-elapsed-seconds", type=float, default=72000)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--request-timeout", type=float, default=600.0,
+        help="Per-request bound in seconds. The decontextualization prompt "
+             "carries the whole report (~3.3k tokens here), so on a loaded "
+             "endpoint a request routinely exceeds the 60s the plain prompt "
+             "was tuned for and every attempt times out.",
+    )
+    parser.add_argument(
+        "--decontextualize", action="store_true", default=False,
+        help="Decompose with the decontextualization prompt, rewriting each "
+             "claim to stand alone using its report. Keys the cache by "
+             "(sentence, report) rather than sentence, since the rewrite "
+             "depends on the report.",
+    )
     return parser.parse_args()
 
 

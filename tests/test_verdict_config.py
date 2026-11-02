@@ -24,12 +24,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DRIVERS = [
     "infof1.py",
     "infof1_magmar.py",
-    "infof1_microvent.py",
+    "infof1_multivent.py",
     "infof1_ragtime.py",
     "infof1_wikivideo.py",
     "citef1.py",
     "citef1_magmar.py",
-    "citef1_microvent.py",
+    "citef1_multivent.py",
     "citef1_ragtime.py",
     "citef1_wikivideo.py",
 ]

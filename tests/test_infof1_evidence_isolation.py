@@ -37,8 +37,8 @@ def test_direction_specific_evidence_is_separate_from_transformed_hypotheses():
         "mirage.metrics.infof1._score_with_strategy", side_effect=[0.25, 0.5]
     ) as score:
         result = _judge(
-            precision_verification_strategy="claim_window",
-            recall_verification_strategy="sentence_window",
+            precision_verification_context="claim_window",
+            recall_verification_context="sentence_window",
             precision_evidence_claims=[["ref original claim"]],
             precision_evidence_sentences=[["ref original sentence"]],
             recall_evidence_claims=[["pred original claim"]],
@@ -62,8 +62,8 @@ def test_evidence_inputs_default_to_legacy_direction_targets():
         "mirage.metrics.infof1._score_with_strategy", side_effect=[1.0, 1.0]
     ) as score:
         _judge(
-            precision_verification_strategy="paired",
-            recall_verification_strategy="paired",
+            precision_verification_context="paired",
+            recall_verification_context="paired",
             predicted_sentences=[["pred legacy sentence"]],
             reference_sentences=[["ref legacy sentence"]],
         )

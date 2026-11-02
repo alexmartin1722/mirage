@@ -397,13 +397,13 @@ not hardcoded in the public configs. Supply the portable task inputs when
 running either metric:
 
 ```bash
-python infof1_microvent.py \
+python infof1_multivent.py \
     --config configs/microvent_reference.json \
     --prediction /path/to/prediction.json \
     --reference /path/to/reference-claims-query.json \
     --queries /path/to/queries.jsonl
 
-python citef1_microvent.py \
+python citef1_multivent.py \
     --config configs/microvent_collection.json \
     --prediction /path/to/prediction.json \
     --reference /path/to/reference-claims-query.json \

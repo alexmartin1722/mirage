@@ -204,7 +204,7 @@ def test_info_strategy_receives_prediction_evidence_not_answer_sources():
             object(),
             SYSTEM_PROMPT,
             USER_PROMPT,
-            verification_strategy="claim_window",
+            verification_context="claim_window",
             prediction_claims=["original prediction claim"],
             prediction_sentences=["original prediction sentence"],
         )

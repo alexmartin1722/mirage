@@ -9,8 +9,8 @@ from mirage.dedup import deduplicate_claims_exact, deduplicate_claims_semantic, 
 from mirage.driver_common import (
     resolve_model_config, add_common_args, parse_args_with_config,
     extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
-    resolve_claim_context_modes, resolve_verification_strategies,
-    claim_context_output_flags, verification_strategy_output_flags,
+    resolve_claim_context_modes, resolve_verification_contexts,
+    claim_context_output_flags, verification_context_output_flags,
     verdict_output_flags, resolve_video_verification_policy,
     video_policy_output_flags,
     claim_verification_prompts, build_claim_contexts,
@@ -84,8 +84,8 @@ class InfoF1(evaluate.Metric):
         recall_user_prompt=None,
         precision_video_system_prompt=None,
         precision_video_user_prompt=None,
-        precision_verification_strategy="full_text",
-        recall_verification_strategy="full_text",
+        precision_verification_context="full_text",
+        recall_verification_context="full_text",
         window_size=100,
         predicted_sentences=None,
         reference_sentences=None,
@@ -116,8 +116,8 @@ class InfoF1(evaluate.Metric):
             recall_user_prompt=recall_user_prompt,
             precision_video_system_prompt=precision_video_system_prompt,
             precision_video_user_prompt=precision_video_user_prompt,
-            precision_verification_strategy=precision_verification_strategy,
-            recall_verification_strategy=recall_verification_strategy,
+            precision_verification_context=precision_verification_context,
+            recall_verification_context=recall_verification_context,
             window_size=window_size,
             predicted_sentences=predicted_sentences,
             reference_sentences=reference_sentences,
@@ -198,7 +198,7 @@ def main():
 
     text_verifier, video_verifier, api_config, unli_config = resolve_model_config(args)
     precision_mode, recall_mode = resolve_claim_context_modes(args)
-    precision_strategy, recall_strategy = resolve_verification_strategies(args)
+    precision_strategy, recall_strategy = resolve_verification_contexts(args)
     precision_text_system, precision_text_user, precision_video_system, precision_video_user = (
         claim_verification_prompts(
             precision_mode,
@@ -363,8 +363,8 @@ def main():
         recall_user_prompt=recall_text_user,
         precision_video_system_prompt=precision_video_system,
         precision_video_user_prompt=precision_video_user,
-        precision_verification_strategy=precision_strategy,
-        recall_verification_strategy=recall_strategy,
+        precision_verification_context=precision_strategy,
+        recall_verification_context=recall_strategy,
         window_size=args.window_size,
         predicted_sentences=predictions_inputs['predicted_sentences'],
         reference_sentences=predictions_inputs['reference_sentences'],
@@ -385,7 +385,7 @@ def main():
             "deduplicate_claims": args.deduplicate_claims,
             "max_claims": args.max_claims,
             **claim_context_output_flags(args),
-            **verification_strategy_output_flags(args),
+            **verification_context_output_flags(args),
             **verdict_output_flags(args),
             **video_policy_output_flags(args),
         },

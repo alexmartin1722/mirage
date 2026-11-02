@@ -729,7 +729,7 @@ def test_reference_mapping_audit_retains_colliding_input_lineage_and_scoring_vie
     [
         "citef1.py",
         "citef1_magmar.py",
-        "citef1_microvent.py",
+        "citef1_multivent.py",
         "citef1_ragtime.py",
         "citef1_wikivideo.py",
     ],
@@ -757,7 +757,7 @@ def test_bundled_cite_drivers_forward_real_sentences_to_occurrence_builder(drive
     [
         "infof1.py",
         "infof1_magmar.py",
-        "infof1_microvent.py",
+        "infof1_multivent.py",
         "infof1_ragtime.py",
         "infof1_wikivideo.py",
     ],

@@ -182,10 +182,10 @@ def test_info_drivers_use_full_ordered_gold_collection_not_support_union(
     _patch_common_driver_dependencies(monkeypatch, module, args)
     monkeypatch.setattr(
         module,
-        "resolve_verification_strategies",
+        "resolve_verification_contexts",
         lambda _args: ("full_text", "full_text"),
     )
-    monkeypatch.setattr(module, "verification_strategy_output_flags", lambda _args: {})
+    monkeypatch.setattr(module, "verification_context_output_flags", lambda _args: {})
     monkeypatch.setattr(module, "InfoF1", CapturingInfoF1)
 
     module.main()
@@ -225,7 +225,7 @@ def test_collection_drivers_fail_when_required_gold_media_is_missing(
     if module_name.startswith("infof1"):
         monkeypatch.setattr(
             module,
-            "resolve_verification_strategies",
+            "resolve_verification_contexts",
             lambda _args: ("full_text", "full_text"),
         )
 
@@ -335,10 +335,10 @@ def test_wikivideo_info_max_claims_truncates_post_dedup_aligned_views(
     )
     monkeypatch.setattr(
         module,
-        "resolve_verification_strategies",
+        "resolve_verification_contexts",
         lambda _args: ("paired", "claim_window"),
     )
-    monkeypatch.setattr(module, "verification_strategy_output_flags", lambda _args: {})
+    monkeypatch.setattr(module, "verification_context_output_flags", lambda _args: {})
     monkeypatch.setattr(module, "InfoF1", CapturingInfoF1)
     monkeypatch.setattr(
         module,

@@ -161,6 +161,55 @@ def load_reference(path: str) -> "OrderedDict[str, dict]":
     return reference
 
 
+def load_query_to_persona(path: str) -> Dict[str, str]:
+    """Read ``annotations/queries.jsonl`` into ``{query_id: persona_id}``.
+
+    Persona-granularity references key their claim sets by ``persona_id``, which
+    is neither a ``topic_id`` nor a ``query_id``. Several queries share one
+    persona, so this is many-to-one by design: every query of a persona is
+    scored against that persona's claims.
+    """
+    mapping: Dict[str, str] = {}
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            persona = row.get("persona")
+            if isinstance(persona, dict) and persona.get("persona_id") is not None:
+                mapping[str(row["query_id"])] = str(persona["persona_id"])
+    return mapping
+
+
+def resolve_reference_key(reference, query_id, topic_id=None, persona_id=None):
+    """Return the key a query's claim set lives under, or None.
+
+    References come keyed by ``topic_id`` (query/event/video granularity), by
+    ``query_id``, or by ``persona_id`` (persona granularity). Trying only the
+    first two makes a persona reference resolve *nothing* while still producing
+    a score -- an empty reference scores as zero recall rather than raising, so
+    the failure is silent. Try all three.
+    """
+    for key in (topic_id, query_id, persona_id):
+        if key is not None and key in reference:
+            return key
+    return None
+
+
+def resolve_reference_entry(reference, query_id, topic_id=None, persona_id=None):
+    """Find a query's claim set whatever the reference is keyed by.
+
+    References come keyed by ``topic_id`` (query/event/video granularity),
+    by ``query_id``, or by ``persona_id`` (persona granularity). Trying only the
+    first two makes a persona reference resolve *nothing* while still returning
+    a score -- an empty reference scores as zero recall rather than raising, so
+    the failure is silent. Try all three.
+    """
+    key = resolve_reference_key(reference, query_id, topic_id, persona_id)
+    return reference[key] if key is not None else None
+
+
 def load_query_to_topic(path: str) -> Dict[str, str]:
     """Read ``annotations/queries.jsonl`` into ``{query_id: topic_id}``.
 

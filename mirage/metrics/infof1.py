@@ -199,8 +199,8 @@ def judge_inference_llm(
     precision_user_prompt: Optional[str] = None,
     recall_system_prompt: Optional[str] = None,
     recall_user_prompt: Optional[str] = None,
-    precision_verification_strategy: str = "full_text",
-    recall_verification_strategy: str = "full_text",
+    precision_verification_context: str = "full_text",
+    recall_verification_context: str = "full_text",
     window_size: int = 100,
     predicted_sentences: Optional[List[List[str]]] = None,
     reference_sentences: Optional[List[List[str]]] = None,
@@ -294,7 +294,7 @@ def judge_inference_llm(
         precision_judgments = None
         if eval_type == "reference":
             result = _score_with_strategy(
-                strategy=precision_verification_strategy,
+                strategy=precision_verification_context,
                 hypothesis_claims=pred_claims,
                 hypothesis_context=prec_hyp_ctx,
                 reference_context=ref_context,
@@ -345,7 +345,7 @@ def judge_inference_llm(
 
                 need_judgments = return_all_judgments or bool(topic_cache)
                 result = _score_with_strategy(
-                    strategy=recall_verification_strategy,
+                    strategy=recall_verification_context,
                     hypothesis_claims=uncached_claims,
                     hypothesis_context=uncached_ctx,
                     reference_context=pred_context,
@@ -464,8 +464,8 @@ def f1_score(
     recall_user_prompt: Optional[str] = None,
     precision_video_system_prompt: Optional[str] = None,
     precision_video_user_prompt: Optional[str] = None,
-    precision_verification_strategy: str = "full_text",
-    recall_verification_strategy: str = "full_text",
+    precision_verification_context: str = "full_text",
+    recall_verification_context: str = "full_text",
     window_size: int = 100,
     predicted_sentences: Optional[List[List[str]]] = None,
     reference_sentences: Optional[List[List[str]]] = None,
@@ -499,8 +499,8 @@ def f1_score(
         precision_user_prompt=precision_user_prompt,
         recall_system_prompt=recall_system_prompt,
         recall_user_prompt=recall_user_prompt,
-        precision_verification_strategy=precision_verification_strategy,
-        recall_verification_strategy=recall_verification_strategy,
+        precision_verification_context=precision_verification_context,
+        recall_verification_context=recall_verification_context,
         window_size=window_size,
         predicted_sentences=predicted_sentences,
         reference_sentences=reference_sentences,

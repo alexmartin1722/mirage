@@ -584,8 +584,8 @@ def test_config_decomposition_true_can_be_disabled_from_cli(tmp_path, monkeypatc
     [
         "infof1_ragtime.py",
         "citef1_ragtime.py",
-        "infof1_microvent.py",
-        "citef1_microvent.py",
+        "infof1_multivent.py",
+        "citef1_multivent.py",
         "infof1_wikivideo.py",
         "citef1_wikivideo.py",
     ],

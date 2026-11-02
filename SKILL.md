@@ -33,7 +33,12 @@ python citef1_ragtime.py   --config configs/ragtime_reference.json \
                            --api_base http://<judge-host>:<port>/v1
 python infof1_wikivideo.py --config configs/wikivideo_collection.json ...
 python citef1_magmar.py    --config configs/magmar_reference.json ...
+python infof1_multivent.py --config configs/multivent_mixed_reference.json ...
 ```
+
+`infof1_multivent.py` / `citef1_multivent.py` serve both MultiVENT partitions;
+only the config differs (`microvent_*` vs `multivent_mixed_*`). They read the
+query-stage claim sets, keyed by `query_id`.
 
 CLI flags override config keys. Shipped configs use placeholder values for
 `api_base`, `output_dir`, and the prediction/video paths — fill those in.
@@ -99,7 +104,9 @@ Notes:
 - **Multimodal encoder budget.** For video collection evaluation the server's
   max batched tokens is also the encoder budget; if it is smaller than the
   longest video's token count, those requests fail. Size it above the longest
-  input, but not so large that it forces high-memory GPUs.
+  input, but not so large that it forces high-memory GPUs. On an 80 GB card a
+  27B model needs `TP=2` to reach a 65,536-token budget; `TP=1` OOMs while
+  profiling the KV cache, long before any video is sent.
 - **Video preprocessing is host-RAM and thread hungry.** A judge server doing
   video needs real memory and bounded OpenMP threads; the default small
   allocations produce `MemoryError` or `libgomp: Thread creation failed` only
@@ -107,6 +114,18 @@ Notes:
 - **Prefix caching for collection eval.** Scoring many claims against one video
   re-encodes the video per claim unless prefix caching is enabled. Check for it
   before concluding the judge is simply slow.
+- **Never share one endpoint between decomposition and video collection eval.**
+  Video prefills are enormous, so decomposition requests queue behind them and
+  the cache build crawls. Measured on one endpoint: 512 sentences per 10 min
+  while collection cells ran, 7,168 per 10 min once they were moved off -- a
+  14x difference with no other change. Build caches first, or give the builder
+  its own endpoint.
+- **Drivers can silently bypass the decomposition cache.** A driver that
+  constructs its own decomposition `Namespace` rather than passing `args`
+  through will drop `decomposition_cache` / `allow_uncached_decompositions` and
+  decompose live -- against whatever `--api_base` names, which for a CLUE run is
+  a server with no completions route. Check the `_decomp_report.json` for
+  `decomposition_cache_hit` before trusting a judge comparison.
 
 ## Comparing judges or settings
 

@@ -10,6 +10,10 @@ Point `--video_dir` at your copy of the MAGMaR videos (collection evaluation
 only) and `--prediction` at a submission file; `model_preds/` is provided as a
 convenient place to keep them.
 
+MAGMaR 2026 is a **shared task**, so the participating systems' predictions are
+not ours to release. To obtain a system's runs, please contact that system's
+paper authors directly.
+
 ## Official settings
 
 | Setting | Config | Precision evidence |

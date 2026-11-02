@@ -16,7 +16,7 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
   * [Generic Evaluation](#generic-evaluation)
   * [WikiVideo Evaluation](#wikivideo-evaluation)
   * [MAGMaR Shared Task Evaluation](#magmar-shared-task-evaluation)
-  * [MicroVent Evaluation](#microvent-evaluation)
+  * [MultiVENT Evaluation (MicroVent / MultiVENT-mixed)](#multivent-evaluation-microvent--multivent-mixed)
   * [RAGTIME Evaluation](#ragtime-evaluation)
   * [Config Files](#config-files)
   * [Scorer Models](#scorer-models)
@@ -55,6 +55,8 @@ MiRAGE: Multimodal Retrieval-Augmented Generation Evaluation.
 | **[WikiVideo](https://github.com/alexmartin1722/wikivideo)** | Video RAG | Reference, Collection | `infof1_wikivideo.py` / `citef1_wikivideo.py` |
 | **[MAGMaR](https://nlp.jhu.edu/magmar/)** (WikiVideo-25) | Video RAG | Reference, Collection | `infof1_magmar.py` / `citef1_magmar.py` |
 | **[RAGTIME](https://trec-ragtime.github.io/)** | Text RAG | Reference, Collection | `infof1_ragtime.py` / `citef1_ragtime.py` |
+| **MicroVent** | Multilingual event video RAG | Reference, Collection | `infof1_multivent.py` / `citef1_multivent.py` |
+| **MultiVENT-mixed** | Multilingual event video RAG | Reference, Collection | `infof1_multivent.py` / `citef1_multivent.py` |
 
 ## Installation
 
@@ -558,6 +560,132 @@ earn Cite Recall credit.
 
 </details>
 
+### MultiVENT Evaluation (MicroVent / MultiVENT-mixed)
+
+<details><summary><b>Data Prep</b></summary>
+
+The MultiVENT reference data is a four-stage claim pipeline
+(`video` -> `event` -> `persona` -> `query`) over multilingual event video.
+MiRAGE evaluates against the **query** stage, `reference-claims-query.json`,
+which holds the facts that answer one persona's specific query. Two partitions
+ship with that schema:
+
+| Partition | Topics | Queries | Gold chunks | Second axis |
+|-----------|--------|---------|-------------|-------------|
+| `microvent` | 24 | 32 | 200 | 1-2 **personas** per topic |
+| `multivent-mixed` | 130 | 222 | 717 | 1-2 **queries** per topic (`biased` / `unbiased`) |
+
+`multivent-mixed` is the partition of MultiVENT-raw that carries a manifest;
+its query IDs are `multivent-raw-query-N`.
+
+Claim sets are keyed by `meta.query_id`, so a topic evaluated under several
+personas or queries contributes one claim set per pair. `mirage/../microvent.py`
+keys the loaded reference by query ID for exactly this reason; predictions are
+keyed by the same IDs, and every citation is a bare `chunk_id`.
+
+Wire a partition up as `data/multivent/<partition>/` with three links:
+
+```bash
+mkdir -p data/multivent/microvent
+ln -s /path/to/multivent-raw/data/microvent   data/multivent/microvent/annotations
+ln -s /path/to/predictions/microvent          data/multivent/microvent/predictions
+ln -s /path/to/datasets/microvent/videos      data/multivent/microvent/videos
+```
+
+**Query-stage negative assertions carry no evidence** (101 in `microvent`, 184
+in `multivent-mixed`: "No information is available about ...") and are dropped
+from the recall denominator, since no source can attest them. Recall is
+therefore computed over the evidence-bearing gold claims only.
+
+**Per-modality breakdowns are only meaningful on `multivent-mixed`.** A claim's
+evidence maps each chunk to modality labels (`audio-speech`, `audio-non-speech`,
+`video-text`, `video-non-text`), but the label lists are frequently empty. In
+`multivent-mixed` essentially every evidenced query-stage claim carries labels
+(8,124 of 8,126); in `microvent` only 587 of 2,542 do (23%), and some queries
+have none at all, which reports `ref_claims: 0` for every modality bucket. The
+headline `--modality all` scores are unaffected; treat the `microvent`
+per-modality recall as covering a small, non-random subset.
+
+Reference evaluation needs no media. Collection evaluation scores claims
+against the topic's chunks, which ship as `{chunk_id}.mp4` inside
+`videos/shard_*.tar`. Extract only the chunks an eval touches:
+
+```bash
+# Emit one shard_NNNNNN.members list per shard holding a needed chunk.
+python scripts/microvent_needed_chunks.py \
+    --reference data/multivent/microvent/annotations/reference-claims-query.json \
+    --queries   data/multivent/microvent/annotations/queries.jsonl \
+    --prediction data/multivent/microvent/predictions/*.json \
+    --catalog   data/multivent/microvent/videos/catalog.csv \
+    --manifest_dir $TMPDIR/manifests
+
+# Then untar selectively (see .scripts_internal/extract_multivent_chunks.sbatch
+# for the array-job form):
+tar -xf videos/shard_000000.tar -C $VIDEO_DIR --occurrence=1 \
+    -T $TMPDIR/manifests/shard_000000.members
+```
+
+A gold chunk that does not resolve through the catalog is **fatal** -- silently
+dropping it would change the collection being evaluated. A missing *submitted*
+citation only warns, stays visible as unavailable, and scores unsupported.
+
+</details>
+
+<details><summary><b>Evaluation</b></summary>
+
+The configs mirror the RAGTIME/WikiVideo settings: no auxiliary claim context in
+either direction, decomposed predicted sentences, no deduplication, independent
+multi-citation evidence, and `visual_only` / `strict_visual` collection media.
+
+| Metric | Reference precision | Collection precision | Recall in both settings |
+|--------|---------------------|----------------------|-------------------------|
+| InfoF1 | Gold query-stage claims | The topic's gold video chunks | Gold claims attested in the prediction |
+| CiteF1 | Gold claims attested by the occurrence's cited chunks | The video of the occurrence's cited chunk | Gold claims attested in a sentence citing one of their evidence chunks |
+
+Predictions ship as raw sentences with no `claims` field, so decomposition is
+required. Build it once per partition and pin it, so both metrics, both
+`eval_type` settings, and both judges score byte-identical claims:
+
+```bash
+python scripts/build_decomposition_cache.py \
+    --predictions-dir data/multivent/microvent/predictions \
+    --output outputs/multivent/microvent/decomposition_cache.json \
+    --api-base http://<judge-host>:<port>/v1 --max-tokens 2048
+```
+
+```bash
+# Reference setting:
+python infof1_multivent.py --config configs/microvent_reference.json \
+    --prediction data/multivent/microvent/predictions/cag.json \
+    --api_base http://<judge-host>:<port>/v1
+python citef1_multivent.py --config configs/microvent_reference.json ...
+
+# Collection setting (extract the chunks first):
+python infof1_multivent.py --config configs/microvent_collection.json ...
+
+# Same settings with the CLUE judge:
+python infof1_multivent.py --config configs/microvent_reference_clue.json \
+    --api_base http://<clue-host>:<port>
+```
+
+Both partitions use the same pair of drivers; only the config differs
+(`multivent_mixed_*` for `multivent-mixed`). The eight shipped configs are
+`{microvent,multivent_mixed}_{reference,collection}{,_clue}.json`.
+
+The two collection configs differ in one place by necessity. Both prepare the
+same `visual_only` media, so each judge sees byte-identical video, but CLUE has
+no prompt interface and so cannot consume the `strict_visual` evidence prompt --
+`microvent_collection_clue.json` therefore sets
+`video_verification_policy: default`, exactly as
+`configs/wikivideo_collection_clue.json` does. A CLUE config left on
+`strict_visual` stops with an error rather than silently downgrading.
+
+Serving note: the 65,536-token encoder budget these video configs need does not
+fit a 27B model on one 80 GB card. Serve with `TP=2` there, or use an
+80 GB-plus card; `TP=1` at that budget OOMs during KV-cache profiling.
+
+</details>
+
 ### Config Files
 
 All drivers support `--config` to load settings from a JSON file. CLI arguments override config values. See `configs/` for examples.
@@ -585,6 +713,12 @@ The test suite under `tests/` covers the metric calculations, decomposition, ded
 | `configs/magmar_api.json` | MAGMaR with remote API scorer |
 | `configs/microvent_reference.json` | MicroVent reference evaluation |
 | `configs/microvent_collection.json` | MicroVent collection evaluation |
+| `configs/microvent_reference_clue.json` | MicroVent reference evaluation, CLUE judge |
+| `configs/microvent_collection_clue.json` | MicroVent collection evaluation, CLUE judge |
+| `configs/multivent_mixed_reference.json` | MultiVENT-mixed reference evaluation |
+| `configs/multivent_mixed_collection.json` | MultiVENT-mixed collection evaluation |
+| `configs/multivent_mixed_reference_clue.json` | MultiVENT-mixed reference evaluation, CLUE judge |
+| `configs/multivent_mixed_collection_clue.json` | MultiVENT-mixed collection evaluation, CLUE judge |
 | `configs/ragtime_reference.json` | Official RAGTIME grouped-nugget reference evaluation |
 | `configs/ragtime_collection.json` | Official RAGTIME raw-document collection evaluation |
 | `configs/ragtime_api.json` | Legacy alias for `ragtime_reference.json` |
@@ -805,7 +939,7 @@ Environment variables for tuning:
 Break compound sentences into atomic claims before scoring:
 
 ```bash
-python infof1_microvent.py --decompose_claims --prediction predictions.json ...
+python infof1_multivent.py --decompose_claims --prediction predictions.json ...
 ```
 
 This calls an LLM (via `--api_base` / `--api_model`) to split multi-fact sentences into individual claims. Control concurrency with `--decomp_concurrency` (default: 32) and max tokens with `--decomp_max_tokens` (default: 1024).
@@ -895,7 +1029,7 @@ while leaving room beneath common 255-byte filesystem limits for
 Resolve pronouns and coreferences so each claim stands alone:
 
 ```bash
-python infof1_microvent.py --claim_context decontextualize --prediction predictions.json ...
+python infof1_multivent.py --claim_context decontextualize --prediction predictions.json ...
 ```
 
 This implies `--decompose_claims` and uses the full prediction text as context for coreference resolution. The decontextualized claims are then verified without the surrounding context.
@@ -978,14 +1112,14 @@ Control how claims are matched against the reference text:
 | `sentence_window` | Group sentences into windows of `--window_size` |
 
 ```bash
-python infof1.py --verification_strategy paired ...
+python infof1.py --verification_context paired ...
 ```
 
 Per-direction overrides:
 ```bash
 python infof1.py \
-    --precision_verification_strategy paired \
-    --recall_verification_strategy full_text ...
+    --precision_verification_context paired \
+    --recall_verification_context full_text ...
 ```
 
 ### Claim Context Modes

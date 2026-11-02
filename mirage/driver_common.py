@@ -582,6 +582,7 @@ def resolve_model_config(
         "video_preparation_timeout": getattr(
             args, "video_preparation_timeout", 600
         ),
+        "api_timeout": getattr(args, "api_timeout", None),
     }
     verdict_token_ids = resolve_verdict_token_ids(args)
     if verdict_token_ids is not None:
@@ -791,6 +792,22 @@ def parse_args_with_config(parser: argparse.ArgumentParser) -> argparse.Namespac
         valid_config = {}
         nested_keys = set()
         unknown_keys = []
+        # Keys renamed 2026-09-28: *_verification_strategy -> *_verification_context,
+        # to match *_claim_context and the <verification_context> prompt slot.
+        # Accept the old spelling rather than letting it fall through to
+        # unknown_keys, where it would be warned about and then ignored,
+        # silently reverting the run to the full_text default.
+        renamed = {
+            "verification_strategy": "verification_context",
+            "precision_verification_strategy": "precision_verification_context",
+            "recall_verification_strategy": "recall_verification_context",
+        }
+        for stale, current in renamed.items():
+            if stale in config and current not in config:
+                config[current] = config.pop(stale)
+                logger.warning(
+                    "config key '%s' is deprecated; use '%s'", stale, current
+                )
         for k, v in config.items():
             if k in dest_to_action:
                 valid_config[k] = v
@@ -906,6 +923,11 @@ def add_common_args(parser: argparse.ArgumentParser, model_name_default: str = "
                         help="Base URL of the remote vLLM server (used when --model_name api)")
     parser.add_argument("--api_model", type=str, default=None,
                         help="Model ID on the remote server (used when --model_name api)")
+    parser.add_argument(
+        "--api_timeout", type=float, default=None,
+        help="Per-request timeout in seconds for the API scorer. Default None "
+             "keeps the OpenAI SDK's own default; raise it when long video "
+             "prefills time out during collection evaluation.")
     parser.add_argument("--api_key", type=str, default="dummy",
                         help="API key for the remote server (used when --model_name api)")
     parser.add_argument("--temperature", type=float, default=0.0,
@@ -1001,6 +1023,21 @@ def add_common_args(parser: argparse.ArgumentParser, model_name_default: str = "
              "(implies --decompose_claims) and then verifies without context.",
     )
     parser.add_argument(
+        "--decontextualize_reference", dest="decontextualize_reference",
+        action="store_true", default=True,
+        help="Decontextualize reference claims before recall matching "
+             "(default). Turn off when the reference is already authored as "
+             "standalone atomic facts.",
+    )
+    parser.add_argument(
+        "--no_decontextualize_reference", dest="decontextualize_reference",
+        action="store_false",
+        help="Leave reference claims as authored. multivent-raw's reference is "
+             "written as standalone facts about the video -- 98.2%% need no "
+             "resolution, and the rest are video-deictic (\"This event is "
+             "outdoors\"), which text context cannot resolve anyway.",
+    )
+    parser.add_argument(
         "--precision_claim_context",
         choices=["full", "sentence", "none", "decontextualize"],
         default=None,
@@ -1013,7 +1050,7 @@ def add_common_args(parser: argparse.ArgumentParser, model_name_default: str = "
         help="Override --claim_context for the recall direction only.",
     )
     parser.add_argument(
-        "--verification_strategy",
+        "--verification_context", "--verification_strategy",
         choices=["full_text", "paired", "claim_window", "sentence_window"],
         default="full_text",
         help="How to structure the verification context when it exceeds model "
@@ -1024,16 +1061,16 @@ def add_common_args(parser: argparse.ArgumentParser, model_name_default: str = "
              "into windows of --window_size.",
     )
     parser.add_argument(
-        "--precision_verification_strategy",
+        "--precision_verification_context", "--precision_verification_strategy",
         choices=["full_text", "paired", "claim_window", "sentence_window"],
         default=None,
-        help="Override --verification_strategy for the precision direction only.",
+        help="Override --verification_context for the precision direction only.",
     )
     parser.add_argument(
-        "--recall_verification_strategy",
+        "--recall_verification_context", "--recall_verification_strategy",
         choices=["full_text", "paired", "claim_window", "sentence_window"],
         default=None,
-        help="Override --verification_strategy for the recall direction only.",
+        help="Override --verification_context for the recall direction only.",
     )
     parser.add_argument(
         "--window_size", type=int, default=100,
@@ -1100,6 +1137,27 @@ def add_common_args(parser: argparse.ArgumentParser, model_name_default: str = "
         "--max_claims", type=int, default=None,
         help="Truncate predicted and reference claims to at most N per query (gist mode).",
     )
+    parser.add_argument(
+        "--query_shard", type=str, default=None,
+        help="Score only a deterministic subset of queries, as 'INDEX/COUNT' "
+             "(0-based, e.g. '2/4'). A cell is one serial request stream, so a "
+             "large cell cannot be parallelised except by splitting its "
+             "queries; shards are disjoint and exhaustive and their score "
+             "files merge by key. Queries are assigned round-robin over the "
+             "sorted id list so every shard gets a mix of large and small "
+             "ones. Each shard must write to its own --output_dir, since the "
+             "output filename is derived from the config flags and would "
+             "otherwise collide.",
+    )
+    parser.add_argument(
+        "--max_precision_claims", type=int, default=None,
+        help="Score precision on a random sample of at most N predicted claims per "
+             "query, leaving recall on the full prediction. Unlike --max_claims this "
+             "touches precision only, so recall stays comparable with unsampled runs. "
+             "The sample is seeded by query id, so it is reproducible and identical "
+             "across metrics and judges. A gist setting: it trades a little precision "
+             "variance for wall-clock.",
+    )
 
 
 COLLECTION_MODALITIES = ["video", "audio", "av"]
@@ -1118,11 +1176,11 @@ def resolve_claim_context_modes(args: argparse.Namespace) -> Tuple[str, str]:
     return precision, recall
 
 
-def resolve_verification_strategies(args: argparse.Namespace) -> Tuple[str, str]:
+def resolve_verification_contexts(args: argparse.Namespace) -> Tuple[str, str]:
     """Return effective ``(precision, recall)`` verification strategies."""
-    shared = getattr(args, "verification_strategy", None) or "full_text"
-    precision = getattr(args, "precision_verification_strategy", None) or shared
-    recall = getattr(args, "recall_verification_strategy", None) or shared
+    shared = getattr(args, "verification_context", None) or "full_text"
+    precision = getattr(args, "precision_verification_context", None) or shared
+    recall = getattr(args, "recall_verification_context", None) or shared
     return precision, recall
 
 
@@ -1135,14 +1193,14 @@ def claim_context_output_flags(args: argparse.Namespace) -> Dict[str, str]:
     }
 
 
-def verification_strategy_output_flags(args: argparse.Namespace) -> Dict[str, Any]:
+def verification_context_output_flags(args: argparse.Namespace) -> Dict[str, Any]:
     """Return non-default effective verification settings for filenames."""
-    precision, recall = resolve_verification_strategies(args)
+    precision, recall = resolve_verification_contexts(args)
     flags: Dict[str, Any] = {}
     if precision != "full_text":
-        flags["precision_verification_strategy"] = precision
+        flags["precision_verification_context"] = precision
     if recall != "full_text":
-        flags["recall_verification_strategy"] = recall
+        flags["recall_verification_context"] = recall
     if (precision != "full_text" or recall != "full_text"):
         window_size = getattr(args, "window_size", 100)
         if window_size != 100:
@@ -1290,6 +1348,31 @@ _DECOMPOSITION_CACHE_SCHEMA = "mirage-prediction-decomposition-cache-v1"
 _DECOMPOSITION_CACHES: Dict[str, Dict[str, Any]] = {}
 
 
+def apply_query_shard(prediction_json, spec):
+    """Return the subset of ``prediction_json`` belonging to one shard.
+
+    ``spec`` is "INDEX/COUNT". Assignment is round-robin over sorted query ids,
+    so shards are disjoint, exhaustive, and each gets a mix of cheap and
+    expensive queries rather than one shard inheriting all the big ones.
+    """
+    if not spec:
+        return prediction_json
+    try:
+        index_text, count_text = str(spec).split("/", 1)
+        index, count = int(index_text), int(count_text)
+    except (TypeError, ValueError):
+        raise SystemExit(f"--query_shard must look like 'INDEX/COUNT', got {spec!r}")
+    if count < 1 or not (0 <= index < count):
+        raise SystemExit(
+            f"--query_shard index must satisfy 0 <= INDEX < COUNT, got {spec!r}")
+    ordered = sorted(prediction_json)
+    selected = {q: prediction_json[q] for n, q in enumerate(ordered)
+                if n % count == index}
+    logger.info("query shard %d/%d: scoring %d of %d queries",
+                index, count, len(selected), len(ordered))
+    return selected
+
+
 def load_decomposition_cache(path: str) -> Dict[str, Any]:
     """Load and validate a shared prediction decomposition artifact."""
     resolved = str(Path(path).resolve())
@@ -1307,8 +1390,16 @@ def load_decomposition_cache(path: str) -> Dict[str, Any]:
     if payload.get("status") != "complete":
         raise ValueError("decomposition cache is not complete")
     configuration = payload.get("configuration") or {}
-    if configuration.get("decontextualize") is not False:
-        raise ValueError("decomposition cache must be a plain decomposition")
+    decontextualized = bool(configuration.get("decontextualize"))
+    keyed_by = configuration.get("keyed_by")
+    if decontextualized and keyed_by != "sha256_of_sentence_nul_report":
+        raise ValueError(
+            "a decontextualized decomposition cache must be keyed by "
+            "(sentence, report); a decontextualized claim depends on the "
+            f"report it came from, but this artifact is keyed by {keyed_by!r}"
+        )
+    if not decontextualized and keyed_by not in (None, "sha256_of_exact_sentence_text"):
+        raise ValueError(f"unexpected decomposition cache key scheme {keyed_by!r}")
     entries = payload.get("entries")
     if not isinstance(entries, dict) or not entries:
         raise ValueError("decomposition cache has no entries")
@@ -1318,13 +1409,28 @@ def load_decomposition_cache(path: str) -> Dict[str, Any]:
         claims = entry.get("claims")
         if not isinstance(sentence, str) or not isinstance(claims, list) or not claims:
             raise ValueError(f"decomposition cache entry {digest} is malformed")
-        if hashlib.sha256(sentence.encode("utf-8")).hexdigest() != digest:
-            raise ValueError(f"decomposition cache entry {digest} does not match its key")
-        by_text[sentence] = [str(claim) for claim in claims]
+        if decontextualized:
+            # Index by the stored digest and let the caller recompute it from
+            # (sentence, report). The artifact records the sentence but not the
+            # report it was decontextualized against -- the report is
+            # recoverable from the prediction being scored, so storing it per
+            # entry would duplicate a ~2.5k-word context a million times. The
+            # key-matches-entry check is therefore not possible here; a wrong
+            # key surfaces instead as a lookup miss, which
+            # allow_uncached_decompositions=false turns into a hard failure.
+            key = digest
+        else:
+            if hashlib.sha256(sentence.encode("utf-8")).hexdigest() != digest:
+                raise ValueError(
+                    f"decomposition cache entry {digest} does not match its key"
+                )
+            key = sentence
+        by_text[key] = [str(claim) for claim in claims]
     record = {
         "path": resolved,
         "sha256": hashlib.sha256(Path(resolved).read_bytes()).hexdigest(),
         "configuration": configuration,
+        "decontextualized": decontextualized,
         "by_text": by_text,
     }
     _DECOMPOSITION_CACHES[resolved] = record
@@ -1424,9 +1530,38 @@ def transform_claims_per_sentence(
     # reference/collection settings all verify byte-identical claims instead of
     # each re-decomposing and drifting.
     cache_path = getattr(args, "decomposition_cache", None)
-    if cache_path and not decontextualize:
+    if cache_path:
         cache = load_decomposition_cache(cache_path)
         by_text = cache["by_text"]
+        cache_decon = cache.get("decontextualized", False)
+        if not cache_decon and decontextualize:
+            raise ValueError(
+                f"decomposition cache at {cache_path} holds plain "
+                "decompositions, but this run decontextualizes. The two "
+                "produce different claims, so mixing them would compare runs "
+                "that did not verify the same text."
+            )
+        # A decontextualized artifact serves the evidence view as well as the
+        # precision view. The reference claims are themselves decontextualized
+        # atomic facts, so leaving a prediction claim unresolved would
+        # under-credit it: "He later warned ..." should not have to match
+        # "Hinton later warned ...". Both sides are therefore compared in
+        # resolved form, and the separate decontextualization stage becomes a
+        # no-op rather than a second rewrite.
+        # A decontextualized claim depends on the report it came from, so the
+        # key covers both. The report must be assembled exactly as the builder
+        # did -- this record's non-empty sentences, in order -- or every lookup
+        # misses.
+        report_context = (
+            " ".join(t for t in sentences if t.strip()) if cache_decon else ""
+        )
+
+        def _cache_key(text: str) -> str:
+            if not cache_decon:
+                return text
+            return hashlib.sha256(
+                f"{text}\x00{report_context}".encode("utf-8")
+            ).hexdigest()
         hit_claims: Dict[int, List[str]] = {}
         empty_inputs: Set[int] = set()
         for index, sentence in enumerate(sentences):
@@ -1438,7 +1573,7 @@ def transform_claims_per_sentence(
                 # RAGTIME prediction sentences are empty.
                 empty_inputs.add(index)
                 continue
-            claims = by_text.get(sentence)
+            claims = by_text.get(_cache_key(sentence))
             if claims is not None:
                 hit_claims[index] = list(claims)
         misses = [
@@ -1816,6 +1951,16 @@ def prepare_prediction_claim_views(
 
     decomposition_requested = bool(getattr(args, "decompose_claims", False))
     decontextualization_requested = precision_mode == "decontextualize"
+    # If the shared artifact was built with the decontextualization prompt, the
+    # claims it serves are already resolved and the second pass would rewrite
+    # an already-rewritten claim.
+    cache_path_check = getattr(args, "decomposition_cache", None)
+    if decontextualization_requested and cache_path_check:
+        try:
+            if load_decomposition_cache(cache_path_check).get("decontextualized"):
+                decontextualization_requested = False
+        except ValueError:
+            pass
     decomposition_metadata = None
     decontextualization_metadata = None
 
@@ -2439,7 +2584,7 @@ def _build_output_filename(
                 continue
             if key == "deduplicate_claims" and val == "none":
                 continue
-            if key in ("verification_strategy", "precision_verification_strategy", "recall_verification_strategy") and val == "full_text":
+            if key in ("verification_context", "precision_verification_context", "recall_verification_context") and val == "full_text":
                 continue
             if key == "window_size" and val == 100:
                 continue

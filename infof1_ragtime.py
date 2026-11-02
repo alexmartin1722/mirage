@@ -48,8 +48,8 @@ from mirage.dedup import deduplicate_claims_exact, deduplicate_claims_semantic, 
 from mirage.driver_common import (
     resolve_model_config, add_common_args, override_prompt, parse_args_with_config,
     extract_scores_and_verdicts, write_outputs, build_dedup_report_entry,
-    resolve_claim_context_modes, resolve_verification_strategies,
-    claim_context_output_flags, verification_strategy_output_flags,
+    resolve_claim_context_modes, resolve_verification_contexts,
+    claim_context_output_flags, verification_context_output_flags,
     verdict_output_flags,
     claim_verification_prompts, build_claim_contexts,
     flatten_claims_with_sentences, align_claim_sentences,
@@ -73,7 +73,7 @@ def _output_flags(args):
         "precision_only": bool(args.precision_only),
         "max_claims": args.max_claims,
         **claim_context_output_flags(args),
-        **verification_strategy_output_flags(args),
+        **verification_context_output_flags(args),
         **verdict_output_flags(args),
     }
     if args.eval_type == "collection":
@@ -123,8 +123,8 @@ class InfoF1(evaluate.Metric):
         precision_user_prompt=None,
         recall_system_prompt=None,
         recall_user_prompt=None,
-        precision_verification_strategy="full_text",
-        recall_verification_strategy="full_text",
+        precision_verification_context="full_text",
+        recall_verification_context="full_text",
         window_size=100,
         predicted_sentences=None,
         reference_sentences=None,
@@ -188,7 +188,7 @@ class InfoF1(evaluate.Metric):
 
             if eval_type == "reference":
                 precision_result = _score_with_strategy(
-                    strategy=precision_verification_strategy,
+                    strategy=precision_verification_context,
                     hypothesis_claims=topic_claims,
                     hypothesis_context=precision_context,
                     reference_context=references[index],
@@ -224,7 +224,7 @@ class InfoF1(evaluate.Metric):
                     scorer=model,
                     system_prompt=r_sys,
                     user_prompt=r_usr,
-                    verification_strategy=recall_verification_strategy,
+                    verification_context=recall_verification_context,
                     prediction_claims=(
                         recall_evidence_claims[index]
                         if recall_evidence_claims is not None else topic_claims
@@ -342,7 +342,7 @@ def parse_args():
 def evaluate_single(prediction_json, reference_json, document_lookup, infof1, args,
                     text_verifier, api_config, unli_config, dedup_scorer):
     precision_mode, recall_mode = resolve_claim_context_modes(args)
-    precision_strategy, recall_strategy = resolve_verification_strategies(args)
+    precision_strategy, recall_strategy = resolve_verification_contexts(args)
     precision_text_system, precision_text_user, _, _ = claim_verification_prompts(precision_mode)
     if recall_mode in ('none', 'decontextualize'):
         recall_text_system = RAGTIME_NUGGET_VERIFICATION_TEXT_NO_CONTEXT_SYSTEM_PROMPT
@@ -548,8 +548,8 @@ def evaluate_single(prediction_json, reference_json, document_lookup, infof1, ar
         precision_user_prompt=precision_text_user,
         recall_system_prompt=recall_text_system,
         recall_user_prompt=recall_text_user,
-        precision_verification_strategy=precision_strategy,
-        recall_verification_strategy=recall_strategy,
+        precision_verification_context=precision_strategy,
+        recall_verification_context=recall_strategy,
         window_size=args.window_size,
         predicted_sentences=predictions_inputs['predicted_sentences'],
         reference_sentences=predictions_inputs['reference_sentences'],

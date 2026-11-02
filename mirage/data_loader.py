@@ -107,8 +107,22 @@ class VideoStreamPreparer:
         ffmpeg_binary: str = "ffmpeg",
         ffprobe_binary: str = "ffprobe",
         timeout: int = 600,
+        prepare_fps: Optional[float] = None,
+        prepare_crf: int = 20,
     ) -> None:
         self.policy = validate_video_stream_policy(policy)
+        # Optional frame-rate reduction for the visual_only policy.  The judge
+        # samples a low fps server-side anyway, so uploading the full-rate
+        # stream sends ~10x more bytes than the model ever looks at.  When set,
+        # preparation re-encodes at this rate instead of losslessly remuxing.
+        if prepare_fps is not None:
+            if not isinstance(prepare_fps, (int, float)) or isinstance(prepare_fps, bool):
+                raise ValueError("prepare_fps must be a number")
+            if not (0 < float(prepare_fps) <= 240):
+                raise ValueError("prepare_fps must be in (0, 240]")
+            prepare_fps = float(prepare_fps)
+        self.prepare_fps = prepare_fps
+        self.prepare_crf = int(prepare_crf)
         if not isinstance(timeout, int) or isinstance(timeout, bool) or timeout <= 0:
             raise ValueError("video preparation timeout must be a positive integer")
         self.timeout = timeout
@@ -296,6 +310,12 @@ class VideoStreamPreparer:
             "ffprobe_version": tools["ffprobe_version"],
             "bitstream_filter": bitstream_filter,
         }
+        if self.prepare_fps is not None:
+            # A re-encoded artifact must never share a cache key with the
+            # lossless remux of the same source.
+            cache_material["prepare_fps"] = self.prepare_fps
+            cache_material["prepare_crf"] = self.prepare_crf
+            cache_material["prepare_encoder"] = "libx264"
         cache_key = hashlib.sha256(
             json.dumps(cache_material, sort_keys=True, separators=(",", ":")).encode()
         ).hexdigest()
@@ -350,14 +370,74 @@ class VideoStreamPreparer:
                     "-map_metadata", "-1",
                     "-map_chapters", "-1",
                     "-an", "-sn", "-dn",
-                    "-c:v", "copy",
-                    "-fflags", "+bitexact",
                 ]
-                if bitstream_filter:
-                    command.extend(["-bsf:v", bitstream_filter])
+                if self.prepare_fps is None:
+                    command.extend(["-c:v", "copy", "-fflags", "+bitexact"])
+                    if bitstream_filter:
+                        command.extend(["-bsf:v", bitstream_filter])
+                else:
+                    # Re-encoding regenerates every frame, so no source SEI
+                    # (and therefore no in-band caption payload) can survive;
+                    # the bitstream filter is unnecessary here.
+                    # A clip shorter than one sampling interval would decimate
+                    # to zero frames and produce an empty file, so keep its
+                    # first frame instead -- which is what the judge sees when
+                    # it samples a sub-interval video at this rate anyway.
+                    try:
+                        duration = float(input_probe.get("format", {}).get("duration"))
+                    except (TypeError, ValueError):
+                        duration = None
+                    if duration is not None and duration * self.prepare_fps < 1.0:
+                        command.extend(["-frames:v", "1"])
+                    else:
+                        command.extend(["-vf", f"fps={self.prepare_fps}"])
+                    command.extend([
+                        "-c:v", "libx264",
+                        "-preset", "veryfast",
+                        "-crf", str(self.prepare_crf),
+                        "-pix_fmt", "yuv420p",
+                    ])
                 command.extend(["-movflags", "+faststart", str(temp_output)])
                 try:
-                    self._run_checked(command, label="ffmpeg visual-only remux")
+                    try:
+                        self._run_checked(command, label="ffmpeg visual-only remux")
+                    except VideoPreparationError:
+                        # A few sources tag colour_space/primaries/transfer as
+                        # "reserved", which ffmpeg rejects when it builds the
+                        # decode->filter graph, so every re-encode of them
+                        # fails.  Copy the stream once while rewriting those
+                        # SPS VUI fields to "unspecified" (2) -- the honest
+                        # value, since the source never said -- then encode
+                        # from the retagged copy.  Only reached on failure, so
+                        # correctly tagged inputs are untouched.
+                        if self.prepare_fps is None or not bitstream_filter:
+                            raise
+                        retag = temp_output.with_suffix(".retag.mp4")
+                        meta = (
+                            "h264_metadata" if "h264" in bitstream_filter
+                            or str(video_stream.get("codec_name", "")).lower() == "h264"
+                            else "hevc_metadata"
+                        )
+                        self._run_checked(
+                            [
+                                tools["ffmpeg_path"], "-nostdin", "-v", "error", "-y",
+                                "-i", str(source), "-map", "0:v:0",
+                                "-an", "-sn", "-dn", "-c:v", "copy",
+                                "-bsf:v",
+                                f"{bitstream_filter},{meta}=colour_primaries=2:"
+                                "transfer_characteristics=2:matrix_coefficients=2",
+                                str(retag),
+                            ],
+                            label="ffmpeg colour-tag normalisation",
+                        )
+                        try:
+                            retag_command = list(command)
+                            retag_command[retag_command.index(str(source))] = str(retag)
+                            self._run_checked(
+                                retag_command, label="ffmpeg visual-only remux (retagged)"
+                            )
+                        finally:
+                            retag.unlink(missing_ok=True)
                     output_probe = self._probe(temp_output, tools["ffprobe_path"])
                     self._validate_visual_only_output(output_probe, temp_output)
                     final_stat = source.stat()
@@ -390,10 +470,25 @@ class VideoStreamPreparer:
                         "output_sha256": output_sha256,
                         "provenance_path": str(sidecar),
                         "video_stream_policy": "visual_only",
+                        "preparation_mode": (
+                            "lossless_remux" if self.prepare_fps is None
+                            else f"reencode_fps_{self.prepare_fps:g}_crf_{self.prepare_crf}"
+                        ),
                         "caption_removal_guarantee": (
-                            "all separate non-video streams are unmapped; all "
-                            "H.264/HEVC SEI NAL units are removed; ffprobe "
-                            "reports one video stream and no closed captions"
+                            (
+                                "all separate non-video streams are unmapped; all "
+                                "H.264/HEVC SEI NAL units are removed; ffprobe "
+                                "reports one video stream and no closed captions"
+                            )
+                            if self.prepare_fps is None else
+                            (
+                                "all separate non-video streams are unmapped; the "
+                                "video is fully re-encoded so no source SEI NAL "
+                                "unit survives; ffprobe reports one video stream "
+                                "and no closed captions. NOTE: this artifact is "
+                                "lossy and frame-decimated, not a lossless remux "
+                                "of the source"
+                            )
                         ),
                         "input_stream_types": [
                             stream.get("codec_type")

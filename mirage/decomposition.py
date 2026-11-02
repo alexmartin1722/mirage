@@ -22,7 +22,8 @@ _DECOMP_RETRY_BACKOFF = [10, 30, 60]
 DECOMPOSITION_RESPONSE_PARSER = "claim-json-v2-tolerant-unescaped-quotes"
 
 
-def _create_openai_client(openai_module, *, api_base: str, api_key: str):
+def _create_openai_client(openai_module, *, api_base: str, api_key: str,
+                          timeout: float = 60.0):
     """Create the decomposition client with bounded transport retries.
 
     Calibration can submit tens of thousands of decompositions. The OpenAI
@@ -36,7 +37,7 @@ def _create_openai_client(openai_module, *, api_base: str, api_key: str):
             base_url=api_base,
             api_key=api_key,
             max_retries=0,
-            timeout=60.0,
+            timeout=timeout,
         )
     except TypeError:
         # Compatibility with lightweight test doubles and older clients.
@@ -273,6 +274,8 @@ def decompose_claims_per_sentence(
     pre_decomposed_indices: Optional[Set[int]] = None,
     decontextualize: bool = False,
     prediction_text: str = "",
+    contexts: Optional[List[str]] = None,
+    request_timeout: float = 60.0,
     return_metadata: bool = False,
     prompt_text: Optional[str] = None,
     preserve_empty_output_as_identity: bool = False,
@@ -284,7 +287,10 @@ def decompose_claims_per_sentence(
     also skipped (they were pre-decomposed in the prediction file).
 
     When *decontextualize* is True, the decomposition prompt also resolves
-    coreferences using *prediction_text* as context. Returns a tuple
+    coreferences using *prediction_text* as context. *contexts* overrides it
+    per sentence, so one call may span sentences drawn from different reports;
+    without it every sentence in the call shares *prediction_text*, which is
+    only correct when the call covers a single report. Returns a tuple
     ``(claims_for_scoring, decontext_data)`` where *claims_for_scoring* is
     ``List[List[str]]`` of decontextualized claims and *decontext_data* is
     ``List[List[dict]]`` with both ``claim`` and ``decontextualized_claim``
@@ -312,7 +318,7 @@ def decompose_claims_per_sentence(
     import openai
 
     client = _create_openai_client(
-        openai, api_base=api_base, api_key="dummy"
+        openai, api_base=api_base, api_key="dummy", timeout=request_timeout
     )
     user = os.environ.get("EVAL_API_USER") or os.environ.get("USER") or getpass.getuser()
 
@@ -372,7 +378,8 @@ def decompose_claims_per_sentence(
             pool.submit(_decompose_one, claim, client, api_model,
                         temperature, max_tokens, user,
                         decontextualize=decontextualize,
-                        context=prediction_text,
+                        context=(contexts[si] if contexts is not None
+                                 else prediction_text),
                         return_metadata=return_metadata,
                         prompt_text=prompt_text,
                         preserve_empty_output_as_identity=(

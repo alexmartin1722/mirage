@@ -376,7 +376,7 @@ def score_grouped_info_recall(
     system_prompt: str,
     user_prompt: str,
     *,
-    verification_strategy: str = "full_text",
+    verification_context: str = "full_text",
     prediction_claims: Optional[List[str]] = None,
     prediction_sentences: Optional[List[str]] = None,
     claim_context: ClaimContext = "",
@@ -418,7 +418,7 @@ def score_grouped_info_recall(
                 continue
 
             _, judgments = _score_with_strategy(
-                strategy=verification_strategy,
+                strategy=verification_context,
                 hypothesis_claims=scoring_claims,
                 hypothesis_context=_context_for_variant(claim_context, flat_index),
                 reference_context=prediction_context,

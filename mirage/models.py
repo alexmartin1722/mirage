@@ -9,6 +9,13 @@ import threading
 import time
 from urllib.parse import urlsplit, urlunsplit
 
+try:  # concrete types make the connection check exact, not string-matched
+    from openai import APIConnectionError as _OpenAIAPIConnectionError
+    from openai import APITimeoutError as _OpenAIAPITimeoutError
+    _API_CONNECTION_ERRORS = (_OpenAIAPIConnectionError, _OpenAIAPITimeoutError)
+except Exception:  # openai absent or older layout; string matching still applies
+    _API_CONNECTION_ERRORS = ()
+
 from mirage.prompts import (
     CLAIM_VERIFICATION_TEXT_SYSTEM_PROMPT,
     CLAIM_VERIFICATION_VIDEOS_SYSTEM_PROMPT
@@ -60,6 +67,8 @@ class _VideoStreamPolicyMixin:
         video_ffmpeg_binary: str = "ffmpeg",
         video_ffprobe_binary: str = "ffprobe",
         video_preparation_timeout: int = 600,
+        video_prepare_fps: Optional[float] = None,
+        video_prepare_crf: int = 20,
     ) -> None:
         self.video_stream_policy = video_stream_policy
         self._video_stream_preparer = VideoStreamPreparer(
@@ -68,6 +77,8 @@ class _VideoStreamPolicyMixin:
             ffmpeg_binary=video_ffmpeg_binary,
             ffprobe_binary=video_ffprobe_binary,
             timeout=video_preparation_timeout,
+            prepare_fps=video_prepare_fps,
+            prepare_crf=video_prepare_crf,
         )
 
     def _prepare_video_context(self, context_path: str) -> str:
@@ -709,6 +720,8 @@ class Text2VideoVLLMScorer(_VideoStreamPolicyMixin):
         video_ffmpeg_binary: str = "ffmpeg",
         video_ffprobe_binary: str = "ffprobe",
         video_preparation_timeout: int = 600,
+        video_prepare_fps: Optional[float] = None,
+        video_prepare_crf: int = 20,
     ):
         self.model_name = model_name
         self.max_videos = max_videos
@@ -730,6 +743,8 @@ class Text2VideoVLLMScorer(_VideoStreamPolicyMixin):
             video_ffmpeg_binary=video_ffmpeg_binary,
             video_ffprobe_binary=video_ffprobe_binary,
             video_preparation_timeout=video_preparation_timeout,
+            video_prepare_fps=video_prepare_fps,
+            video_prepare_crf=video_prepare_crf,
         )
         self._binary_token_ids: Optional[Dict[str, int]] = None
         self.visible_devices = torch.cuda.device_count()
@@ -1091,6 +1106,8 @@ class Qwen3_5_Scorer(_VideoStreamPolicyMixin):
         video_ffmpeg_binary: str = "ffmpeg",
         video_ffprobe_binary: str = "ffprobe",
         video_preparation_timeout: int = 600,
+        video_prepare_fps: Optional[float] = None,
+        video_prepare_crf: int = 20,
     ):
         self.model_name = model_name
         self.enable_thinking = enable_thinking
@@ -1111,6 +1128,8 @@ class Qwen3_5_Scorer(_VideoStreamPolicyMixin):
             video_ffmpeg_binary=video_ffmpeg_binary,
             video_ffprobe_binary=video_ffprobe_binary,
             video_preparation_timeout=video_preparation_timeout,
+            video_prepare_fps=video_prepare_fps,
+            video_prepare_crf=video_prepare_crf,
         )
         self._binary_token_ids: Optional[Dict[str, int]] = None
         self.visible_devices = torch.cuda.device_count()
@@ -1392,6 +1411,9 @@ class APIScorer(_VideoStreamPolicyMixin):
         video_ffmpeg_binary: str = "ffmpeg",
         video_ffprobe_binary: str = "ffprobe",
         video_preparation_timeout: int = 600,
+        video_prepare_fps: Optional[float] = None,
+        video_prepare_crf: int = 20,
+        api_timeout: Optional[float] = None,
         **kwargs,
     ):
         try:
@@ -1401,7 +1423,13 @@ class APIScorer(_VideoStreamPolicyMixin):
             sys.exit(1)
 
         self.model_name = "API"
-        self._client = openai.OpenAI(base_url=api_base, api_key=api_key)
+        # A long video prefill can outlast the SDK's 600s default and surface as
+        # APITimeoutError hours into a collection run. None keeps the default,
+        # so only runs that ask for a longer budget change behavior.
+        client_kwargs = {"base_url": api_base, "api_key": api_key}
+        if api_timeout is not None:
+            client_kwargs["timeout"] = api_timeout
+        self._client = openai.OpenAI(**client_kwargs)
         self.verdict_method = _validate_verdict_options(
             verdict_method, verdict_max_retries
         )
@@ -1415,6 +1443,23 @@ class APIScorer(_VideoStreamPolicyMixin):
         self._api_base = api_base.rstrip("/")
         self._api_key = api_key
         self._api_model = api_model
+        # Endpoint failover. A collection cell is one long serial stream bound
+        # to a single endpoint; if that endpoint dies the driver raises and the
+        # worker discards hours of work. MIRAGE_API_BASE_POOL names a file
+        # listing live endpoints (kept current by the fleet manager), so a
+        # connection failure can move to a healthy peer instead of failing.
+        # Explicit env var wins; otherwise fall back to the repo's standard
+        # endpoint list if it exists, so a driver launched by an already
+        # running worker gains failover without needing the worker restarted.
+        self._api_base_pool_path = os.environ.get("MIRAGE_API_BASE_POOL")
+        if not self._api_base_pool_path:
+            default_pool = os.path.join(
+                ".scripts_internal", "runtime", "multivent_endpoints", "qwen.txt")
+            if os.path.isfile(default_pool):
+                self._api_base_pool_path = default_pool
+        self._api_client_kwargs = dict(client_kwargs)
+        self._failed_endpoints = set()
+        self._failover_count = 0
         self._temperature = temperature
         self._max_tokens = max_tokens
         self._enable_thinking = enable_thinking
@@ -1428,6 +1473,8 @@ class APIScorer(_VideoStreamPolicyMixin):
             video_ffmpeg_binary=video_ffmpeg_binary,
             video_ffprobe_binary=video_ffprobe_binary,
             video_preparation_timeout=video_preparation_timeout,
+            video_prepare_fps=video_prepare_fps,
+            video_prepare_crf=video_prepare_crf,
         )
         self._audio_warned = False
         self._user = os.environ.get("EVAL_API_USER") or os.environ.get("USER") or getpass.getuser()
@@ -1834,6 +1881,53 @@ class APIScorer(_VideoStreamPolicyMixin):
                 f"exact lowercase labels in the top 20 candidates: {exc}"
             ) from exc
 
+    def _endpoint_pool(self):
+        """Live endpoints from the pool file, current one and known-bad excluded."""
+        if not self._api_base_pool_path:
+            return []
+        try:
+            with open(self._api_base_pool_path) as fh:
+                candidates = [l.strip().rstrip("/") for l in fh if l.strip()]
+        except OSError:
+            return []
+        return [c for c in candidates
+                if c != self._api_base and c not in self._failed_endpoints]
+
+    def _failover(self):
+        """Repoint this scorer at a healthy peer. True if it moved."""
+        import urllib.request
+        pool = self._endpoint_pool()
+        if not pool:
+            # Nothing else known. Clear the blocklist so an endpoint that has
+            # since recovered can be tried again rather than failing outright.
+            self._failed_endpoints.clear()
+            pool = self._endpoint_pool()
+            if not pool:
+                return False
+        self._failed_endpoints.add(self._api_base)
+        for cand in pool:
+            try:
+                with urllib.request.urlopen(
+                        cand.rsplit("/v1", 1)[0] + "/health", timeout=10) as r:
+                    if r.status != 200:
+                        continue
+            except Exception:
+                continue
+            try:
+                import openai
+                kwargs = dict(self._api_client_kwargs)
+                kwargs["base_url"] = cand
+                self._client = openai.OpenAI(**kwargs)
+            except Exception:
+                continue
+            previous = self._api_base
+            self._api_base = cand
+            self._failover_count += 1
+            logger.warning("endpoint failover %d: %s -> %s",
+                           self._failover_count, previous, cand)
+            return True
+        return False
+
     def _call_with_retry(self, fn, max_retries=5, base_delay=30):
         for attempt in range(max_retries + 1):
             try:
@@ -1842,11 +1936,28 @@ class APIScorer(_VideoStreamPolicyMixin):
                 err = str(e)
                 is_rate_limit = "429" in err
                 is_content_filter = "data_inspection" in err
-                retryable = is_rate_limit or is_content_filter
+                # Connection/timeout failures usually mean the endpoint died,
+                # not that the request is bad. Retrying the same dead address
+                # cannot succeed, so move to a healthy peer first.
+                is_connection = isinstance(e, _API_CONNECTION_ERRORS) or any(
+                    t in err for t in ("Connection error", "Connection reset",
+                                       "Remote end closed", "Max retries exceeded"))
+                retryable = is_rate_limit or is_content_filter or is_connection
                 if not retryable:
                     raise
+                if is_connection and self._failover():
+                    # New endpoint: retry immediately, and do not let endpoint
+                    # churn consume the budget meant for genuine rate limits.
+                    continue
                 if attempt == max_retries:
                     raise
+                if is_connection:
+                    delay = min(60 * (2 ** attempt), 600)
+                    logger.warning("Connection error (attempt %d/%d), no healthy "
+                                   "peer; retrying %s in %ds: %s",
+                                   attempt + 1, max_retries, self._api_base, delay, e)
+                    time.sleep(delay)
+                    continue
                 delay = (5 * (2 ** attempt)) if is_content_filter else (base_delay * (2 ** attempt))
                 label = "Content filter" if is_content_filter else "Rate limited"
                 logger.warning("%s (attempt %d/%d), retrying in %ds: %s",
@@ -2049,6 +2160,8 @@ class CLUEAPIScorer(_VideoStreamPolicyMixin):
         video_ffmpeg_binary: str = "ffmpeg",
         video_ffprobe_binary: str = "ffprobe",
         video_preparation_timeout: int = 600,
+        video_prepare_fps: Optional[float] = None,
+        video_prepare_crf: int = 20,
     ):
         import requests as _requests
         self.model_name = "CLUE"
@@ -2069,6 +2182,8 @@ class CLUEAPIScorer(_VideoStreamPolicyMixin):
             video_ffmpeg_binary=video_ffmpeg_binary,
             video_ffprobe_binary=video_ffprobe_binary,
             video_preparation_timeout=video_preparation_timeout,
+            video_prepare_fps=video_prepare_fps,
+            video_prepare_crf=video_prepare_crf,
         )
         self._session = _requests.Session()
         self._user = os.environ.get("EVAL_API_USER") or os.environ.get("USER") or getpass.getuser()
@@ -2200,6 +2315,8 @@ def create_scorer(
             "video_ffmpeg_binary",
             "video_ffprobe_binary",
             "video_preparation_timeout",
+            "video_prepare_fps",
+            "video_prepare_crf",
         )
         if key in api_cfg
     }

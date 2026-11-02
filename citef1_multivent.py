@@ -12,6 +12,7 @@ instead of disappearing from the prediction or reference mappings.
 
 import os
 import json
+import random
 import argparse
 from typing import Callable, Dict, List
 import logging
@@ -21,12 +22,14 @@ import evaluate
 
 from mirage.metrics.citef1 import f1_score
 from mirage.dedup import create_text_scorer
-from microvent import (
+from multivent import (
     load_reference, resolve_chunk_paths,
-    load_query_to_topic, parse_prediction_entry,
+    load_query_to_topic, load_query_to_persona, resolve_reference_key,
+    parse_prediction_entry,
 )
 from mirage.driver_common import (
     resolve_model_config, add_common_args, add_modality_args,
+    apply_query_shard,
     parse_args_with_config, COLLECTION_MODALITIES,
     extract_scores_and_verdicts, write_outputs,
     filter_claims_to_chunks_by_modality, validate_scorer_modality,
@@ -178,6 +181,8 @@ def build_prediction_mappings(
     decomp_concurrency: int = 32,
     decomp_max_tokens: int = 1024,
     decomp_temperature: float = 0.0,
+    decomposition_cache: str = None,
+    allow_uncached_decompositions: bool = False,
     decontextualize_claims: bool = False,
     dump_decompositions: bool = False,
 ):
@@ -186,6 +191,9 @@ def build_prediction_mappings(
     dedup_report: Dict[str, dict] = {}
     decomp_report = new_decomposition_report() if dump_decompositions else None
 
+    # The cache fields must ride along: without them this driver decomposes
+    # live and CiteF1 would score different claims than InfoF1, which is the
+    # exact confound the frozen artifact exists to remove.
     decomp_args = argparse.Namespace(
         decompose_claims=decompose_claims,
         api_base=decomp_api_base,
@@ -193,6 +201,8 @@ def build_prediction_mappings(
         decomp_concurrency=decomp_concurrency,
         decomp_max_tokens=decomp_max_tokens,
         temperature=decomp_temperature,
+        decomposition_cache=decomposition_cache,
+        allow_uncached_decompositions=allow_uncached_decompositions,
     )
 
     for query_id in prediction_json:
@@ -313,7 +323,11 @@ def load_recall_cache(verdict_paths):
 
 def _run_scoring(args, prediction_json, reference, query_to_topic,
                   collection_modality=None, modality_config=None,
-                  recall_cache=None):
+                  recall_cache=None, query_to_persona=None):
+    # Persona-granularity references are keyed by persona_id; derive the map
+    # here so callers that predate it keep working.
+    if query_to_persona is None:
+        query_to_persona = load_query_to_persona(args.queries)
     effective_args = args
     if collection_modality is not None:
         import copy
@@ -341,6 +355,10 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         decomp_concurrency=effective_args.decomp_concurrency,
         decomp_max_tokens=effective_args.decomp_max_tokens,
         decomp_temperature=effective_args.temperature,
+        decomposition_cache=getattr(effective_args, "decomposition_cache", None),
+        allow_uncached_decompositions=getattr(
+            effective_args, "allow_uncached_decompositions", False
+        ),
         decontextualize_claims=precision_mode == "decontextualize",
         dump_decompositions=getattr(effective_args, "dump_decompositions", False),
     )
@@ -368,8 +386,9 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
         if topic_id is None:
             logger.warning("query %s not in queries.jsonl; skipping.", query_id)
             continue
-        ref_key = topic_id if topic_id in reference else query_id
-        if ref_key not in reference:
+        ref_key = resolve_reference_key(
+            reference, query_id, topic_id, query_to_persona.get(query_id))
+        if ref_key is None:
             logger.warning("topic %s (query %s) not in reference; skipping.", topic_id, query_id)
             continue
         prediction, _, _, _, _ = parse_prediction_entry(prediction_json[query_id])
@@ -394,6 +413,16 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
                     if claim not in topic_v2c[vid]:
                         topic_v2c[vid].append(claim)
 
+        cap = getattr(effective_args, "max_precision_claims", None)
+        if cap is not None:
+            pred_c2v = pred_claims_to_videos[query_id]
+            if len(pred_c2v) > cap:
+                order = random.Random(
+                    f"mirage-precision-sample:{query_id}").sample(range(len(pred_c2v)), cap)
+                order.sort()
+                pred_claims_to_videos[query_id] = [pred_c2v[i] for i in order]
+            # The reference side is left whole: only cited-claim precision is sampled.
+
         if effective_args.max_claims is not None:
             pred_c2v = pred_claims_to_videos[query_id]
             pred_claims_to_videos[query_id] = pred_c2v[:effective_args.max_claims]
@@ -411,7 +440,7 @@ def _run_scoring(args, prediction_json, reference, query_to_topic,
             claim: list(reference[ref_key]["claims_to_modalities"].get(claim, []))
             for claim in topic_c2v
         }
-        if recall_mode == "decontextualize":
+        if recall_mode == "decontextualize" and getattr(effective_args, "decontextualize_reference", True):
             # Recall uses transformed reference claims, while precision keeps
             # the original source->claim evidence proxy. Direction-specific
             # context settings must not change the opposite direction's input.
@@ -527,6 +556,7 @@ def main():
 
     with open(args.prediction) as f:
         prediction_json = json.load(f)
+    prediction_json = apply_query_shard(prediction_json, getattr(args, "query_shard", None))
     reference = load_reference(args.reference)
     query_to_topic = load_query_to_topic(args.queries)
 
@@ -582,6 +612,7 @@ def main():
                 "deduplicate_claims": args.deduplicate_claims,
                 "citation_evidence_mode": args.citation_evidence_mode,
                 "max_claims": getattr(args, "max_claims", None),
+                "max_precision_claims": getattr(args, "max_precision_claims", None),
                 **claim_context_output_flags(args),
                 **verdict_output_flags(args),
                 **video_policy_output_flags(args),
@@ -606,6 +637,7 @@ def main():
                 "deduplicate_claims": args.deduplicate_claims,
                 "citation_evidence_mode": args.citation_evidence_mode,
                 "max_claims": getattr(args, "max_claims", None),
+                "max_precision_claims": getattr(args, "max_precision_claims", None),
                 **claim_context_output_flags(args),
                 **verdict_output_flags(args),
                 **video_policy_output_flags(args),
