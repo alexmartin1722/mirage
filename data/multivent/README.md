@@ -39,11 +39,15 @@ resolve all three, so every `reference-claims-*.json` works as-is with no
 preprocessing. Several queries share a persona, so persona claim sets are
 matched many-to-one by design.
 
-## System predictions are not in this repository
+## System predictions
 
-This is an evaluation library. It ships what you need to *run* an evaluation;
-you bring the predictions you want scored. `predictions/example_prediction.json`
-shows the expected format -- a mapping from query id to a list of sentences:
+The MultiVENT-Raw system runs are distributed with this repository, with the
+permission of the systems' authors. Each `*/predictions/` directory holds one
+JSON file per system for that retrieval setting; `releases/multivent-raw.tar.gz`
+packages them alongside the MiRAGE scores computed from them.
+
+You can equally bring your own predictions.
+`predictions/example_prediction.json` shows the expected format -- a mapping from query id to a list of sentences:
 
 ```json
 {

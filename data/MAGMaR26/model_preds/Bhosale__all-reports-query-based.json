@@ -1,0 +1,594 @@
+{
+  "10": {
+    "prediction": "The 2025 Alaska Typhoon caused catastrophic damage to coastal housing in Kipnuk, Alaska, characterized by widespread flooding that destroyed or displaced numerous homes from their foundations, with water levels reaching near or above ground level. Damaged structures were primarily single-story residential buildings constructed from wood or lightweight materials, located in densely packed coastal communities where proximity to the water's edge increased vulnerability to severe flooding. The extent of structural failure, including homes floating away and entire neighborhoods being washed away, suggests that existing housing designs and reinforcements were inadequate to withstand the specific impact of the 2025 Alaska Typhoon. Findings from the Kipnuk disaster highlight critical vulnerabilities in coastal housing construction and siting that are directly relevant to building code reform recommendations for Pacific Northwest cities in Alaska and further south.",
+    "sentences": [
+      "The 2025 Alaska Typhoon caused catastrophic damage to coastal housing in Kipnuk, Alaska, characterized by widespread flooding that destroyed or displaced numerous homes from their foundations, with water levels reaching near or above ground level.",
+      "Damaged structures were primarily single-story residential buildings constructed from wood or lightweight materials, located in densely packed coastal communities where proximity to the water's edge increased vulnerability to severe flooding.",
+      "The extent of structural failure, including homes floating away and entire neighborhoods being washed away, suggests that existing housing designs and reinforcements were inadequate to withstand the specific impact of the 2025 Alaska Typhoon.",
+      "Findings from the Kipnuk disaster highlight critical vulnerabilities in coastal housing construction and siting that are directly relevant to building code reform recommendations for Pacific Northwest cities in Alaska and further south."
+    ],
+    "claims": [
+      [
+        "The 2025 Alaska Typhoon caused catastrophic damage to coastal housing in Kipnuk, Alaska, characterized by widespread flooding that destroyed or displaced numerous homes from their foundations, with water levels reaching near or above ground level."
+      ],
+      [
+        "Damaged structures were primarily single-story residential buildings constructed from wood or lightweight materials, located in densely packed coastal communities where proximity to the water's edge increased vulnerability to severe flooding."
+      ],
+      [
+        "The extent of structural failure, including homes floating away and entire neighborhoods being washed away, suggests that existing housing designs and reinforcements were inadequate to withstand the specific impact of the 2025 Alaska Typhoon."
+      ],
+      [
+        "Findings from the Kipnuk disaster highlight critical vulnerabilities in coastal housing construction and siting that are directly relevant to building code reform recommendations for Pacific Northwest cities in Alaska and further south."
+      ]
+    ],
+    "citations": [
+      [
+        "1980080604356947968"
+      ],
+      [
+        "1978399545470976001"
+      ],
+      [
+        "1980080604356947968"
+      ],
+      [
+        "1978677371713523712"
+      ]
+    ]
+  },
+  "11": {
+    "prediction": "Typhoon Halong struck Western and Southwest Alaska on October 12, 2025, causing catastrophic flooding that destroyed homes, displaced hundreds of residents, and resulted in at least one fatality with several people still missing. The typhoon triggered a large-scale emergency response involving over 1,500 evacuations, rescue operations utilizing helicopters and boats, and the deployment of government aid including the Alaska National Guard. Residents are facing severe secondary impacts including freezing temperatures, lack of essential supplies like water and food, and the destruction of critical infrastructure across the disaster zone.",
+    "sentences": [
+      "Typhoon Halong struck Western and Southwest Alaska on October 12, 2025, causing catastrophic flooding that destroyed homes, displaced hundreds of residents, and resulted in at least one fatality with several people still missing.",
+      "The typhoon triggered a large-scale emergency response involving over 1,500 evacuations, rescue operations utilizing helicopters and boats, and the deployment of government aid including the Alaska National Guard.",
+      "Residents are facing severe secondary impacts including freezing temperatures, lack of essential supplies like water and food, and the destruction of critical infrastructure across the disaster zone."
+    ],
+    "claims": [
+      [
+        "Typhoon Halong struck Western and Southwest Alaska on October 12, 2025, causing catastrophic flooding that destroyed homes, displaced hundreds of residents, and resulted in at least one fatality with several people still missing."
+      ],
+      [
+        "The typhoon triggered a large-scale emergency response involving over 1,500 evacuations, rescue operations utilizing helicopters and boats, and the deployment of government aid including the Alaska National Guard."
+      ],
+      [
+        "Residents are facing severe secondary impacts including freezing temperatures, lack of essential supplies like water and food, and the destruction of critical infrastructure across the disaster zone."
+      ]
+    ],
+    "citations": [
+      [
+        "1978399545470976001"
+      ],
+      [
+        "1978434586175807488"
+      ],
+      [
+        "1980080604356947968"
+      ]
+    ]
+  },
+  "1": {
+    "prediction": "The 2025 Canadian Federal Election resulted in a total of 343 seats in the House of Commons, with the Liberal Party winning a majority government by securing 152 seats. In the 2025 election, the Conservative Party won 120 seats, the Bloc Qu\u00e9b\u00e9cois won 33 seats, and the New Democratic Party (NDP) won 24 seats. There is a significant discrepancy in reported seat counts for major parties between different sources, with one source reporting 124 Liberal seats and 88 Conservative seats, while another reports 152 Liberal seats and 120 Conservative seats. In the Windsor West riding, the Conservative candidate Harb Gill received the highest vote share at 39.1% (21,270 votes), followed by the Liberal candidate Richard Pollock at 30.8% (16,741 votes) and the NDP candidate Brian Masse at 27.8% (15,112 votes). In the South Surrey-White Rock riding, the Liberal candidate Ernie Klassen won with 50.4% of the vote (32,423 votes), defeating the Conservative candidate Kerry-Lynne Findlay who received 45.8% of the vote (29,498 votes).",
+    "sentences": [
+      "The 2025 Canadian Federal Election resulted in a total of 343 seats in the House of Commons, with the Liberal Party winning a majority government by securing 152 seats.",
+      "In the 2025 election, the Conservative Party won 120 seats, the Bloc Qu\u00e9b\u00e9cois won 33 seats, and the New Democratic Party (NDP) won 24 seats.",
+      "There is a significant discrepancy in reported seat counts for major parties between different sources, with one source reporting 124 Liberal seats and 88 Conservative seats, while another reports 152 Liberal seats and 120 Conservative seats.",
+      "In the Windsor West riding, the Conservative candidate Harb Gill received the highest vote share at 39.1% (21,270 votes), followed by the Liberal candidate Richard Pollock at 30.8% (16,741 votes) and the NDP candidate Brian Masse at 27.8% (15,112 votes).",
+      "In the South Surrey-White Rock riding, the Liberal candidate Ernie Klassen won with 50.4% of the vote (32,423 votes), defeating the Conservative candidate Kerry-Lynne Findlay who received 45.8% of the vote (29,498 votes)."
+    ],
+    "claims": [
+      [
+        "The 2025 Canadian Federal Election resulted in a total of 343 seats in the House of Commons, with the Liberal Party winning a majority government by securing 152 seats."
+      ],
+      [
+        "In the 2025 election, the Conservative Party won 120 seats, the Bloc Qu\u00e9b\u00e9cois won 33 seats, and the New Democratic Party (NDP) won 24 seats."
+      ],
+      [
+        "There is a significant discrepancy in reported seat counts for major parties between different sources, with one source reporting 124 Liberal seats and 88 Conservative seats, while another reports 152 Liberal seats and 120 Conservative seats."
+      ],
+      [
+        "In the Windsor West riding, the Conservative candidate Harb Gill received the highest vote share at 39.1% (21,270 votes), followed by the Liberal candidate Richard Pollock at 30.8% (16,741 votes) and the NDP candidate Brian Masse at 27.8% (15,112 votes)."
+      ],
+      [
+        "In the South Surrey-White Rock riding, the Liberal candidate Ernie Klassen won with 50.4% of the vote (32,423 votes), defeating the Conservative candidate Kerry-Lynne Findlay who received 45.8% of the vote (29,498 votes)."
+      ]
+    ],
+    "citations": [
+      [
+        "r2P6c5tzvM8"
+      ],
+      [
+        "r2P6c5tzvM8"
+      ],
+      [
+        "zaFtBz84Kyk"
+      ],
+      [
+        "hol6y3QwX2Y"
+      ],
+      [
+        "hol6y3QwX2Y"
+      ]
+    ]
+  },
+  "2": {
+    "prediction": "The 2025 Canadian Federal Election resulted in a Liberal majority government, with the Conservative Party finishing second and the NDP suffering a catastrophic collapse to only three seats. The Liberal Party's path to a majority was driven by significant regional gains in British Columbia and Ontario, where they secured seats from the NDP. The sharp decline in NDP support was characterized by a loss of seats in Ontario and a complete failure to win any seats in British Columbia, where the Liberals dominated.",
+    "sentences": [
+      "The 2025 Canadian Federal Election resulted in a Liberal majority government, with the Conservative Party finishing second and the NDP suffering a catastrophic collapse to only three seats.",
+      "The Liberal Party's path to a majority was driven by significant regional gains in British Columbia and Ontario, where they secured seats from the NDP.",
+      "The sharp decline in NDP support was characterized by a loss of seats in Ontario and a complete failure to win any seats in British Columbia, where the Liberals dominated."
+    ],
+    "claims": [
+      [
+        "The 2025 Canadian Federal Election resulted in a Liberal majority government, with the Conservative Party finishing second and the NDP suffering a catastrophic collapse to only three seats."
+      ],
+      [
+        "The Liberal Party's path to a majority was driven by significant regional gains in British Columbia and Ontario, where they secured seats from the NDP."
+      ],
+      [
+        "The sharp decline in NDP support was characterized by a loss of seats in Ontario and a complete failure to win any seats in British Columbia, where the Liberals dominated."
+      ]
+    ],
+    "citations": [
+      [
+        "zaFtBz84Kyk"
+      ],
+      [
+        "zaFtBz84Kyk"
+      ],
+      [
+        "zaFtBz84Kyk"
+      ]
+    ]
+  },
+  "4": {
+    "prediction": "A powerful 7.7 magnitude earthquake struck Myanmar on March 28th, 2025, with its epicenter near Mandalay along the Sagaing Fault at a shallow depth of 10 kilometers. The earthquake caused catastrophic structural damage and building collapses in Myanmar, particularly in Mandalay and Southern Shan state, resulting in a confirmed death toll of 1,600 with estimates potentially exceeding 10,000. The seismic event triggered widespread devastation extending beyond Myanmar's borders, causing building collapses in Bangkok, Thailand, and damaging structures in China. In response to the disaster, Myanmar has declared a state of emergency and appealed for international aid, prompting organizations like Oxfam to deploy emergency response teams for assessment and relief efforts.",
+    "sentences": [
+      "A powerful 7.7 magnitude earthquake struck Myanmar on March 28th, 2025, with its epicenter near Mandalay along the Sagaing Fault at a shallow depth of 10 kilometers.",
+      "The earthquake caused catastrophic structural damage and building collapses in Myanmar, particularly in Mandalay and Southern Shan state, resulting in a confirmed death toll of 1,600 with estimates potentially exceeding 10,000.",
+      "The seismic event triggered widespread devastation extending beyond Myanmar's borders, causing building collapses in Bangkok, Thailand, and damaging structures in China.",
+      "In response to the disaster, Myanmar has declared a state of emergency and appealed for international aid, prompting organizations like Oxfam to deploy emergency response teams for assessment and relief efforts."
+    ],
+    "claims": [
+      [
+        "A powerful 7.7 magnitude earthquake struck Myanmar on March 28th, 2025, with its epicenter near Mandalay along the Sagaing Fault at a shallow depth of 10 kilometers."
+      ],
+      [
+        "The earthquake caused catastrophic structural damage and building collapses in Myanmar, particularly in Mandalay and Southern Shan state, resulting in a confirmed death toll of 1,600 with estimates potentially exceeding 10,000."
+      ],
+      [
+        "The seismic event triggered widespread devastation extending beyond Myanmar's borders, causing building collapses in Bangkok, Thailand, and damaging structures in China."
+      ],
+      [
+        "In response to the disaster, Myanmar has declared a state of emergency and appealed for international aid, prompting organizations like Oxfam to deploy emergency response teams for assessment and relief efforts."
+      ]
+    ],
+    "citations": [
+      [
+        "kl5LSwjo4Xk"
+      ],
+      [
+        "kl5LSwjo4Xk"
+      ],
+      [
+        "PfY32lSdXkM"
+      ],
+      [
+        "oq4kD3XjqUk"
+      ]
+    ]
+  },
+  "5": {
+    "prediction": "Blue Ghost Mission 1 was a collaborative effort between Firefly Aerospace, which developed the spacecraft, and NASA, which provided launch services, marking a transition from government-led programs to commercially provided services in lunar exploration. The spacecraft's journey from Earth to the Moon involved a complex sequence of engine burns and coast phases, culminating in a powered descent initiation where engines reduced orbital velocity using terminal and landing guidance systems to stabilize for touchdown. Upon landing, the spacecraft utilized shock-absorbing legs to stabilize and contact sensors to signal engine shutdown, followed by the deployment of solar panels and antennas to commence 14 days of surface operations.",
+    "sentences": [
+      "Blue Ghost Mission 1 was a collaborative effort between Firefly Aerospace, which developed the spacecraft, and NASA, which provided launch services, marking a transition from government-led programs to commercially provided services in lunar exploration.",
+      "The spacecraft's journey from Earth to the Moon involved a complex sequence of engine burns and coast phases, culminating in a powered descent initiation where engines reduced orbital velocity using terminal and landing guidance systems to stabilize for touchdown.",
+      "Upon landing, the spacecraft utilized shock-absorbing legs to stabilize and contact sensors to signal engine shutdown, followed by the deployment of solar panels and antennas to commence 14 days of surface operations."
+    ],
+    "claims": [
+      [
+        "Blue Ghost Mission 1 was a collaborative effort between Firefly Aerospace, which developed the spacecraft, and NASA, which provided launch services, marking a transition from government-led programs to commercially provided services in lunar exploration."
+      ],
+      [
+        "The spacecraft's journey from Earth to the Moon involved a complex sequence of engine burns and coast phases, culminating in a powered descent initiation where engines reduced orbital velocity using terminal and landing guidance systems to stabilize for touchdown."
+      ],
+      [
+        "Upon landing, the spacecraft utilized shock-absorbing legs to stabilize and contact sensors to signal engine shutdown, followed by the deployment of solar panels and antennas to commence 14 days of surface operations."
+      ]
+    ],
+    "citations": [
+      [
+        "1fjrDbFYWW0"
+      ],
+      [
+        "1fjrDbFYWW0"
+      ],
+      [
+        "Olaad05LWvc"
+      ]
+    ]
+  },
+  "6": {
+    "prediction": "Blue Ghost Mission 1 successfully executed a complex sequence of orbital maneuvers, including a braking burn to enter lunar orbit and a powered descent that reduced velocity from approximately 1,700 to 40 meters per second, culminating in a safe touchdown near Mare Crisium. The mission demonstrated advanced autonomous capabilities by utilizing terminal guidance to automatically select a hazard-free landing site within a heavily cratered terrain near Mare Crisium. Blue Ghost M1 delivered a diverse suite of nine NASA scientific payloads (LEXI, LuGRE, NGLR, LISTER, RAC, LMS, EDS, LPV, and SCALPSS) to the lunar surface to investigate lunar geology, the Moon's interior, and the interaction between the lunar environment and Earth's magnetosphere. The mission is designed for a 14-day surface operations phase, powered by solar panels, to conduct scientific data collection following its successful landing as part of NASA's Commercial Lunar Payload Services program.",
+    "sentences": [
+      "Blue Ghost Mission 1 successfully executed a complex sequence of orbital maneuvers, including a braking burn to enter lunar orbit and a powered descent that reduced velocity from approximately 1,700 to 40 meters per second, culminating in a safe touchdown near Mare Crisium.",
+      "The mission demonstrated advanced autonomous capabilities by utilizing terminal guidance to automatically select a hazard-free landing site within a heavily cratered terrain near Mare Crisium.",
+      "Blue Ghost M1 delivered a diverse suite of nine NASA scientific payloads (LEXI, LuGRE, NGLR, LISTER, RAC, LMS, EDS, LPV, and SCALPSS) to the lunar surface to investigate lunar geology, the Moon's interior, and the interaction between the lunar environment and Earth's magnetosphere.",
+      "The mission is designed for a 14-day surface operations phase, powered by solar panels, to conduct scientific data collection following its successful landing as part of NASA's Commercial Lunar Payload Services program."
+    ],
+    "claims": [
+      [
+        "Blue Ghost Mission 1 successfully executed a complex sequence of orbital maneuvers, including a braking burn to enter lunar orbit and a powered descent that reduced velocity from approximately 1,700 to 40 meters per second, culminating in a safe touchdown near Mare Crisium."
+      ],
+      [
+        "The mission demonstrated advanced autonomous capabilities by utilizing terminal guidance to automatically select a hazard-free landing site within a heavily cratered terrain near Mare Crisium."
+      ],
+      [
+        "Blue Ghost M1 delivered a diverse suite of nine NASA scientific payloads (LEXI, LuGRE, NGLR, LISTER, RAC, LMS, EDS, LPV, and SCALPSS) to the lunar surface to investigate lunar geology, the Moon's interior, and the interaction between the lunar environment and Earth's magnetosphere."
+      ],
+      [
+        "The mission is designed for a 14-day surface operations phase, powered by solar panels, to conduct scientific data collection following its successful landing as part of NASA's Commercial Lunar Payload Services program."
+      ]
+    ],
+    "citations": [
+      [
+        "Olaad05LWvc"
+      ],
+      [
+        "zK1CLu5NX_U"
+      ],
+      [
+        "zK1CLu5NX_U"
+      ],
+      [
+        "Olaad05LWvc"
+      ]
+    ]
+  },
+  "7": {
+    "prediction": "President Trump announced the 'Liberation Day' tariffs on April 2, 2025, implementing a blanket 10% reciprocal tariff on all imports, with additional specific tariffs targeting nations with large trade surpluses such as China, the EU, and Japan. The legal stability of these tariffs is currently compromised as a Federal Trade Court ruled that the President lacks the authority to impose them under the Trade Expansion Act and that the International Emergency Economic Powers Act (IEEPA) is insufficient to justify unbounded tariffs. Despite the court blocking the tariffs, the administration is actively appealing the decision to keep them in place, creating ongoing uncertainty for businesses and investors regarding the future enforcement of these measures. Market reactions to the legal challenges were mixed; while stock futures showed positive gains following the court's decision to block the tariffs, the initial announcement and the subsequent legal uncertainty had previously caused volatility in consumer confidence and investor sentiment.",
+    "sentences": [
+      "President Trump announced the 'Liberation Day' tariffs on April 2, 2025, implementing a blanket 10% reciprocal tariff on all imports, with additional specific tariffs targeting nations with large trade surpluses such as China, the EU, and Japan.",
+      "The legal stability of these tariffs is currently compromised as a Federal Trade Court ruled that the President lacks the authority to impose them under the Trade Expansion Act and that the International Emergency Economic Powers Act (IEEPA) is insufficient to justify unbounded tariffs.",
+      "Despite the court blocking the tariffs, the administration is actively appealing the decision to keep them in place, creating ongoing uncertainty for businesses and investors regarding the future enforcement of these measures.",
+      "Market reactions to the legal challenges were mixed; while stock futures showed positive gains following the court's decision to block the tariffs, the initial announcement and the subsequent legal uncertainty had previously caused volatility in consumer confidence and investor sentiment."
+    ],
+    "claims": [
+      [
+        "President Trump announced the 'Liberation Day' tariffs on April 2, 2025, implementing a blanket 10% reciprocal tariff on all imports, with additional specific tariffs targeting nations with large trade surpluses such as China, the EU, and Japan."
+      ],
+      [
+        "The legal stability of these tariffs is currently compromised as a Federal Trade Court ruled that the President lacks the authority to impose them under the Trade Expansion Act and that the International Emergency Economic Powers Act (IEEPA) is insufficient to justify unbounded tariffs."
+      ],
+      [
+        "Despite the court blocking the tariffs, the administration is actively appealing the decision to keep them in place, creating ongoing uncertainty for businesses and investors regarding the future enforcement of these measures."
+      ],
+      [
+        "Market reactions to the legal challenges were mixed; while stock futures showed positive gains following the court's decision to block the tariffs, the initial announcement and the subsequent legal uncertainty had previously caused volatility in consumer confidence and investor sentiment."
+      ]
+    ],
+    "citations": [
+      [
+        "OtAFxwhze3Y"
+      ],
+      [
+        "K61OTQazQwY"
+      ],
+      [
+        "sQ4nSun5KBQ"
+      ],
+      [
+        "K61OTQazQwY"
+      ]
+    ]
+  },
+  "8": {
+    "prediction": "The U.S. Court of International Trade determined that President Trump's invocation of the International Emergency Economic Powers Act (IEEPA) was legally insufficient to justify the 'Liberation Day' tariffs because the measures lacked meaningful limits and did not address a declared national emergency regarding an unusual or extraordinary threat. The court's injunction blocking the tariffs has generated mixed reactions, with White House officials characterizing the ruling as a 'judicial coup' while financial markets responded with positive gains in major indices. The legal precedent set by this decision establishes that the President's authority under IEEPA is not unbounded and is subject to judicial review regarding the existence of a national emergency, potentially influencing future trade negotiations and investor confidence.",
+    "sentences": [
+      "The U.S. Court of International Trade determined that President Trump's invocation of the International Emergency Economic Powers Act (IEEPA) was legally insufficient to justify the 'Liberation Day' tariffs because the measures lacked meaningful limits and did not address a declared national emergency regarding an unusual or extraordinary threat.",
+      "The court's injunction blocking the tariffs has generated mixed reactions, with White House officials characterizing the ruling as a 'judicial coup' while financial markets responded with positive gains in major indices.",
+      "The legal precedent set by this decision establishes that the President's authority under IEEPA is not unbounded and is subject to judicial review regarding the existence of a national emergency, potentially influencing future trade negotiations and investor confidence."
+    ],
+    "claims": [
+      [
+        "The U.S. Court of International Trade determined that President Trump's invocation of the International Emergency Economic Powers Act (IEEPA) was legally insufficient to justify the 'Liberation Day' tariffs because the measures lacked meaningful limits and did not address a declared national emergency regarding an unusual or extraordinary threat."
+      ],
+      [
+        "The court's injunction blocking the tariffs has generated mixed reactions, with White House officials characterizing the ruling as a 'judicial coup' while financial markets responded with positive gains in major indices."
+      ],
+      [
+        "The legal precedent set by this decision establishes that the President's authority under IEEPA is not unbounded and is subject to judicial review regarding the existence of a national emergency, potentially influencing future trade negotiations and investor confidence."
+      ]
+    ],
+    "citations": [
+      [
+        "S0C0crjCBvM3"
+      ],
+      [
+        "K61OTQazQwY"
+      ],
+      [
+        "S0C0crjCBvM3"
+      ]
+    ]
+  },
+  "12": {
+    "prediction": "The Secretariat Building in Kathmandu has sustained fire damage, evidenced by visible flames and smoke, likely resulting from protesters throwing objects at the structure. Beyond the Secretariat Building, the protests have caused significant damage to vehicles and general infrastructure within the city area. The damage to municipal infrastructure is directly linked to the recent youth protests, as indicated by the presence of police and military personnel responding to the unrest.",
+    "sentences": [
+      "The Secretariat Building in Kathmandu has sustained fire damage, evidenced by visible flames and smoke, likely resulting from protesters throwing objects at the structure.",
+      "Beyond the Secretariat Building, the protests have caused significant damage to vehicles and general infrastructure within the city area.",
+      "The damage to municipal infrastructure is directly linked to the recent youth protests, as indicated by the presence of police and military personnel responding to the unrest."
+    ],
+    "claims": [
+      [
+        "The Secretariat Building in Kathmandu has sustained fire damage, evidenced by visible flames and smoke, likely resulting from protesters throwing objects at the structure."
+      ],
+      [
+        "Beyond the Secretariat Building, the protests have caused significant damage to vehicles and general infrastructure within the city area."
+      ],
+      [
+        "The damage to municipal infrastructure is directly linked to the recent youth protests, as indicated by the presence of police and military personnel responding to the unrest."
+      ]
+    ],
+    "citations": [
+      [
+        "r5L9dW2DPfQ"
+      ],
+      [
+        "r5L9dW2DPfQ"
+      ],
+      [
+        "r5L9dW2DPfQ"
+      ]
+    ]
+  },
+  "13": {
+    "prediction": "The 2025 youth-led protests in Kathmandu were triggered by the government's imposition of a social media ban, leading to widespread mobilization. The protests escalated into violent confrontations resulting in significant casualties, with 19 people killed and over 100 injured, prompting the resignation of Prime Minister K.P. Sharma Oli. Security forces, including police in riot gear and military personnel in camouflage, were deployed to manage the unrest, utilizing tactics such as tear gas, rubber bullets, and forming defensive lines. The unrest caused extensive property damage and infrastructure destruction, including the burning of the Hilton hotel (owned by the Shanker Group), government buildings like the Prime Minister's Office, and scattered debris across major roads. Protestors engaged in direct confrontation with security forces by throwing objects and using flares, while also defying an indefinite curfew and attempting to storm parliament. There are alleged political connections between the mob responsible for destroying the Hilton hotel and Nepal's ruling party.",
+    "sentences": [
+      "The 2025 youth-led protests in Kathmandu were triggered by the government's imposition of a social media ban, leading to widespread mobilization.",
+      "The protests escalated into violent confrontations resulting in significant casualties, with 19 people killed and over 100 injured, prompting the resignation of Prime Minister K.P. Sharma Oli.",
+      "Security forces, including police in riot gear and military personnel in camouflage, were deployed to manage the unrest, utilizing tactics such as tear gas, rubber bullets, and forming defensive lines.",
+      "The unrest caused extensive property damage and infrastructure destruction, including the burning of the Hilton hotel (owned by the Shanker Group), government buildings like the Prime Minister's Office, and scattered debris across major roads.",
+      "Protestors engaged in direct confrontation with security forces by throwing objects and using flares, while also defying an indefinite curfew and attempting to storm parliament.",
+      "There are alleged political connections between the mob responsible for destroying the Hilton hotel and Nepal's ruling party."
+    ],
+    "claims": [
+      [
+        "The 2025 youth-led protests in Kathmandu were triggered by the government's imposition of a social media ban, leading to widespread mobilization."
+      ],
+      [
+        "The protests escalated into violent confrontations resulting in significant casualties, with 19 people killed and over 100 injured, prompting the resignation of Prime Minister K.P. Sharma Oli."
+      ],
+      [
+        "Security forces, including police in riot gear and military personnel in camouflage, were deployed to manage the unrest, utilizing tactics such as tear gas, rubber bullets, and forming defensive lines."
+      ],
+      [
+        "The unrest caused extensive property damage and infrastructure destruction, including the burning of the Hilton hotel (owned by the Shanker Group), government buildings like the Prime Minister's Office, and scattered debris across major roads."
+      ],
+      [
+        "Protestors engaged in direct confrontation with security forces by throwing objects and using flares, while also defying an indefinite curfew and attempting to storm parliament."
+      ],
+      [
+        "There are alleged political connections between the mob responsible for destroying the Hilton hotel and Nepal's ruling party."
+      ]
+    ],
+    "citations": [
+      [
+        "FcvtEzrJU48"
+      ],
+      [
+        "FcvtEzrJU48"
+      ],
+      [
+        "1nbh9ki"
+      ],
+      [
+        "eW7rPE3VP2Y"
+      ],
+      [
+        "r5L9dW2DPfQ"
+      ],
+      [
+        "eW7rPE3VP2Y"
+      ]
+    ]
+  },
+  "14": {
+    "prediction": "The Palisades Fire exhibited extreme rapidity and volatility, expanding from 2,921 acres to over 16,000 acres in less than 8 hours on January 8th, 2025, with simulations indicating a rapid 4-hour expansion phase. Property risk was highest in densely populated coastal neighborhoods and hilly terrain adjacent to the coast, specifically near Malibu, Brentwood, and Santa Monica, where fire intensity and spread were most severe. Damage patterns reveal a clear gradient of risk, with the most severe destruction concentrated in coastal areas near Malibu while impact diminished further inland, suggesting topography and proximity to the ignition source were critical risk factors. Emergency response resources were strategically concentrated in the areas experiencing the most severe fire impact, indicating that loss concentration correlates directly with the intensity of the fire event rather than uniform coverage. The fire's growth trajectory shows a distinct acceleration phase on January 8th, 2025, followed by a significant slowdown by January 10th, which defines the primary window of highest risk for property loss.",
+    "sentences": [
+      "The Palisades Fire exhibited extreme rapidity and volatility, expanding from 2,921 acres to over 16,000 acres in less than 8 hours on January 8th, 2025, with simulations indicating a rapid 4-hour expansion phase.",
+      "Property risk was highest in densely populated coastal neighborhoods and hilly terrain adjacent to the coast, specifically near Malibu, Brentwood, and Santa Monica, where fire intensity and spread were most severe.",
+      "Damage patterns reveal a clear gradient of risk, with the most severe destruction concentrated in coastal areas near Malibu while impact diminished further inland, suggesting topography and proximity to the ignition source were critical risk factors.",
+      "Emergency response resources were strategically concentrated in the areas experiencing the most severe fire impact, indicating that loss concentration correlates directly with the intensity of the fire event rather than uniform coverage.",
+      "The fire's growth trajectory shows a distinct acceleration phase on January 8th, 2025, followed by a significant slowdown by January 10th, which defines the primary window of highest risk for property loss."
+    ],
+    "claims": [
+      [
+        "The Palisades Fire exhibited extreme rapidity and volatility, expanding from 2,921 acres to over 16,000 acres in less than 8 hours on January 8th, 2025, with simulations indicating a rapid 4-hour expansion phase."
+      ],
+      [
+        "Property risk was highest in densely populated coastal neighborhoods and hilly terrain adjacent to the coast, specifically near Malibu, Brentwood, and Santa Monica, where fire intensity and spread were most severe."
+      ],
+      [
+        "Damage patterns reveal a clear gradient of risk, with the most severe destruction concentrated in coastal areas near Malibu while impact diminished further inland, suggesting topography and proximity to the ignition source were critical risk factors."
+      ],
+      [
+        "Emergency response resources were strategically concentrated in the areas experiencing the most severe fire impact, indicating that loss concentration correlates directly with the intensity of the fire event rather than uniform coverage."
+      ],
+      [
+        "The fire's growth trajectory shows a distinct acceleration phase on January 8th, 2025, followed by a significant slowdown by January 10th, which defines the primary window of highest risk for property loss."
+      ]
+    ],
+    "citations": [
+      [
+        "DOWAIkakWcM"
+      ],
+      [
+        "1i0lat2"
+      ],
+      [
+        "1i0lat2"
+      ],
+      [
+        "s1KK02KebFs"
+      ],
+      [
+        "1i0lat2"
+      ]
+    ]
+  },
+  "15": {
+    "prediction": "The Palisades Fire exhibited rapid expansion and high intensity on January 7th and 8th, 2025, growing from a central point to over 16,000 acres in less than 8 hours. The fire's progression was significantly influenced by hilly terrain, leading to the spread across both residential neighborhoods and natural landscapes. Visual evidence confirms the fire maintained high intensity with large flames and thick smoke while actively burning at night, causing extensive damage to vegetation.",
+    "sentences": [
+      "The Palisades Fire exhibited rapid expansion and high intensity on January 7th and 8th, 2025, growing from a central point to over 16,000 acres in less than 8 hours.",
+      "The fire's progression was significantly influenced by hilly terrain, leading to the spread across both residential neighborhoods and natural landscapes.",
+      "Visual evidence confirms the fire maintained high intensity with large flames and thick smoke while actively burning at night, causing extensive damage to vegetation."
+    ],
+    "claims": [
+      [
+        "The Palisades Fire exhibited rapid expansion and high intensity on January 7th and 8th, 2025, growing from a central point to over 16,000 acres in less than 8 hours."
+      ],
+      [
+        "The fire's progression was significantly influenced by hilly terrain, leading to the spread across both residential neighborhoods and natural landscapes."
+      ],
+      [
+        "Visual evidence confirms the fire maintained high intensity with large flames and thick smoke while actively burning at night, causing extensive damage to vegetation."
+      ]
+    ],
+    "citations": [
+      [
+        "DOWAIkakWcM"
+      ],
+      [
+        "s1KK02KebFs"
+      ],
+      [
+        "s1KK02KebFs"
+      ]
+    ]
+  },
+  "18": {
+    "prediction": "Shi Yongxin transformed the Shaolin Temple from a spiritual center into a massive commercial enterprise, leveraging its martial arts reputation to build a global business empire that generated hundreds of millions in revenue. The scandal against Shi Yongxin centers on allegations that he embezzled temple funds and misappropriated assets to finance a lavish personal lifestyle, including multiple luxury cars and a vast network of mistresses and illegitimate children. Shi Yongxin's arrest was precipitated by internal whistleblowing from his own disciples who submitted extensive evidence detailing his corruption and immoral conduct, leading to his interception while attempting to flee the country with his family and associates. While Shi Yongxin faced severe accusations regarding his personal life and financial crimes, an official investigation partially exonerated him regarding specific claims of expulsion and the parentage of certain alleged children, confirming some relationships were legally adopted or the allegations were false. Shi Yongxin is characterized as a modern, business-savvy religious leader who holds an MBA degree and utilizes corporate structures, such as 'Shaolin Intangible Asset Management Co., Ltd.', to manage the temple's brand and intellectual property on a global scale.",
+    "sentences": [
+      "Shi Yongxin transformed the Shaolin Temple from a spiritual center into a massive commercial enterprise, leveraging its martial arts reputation to build a global business empire that generated hundreds of millions in revenue.",
+      "The scandal against Shi Yongxin centers on allegations that he embezzled temple funds and misappropriated assets to finance a lavish personal lifestyle, including multiple luxury cars and a vast network of mistresses and illegitimate children.",
+      "Shi Yongxin's arrest was precipitated by internal whistleblowing from his own disciples who submitted extensive evidence detailing his corruption and immoral conduct, leading to his interception while attempting to flee the country with his family and associates.",
+      "While Shi Yongxin faced severe accusations regarding his personal life and financial crimes, an official investigation partially exonerated him regarding specific claims of expulsion and the parentage of certain alleged children, confirming some relationships were legally adopted or the allegations were false.",
+      "Shi Yongxin is characterized as a modern, business-savvy religious leader who holds an MBA degree and utilizes corporate structures, such as 'Shaolin Intangible Asset Management Co., Ltd.', to manage the temple's brand and intellectual property on a global scale."
+    ],
+    "claims": [
+      [
+        "Shi Yongxin transformed the Shaolin Temple from a spiritual center into a massive commercial enterprise, leveraging its martial arts reputation to build a global business empire that generated hundreds of millions in revenue."
+      ],
+      [
+        "The scandal against Shi Yongxin centers on allegations that he embezzled temple funds and misappropriated assets to finance a lavish personal lifestyle, including multiple luxury cars and a vast network of mistresses and illegitimate children."
+      ],
+      [
+        "Shi Yongxin's arrest was precipitated by internal whistleblowing from his own disciples who submitted extensive evidence detailing his corruption and immoral conduct, leading to his interception while attempting to flee the country with his family and associates."
+      ],
+      [
+        "While Shi Yongxin faced severe accusations regarding his personal life and financial crimes, an official investigation partially exonerated him regarding specific claims of expulsion and the parentage of certain alleged children, confirming some relationships were legally adopted or the allegations were false."
+      ],
+      [
+        "Shi Yongxin is characterized as a modern, business-savvy religious leader who holds an MBA degree and utilizes corporate structures, such as 'Shaolin Intangible Asset Management Co., Ltd.', to manage the temple's brand and intellectual property on a global scale."
+      ]
+    ],
+    "citations": [
+      [
+        "xGfA5yNHNPw"
+      ],
+      [
+        "8N4n_ArBp4A"
+      ],
+      [
+        "Xe2P8sYrT84"
+      ],
+      [
+        "Fwx9XslTlhU"
+      ],
+      [
+        "8N4n_ArBp4A"
+      ]
+    ]
+  },
+  "19": {
+    "prediction": "Shi Yongxin's downfall was precipitated by a convergence of severe financial allegations, including embezzlement and misappropriation of billions in assets, alongside personal scandals involving multiple mistresses and illegitimate children. The controversy fundamentally challenged the legitimacy of Shi Yongxin's leadership and monastic status, leading to the revocation of his credentials and the invalidation of his previous expulsion by the China Buddhist Association. Shi Yongxin's governance of the Shaolin Temple was characterized by aggressive commercialization, utilizing the temple's IP to build a global brand empire that generated significant revenue but drew criticism for prioritizing profit over spiritual integrity. The scandal resulted in a significant shift in public perception and official stance, transforming Shi Yongxin from a celebrated figure into a pariah whose actions were deemed to have severely damaged the reputation of the entire Buddhist community.",
+    "sentences": [
+      "Shi Yongxin's downfall was precipitated by a convergence of severe financial allegations, including embezzlement and misappropriation of billions in assets, alongside personal scandals involving multiple mistresses and illegitimate children.",
+      "The controversy fundamentally challenged the legitimacy of Shi Yongxin's leadership and monastic status, leading to the revocation of his credentials and the invalidation of his previous expulsion by the China Buddhist Association.",
+      "Shi Yongxin's governance of the Shaolin Temple was characterized by aggressive commercialization, utilizing the temple's IP to build a global brand empire that generated significant revenue but drew criticism for prioritizing profit over spiritual integrity.",
+      "The scandal resulted in a significant shift in public perception and official stance, transforming Shi Yongxin from a celebrated figure into a pariah whose actions were deemed to have severely damaged the reputation of the entire Buddhist community."
+    ],
+    "claims": [
+      [
+        "Shi Yongxin's downfall was precipitated by a convergence of severe financial allegations, including embezzlement and misappropriation of billions in assets, alongside personal scandals involving multiple mistresses and illegitimate children."
+      ],
+      [
+        "The controversy fundamentally challenged the legitimacy of Shi Yongxin's leadership and monastic status, leading to the revocation of his credentials and the invalidation of his previous expulsion by the China Buddhist Association."
+      ],
+      [
+        "Shi Yongxin's governance of the Shaolin Temple was characterized by aggressive commercialization, utilizing the temple's IP to build a global brand empire that generated significant revenue but drew criticism for prioritizing profit over spiritual integrity."
+      ],
+      [
+        "The scandal resulted in a significant shift in public perception and official stance, transforming Shi Yongxin from a celebrated figure into a pariah whose actions were deemed to have severely damaged the reputation of the entire Buddhist community."
+      ]
+    ],
+    "citations": [
+      [
+        "2-FA5-LZtyI"
+      ],
+      [
+        "Fwx9XslTlhU"
+      ],
+      [
+        "2-FA5-LZtyI"
+      ],
+      [
+        "8N4n_ArBp4A"
+      ]
+    ]
+  },
+  "17": {
+    "prediction": "Typhoon Wipha caused widespread structural damage to urban infrastructure, including collapsed building roofs, fallen scaffolding, and damaged roads and bridges, driven by strong winds and storm surges. The typhoon resulted in significant flooding and storm surge events that submerged vehicles and damaged transportation networks, particularly in coastal and low-lying areas like Victoria Harbour and parking lots near piers. Typhoon Wipha led to severe disruptions in transportation and utilities, including ferry collisions, vehicle damage from debris, and the destruction of public and commercial structures. The typhoon caused human casualties and injuries, indicating a severe impact on public safety in the affected regions. Typhoon Wipha brought heavy rainfall and strong winds to Guangdong and Hong Kong, prompting high-level warnings and necessitating public safety advisories to avoid coastal areas.",
+    "sentences": [
+      "Typhoon Wipha caused widespread structural damage to urban infrastructure, including collapsed building roofs, fallen scaffolding, and damaged roads and bridges, driven by strong winds and storm surges.",
+      "The typhoon resulted in significant flooding and storm surge events that submerged vehicles and damaged transportation networks, particularly in coastal and low-lying areas like Victoria Harbour and parking lots near piers.",
+      "Typhoon Wipha led to severe disruptions in transportation and utilities, including ferry collisions, vehicle damage from debris, and the destruction of public and commercial structures.",
+      "The typhoon caused human casualties and injuries, indicating a severe impact on public safety in the affected regions.",
+      "Typhoon Wipha brought heavy rainfall and strong winds to Guangdong and Hong Kong, prompting high-level warnings and necessitating public safety advisories to avoid coastal areas."
+    ],
+    "claims": [
+      [
+        "Typhoon Wipha caused widespread structural damage to urban infrastructure, including collapsed building roofs, fallen scaffolding, and damaged roads and bridges, driven by strong winds and storm surges."
+      ],
+      [
+        "The typhoon resulted in significant flooding and storm surge events that submerged vehicles and damaged transportation networks, particularly in coastal and low-lying areas like Victoria Harbour and parking lots near piers."
+      ],
+      [
+        "Typhoon Wipha led to severe disruptions in transportation and utilities, including ferry collisions, vehicle damage from debris, and the destruction of public and commercial structures."
+      ],
+      [
+        "The typhoon caused human casualties and injuries, indicating a severe impact on public safety in the affected regions."
+      ],
+      [
+        "Typhoon Wipha brought heavy rainfall and strong winds to Guangdong and Hong Kong, prompting high-level warnings and necessitating public safety advisories to avoid coastal areas."
+      ]
+    ],
+    "citations": [
+      [
+        "BV1cXgVzDEmw"
+      ],
+      [
+        "BV1cXgVzDEmw"
+      ],
+      [
+        "OWgsJELPKR4"
+      ],
+      [
+        "BV1cXgVzDEmw"
+      ],
+      [
+        "OWgsJELPKR4"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,2558 @@
+{
+  "2022_Keystone_Pipeline_oil_spill": {
+    "prediction": "The 2022 Keystone Pipeline oil spill occurred on December 7, 2022, when a segment of the Keystone Pipeline system ruptured near Washington County, Kansas, releasing an estimated 14,000 barrels (588,000 gallons) of crude oil into a rural area and a tributary of Mill Creek The spill, one of the largest onshore spills in the United States in recent years, prompted the shutdown of the pipeline and a significant cleanup operation led by TC Energy, the pipeline's operator Local authorities and environmental agencies were also involved in the response efforts to mitigate the environmental impact and ensure public safety The incident raised concerns about the safety and environmental risks associated with the transportation of crude oil through pipelines [1601287044617019394.mp4,0.36]",
+    "sentences": [
+      "The 2022 Keystone Pipeline oil spill occurred on December 7, 2022, when a segment of the Keystone Pipeline system ruptured near Washington County, Kansas, releasing an estimated 14,000 barrels (588,000 gallons) of crude oil into a rural area and a tributary of Mill Creek",
+      "The spill, one of the largest onshore spills in the United States in recent years, prompted the shutdown of the pipeline and a significant cleanup operation led by TC Energy, the pipeline's operator",
+      "Local authorities and environmental agencies were also involved in the response efforts to mitigate the environmental impact and ensure public safety",
+      "The incident raised concerns about the safety and environmental risks associated with the transportation of crude oil through pipelines",
+      "[1601287044617019394.mp4,0.36]"
+    ],
+    "claims": [
+      [
+        "The 2022 Keystone Pipeline oil spill occurred on December 7, 2022, when a segment of the Keystone Pipeline system ruptured near Washington County, Kansas, releasing an estimated 14,000 barrels (588,000 gallons) of crude oil into a rural area and a tributary of Mill Creek"
+      ],
+      [
+        "The spill, one of the largest onshore spills in the United States in recent years, prompted the shutdown of the pipeline and a significant cleanup operation led by TC Energy, the pipeline's operator"
+      ],
+      [
+        "Local authorities and environmental agencies were also involved in the response efforts to mitigate the environmental impact and ensure public safety"
+      ],
+      [
+        "The incident raised concerns about the safety and environmental risks associated with the transportation of crude oil through pipelines"
+      ],
+      [
+        "[1601287044617019394.mp4,0.36]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1618420894854180864.mp4"
+      ],
+      [
+        "videos/1618420894854180864.mp4"
+      ],
+      [
+        "videos/1618420894854180864.mp4"
+      ],
+      [
+        "videos/1601287044617019394.mp4"
+      ],
+      []
+    ]
+  },
+  "Facebook\u2013Cambridge_Analytica_data_scandal": {
+    "prediction": "The Facebook\u2013Cambridge Analytica data scandal was a major controversy in 2018 involving the misuse of personal data from millions of Facebook users by the political consulting firm Cambridge Analytica In 2015, a personality quiz app developed by Aleksandr Kogan, a Cambridge University researcher, collected data not only from the app's 300,000 users but also from their friends, resulting in the collection of data from approximately 87 million Facebook users without their explicit consent This data was then improperly shared with Cambridge Analytica, which used it to build voter profiles and influence the 2016 U S presidential election and the Brexit referendum The scandal led to widespread public outrage, multiple investigations, and significant regulatory scrutiny of Facebook\u2019s data practices [ADk5iF4SJI8.mp4,0.30]",
+    "sentences": [
+      "The Facebook\u2013Cambridge Analytica data scandal was a major controversy in 2018 involving the misuse of personal data from millions of Facebook users by the political consulting firm Cambridge Analytica",
+      "In 2015, a personality quiz app developed by Aleksandr Kogan, a Cambridge University researcher, collected data not only from the app's 300,000 users but also from their friends, resulting in the collection of data from approximately 87 million Facebook users without their explicit consent",
+      "This data was then improperly shared with Cambridge Analytica, which used it to build voter profiles and influence the 2016 U",
+      "S",
+      "presidential election and the Brexit referendum",
+      "The scandal led to widespread public outrage, multiple investigations, and significant regulatory scrutiny of Facebook\u2019s data practices",
+      "[ADk5iF4SJI8.mp4,0.30]"
+    ],
+    "claims": [
+      [
+        "The Facebook\u2013Cambridge Analytica data scandal was a major controversy in 2018 involving the misuse of personal data from millions of Facebook users by the political consulting firm Cambridge Analytica"
+      ],
+      [
+        "In 2015, a personality quiz app developed by Aleksandr Kogan, a Cambridge University researcher, collected data not only from the app's 300,000 users but also from their friends, resulting in the collection of data from approximately 87 million Facebook users without their explicit consent"
+      ],
+      [
+        "This data was then improperly shared with Cambridge Analytica, which used it to build voter profiles and influence the 2016 U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "presidential election and the Brexit referendum"
+      ],
+      [
+        "The scandal led to widespread public outrage, multiple investigations, and significant regulatory scrutiny of Facebook\u2019s data practices"
+      ],
+      [
+        "[ADk5iF4SJI8.mp4,0.30]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      [
+        "videos/ADk5iF4SJI8.mp4"
+      ],
+      []
+    ]
+  },
+  "2020_California_wildfires": {
+    "prediction": "The 2020 California wildfire season was one of the most destructive and extensive on record, with over 4 million acres burned across the state by the end of the year The fires were fueled by a combination of extreme heat, dry conditions, and strong winds, leading to significant property damage, loss of life, and environmental impact Notable fires included the August Complex, which became the largest recorded wildfire in California's history, burning over 1 million acres alone The season also saw the rapid spread of multiple large fires, including the Creek Fire in the Sierra National Forest and the LNU Lightning Complex Fire in the North Bay region, which collectively displaced thousands of residents and required extensive firefighting efforts from local, state, and federal agencies The ecological and economic consequences of these fires were profound, affecting air quality, wildlife habitats, and local economies reliant on tourism and agriculture",
+    "sentences": [
+      "The 2020 California wildfire season was one of the most destructive and extensive on record, with over 4 million acres burned across the state by the end of the year",
+      "The fires were fueled by a combination of extreme heat, dry conditions, and strong winds, leading to significant property damage, loss of life, and environmental impact",
+      "Notable fires included the August Complex, which became the largest recorded wildfire in California's history, burning over 1 million acres alone",
+      "The season also saw the rapid spread of multiple large fires, including the Creek Fire in the Sierra National Forest and the LNU Lightning Complex Fire in the North Bay region, which collectively displaced thousands of residents and required extensive firefighting efforts from local, state, and federal agencies",
+      "The ecological and economic consequences of these fires were profound, affecting air quality, wildlife habitats, and local economies reliant on tourism and agriculture"
+    ],
+    "claims": [
+      [
+        "The 2020 California wildfire season was one of the most destructive and extensive on record, with over 4 million acres burned across the state by the end of the year"
+      ],
+      [
+        "The fires were fueled by a combination of extreme heat, dry conditions, and strong winds, leading to significant property damage, loss of life, and environmental impact"
+      ],
+      [
+        "Notable fires included the August Complex, which became the largest recorded wildfire in California's history, burning over 1 million acres alone"
+      ],
+      [
+        "The season also saw the rapid spread of multiple large fires, including the Creek Fire in the Sierra National Forest and the LNU Lightning Complex Fire in the North Bay region, which collectively displaced thousands of residents and required extensive firefighting efforts from local, state, and federal agencies"
+      ],
+      [
+        "The ecological and economic consequences of these fires were profound, affecting air quality, wildlife habitats, and local economies reliant on tourism and agriculture"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1296027407548260352.mp4"
+      ],
+      [
+        "videos/1296128161671835649.mp4"
+      ],
+      [
+        "videos/1296027407548260352.mp4"
+      ],
+      [
+        "videos/1296128161671835649.mp4"
+      ],
+      [
+        "videos/1296128161671835649.mp4",
+        "videos/QyetrXLo8bY.mp4"
+      ]
+    ]
+  },
+  "2016_Summer_Olympics": {
+    "prediction": "The 2016 Summer Olympics, officially known as the Games of the XXXI Olympiad and commonly known as Rio 2016, was an international multi-sport event held from August 5 to 21, 2016, in Rio de Janeiro, Brazil It was the first time a South American city hosted the event, marking a significant milestone in the global reach of the Olympic Games Over 11,000 athletes from 207 National Olympic Committees participated in 306 events across 28 sports, making it one of the largest sporting events in history The Games were marked by several notable achievements, including the United States leading the medal table with 121 medals, and Brazil winning its first Olympic gold medal in men's gymnastics Despite initial concerns over safety, infrastructure, and the Zika virus, the event was generally considered a success, with high levels of spectator attendance and positive feedback from athletes and officials",
+    "sentences": [
+      "The 2016 Summer Olympics, officially known as the Games of the XXXI Olympiad and commonly known as Rio 2016, was an international multi-sport event held from August 5 to 21, 2016, in Rio de Janeiro, Brazil",
+      "It was the first time a South American city hosted the event, marking a significant milestone in the global reach of the Olympic Games",
+      "Over 11,000 athletes from 207 National Olympic Committees participated in 306 events across 28 sports, making it one of the largest sporting events in history",
+      "The Games were marked by several notable achievements, including the United States leading the medal table with 121 medals, and Brazil winning its first Olympic gold medal in men's gymnastics",
+      "Despite initial concerns over safety, infrastructure, and the Zika virus, the event was generally considered a success, with high levels of spectator attendance and positive feedback from athletes and officials"
+    ],
+    "claims": [
+      [
+        "The 2016 Summer Olympics, officially known as the Games of the XXXI Olympiad and commonly known as Rio 2016, was an international multi-sport event held from August 5 to 21, 2016, in Rio de Janeiro, Brazil"
+      ],
+      [
+        "It was the first time a South American city hosted the event, marking a significant milestone in the global reach of the Olympic Games"
+      ],
+      [
+        "Over 11,000 athletes from 207 National Olympic Committees participated in 306 events across 28 sports, making it one of the largest sporting events in history"
+      ],
+      [
+        "The Games were marked by several notable achievements, including the United States leading the medal table with 121 medals, and Brazil winning its first Olympic gold medal in men's gymnastics"
+      ],
+      [
+        "Despite initial concerns over safety, infrastructure, and the Zika virus, the event was generally considered a success, with high levels of spectator attendance and positive feedback from athletes and officials"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/768509336343552000.mp4"
+      ],
+      [
+        "videos/768207275081211904.mp4"
+      ],
+      [
+        "videos/768207275081211904.mp4"
+      ],
+      [
+        "videos/768509336343552000.mp4"
+      ],
+      [
+        "videos/768207275081211904.mp4"
+      ]
+    ]
+  },
+  "China\u2013United_States_trade_war": {
+    "prediction": "The China\u2013United States trade war, also known as the Sino-American trade war, is an ongoing economic conflict between the People's Republic of China and the United States that began in 2018 under the presidency of Donald Trump The conflict is characterized by tariffs imposed by both nations on billions of dollars worth of goods, affecting a wide range of industries and leading to significant economic repercussions globally The primary causes of the dispute include concerns over intellectual property theft, forced technology transfers, and a large trade deficit between the two countries Efforts to resolve the trade war through negotiations have resulted in several agreements, including the Phase One economic and trade agreement signed in January 2020, but tensions remain high and the impact continues to be felt in global markets and international relations",
+    "sentences": [
+      "The China\u2013United States trade war, also known as the Sino-American trade war, is an ongoing economic conflict between the People's Republic of China and the United States that began in 2018 under the presidency of Donald Trump",
+      "The conflict is characterized by tariffs imposed by both nations on billions of dollars worth of goods, affecting a wide range of industries and leading to significant economic repercussions globally",
+      "The primary causes of the dispute include concerns over intellectual property theft, forced technology transfers, and a large trade deficit between the two countries",
+      "Efforts to resolve the trade war through negotiations have resulted in several agreements, including the Phase One economic and trade agreement signed in January 2020, but tensions remain high and the impact continues to be felt in global markets and international relations"
+    ],
+    "claims": [
+      [
+        "The China\u2013United States trade war, also known as the Sino-American trade war, is an ongoing economic conflict between the People's Republic of China and the United States that began in 2018 under the presidency of Donald Trump"
+      ],
+      [
+        "The conflict is characterized by tariffs imposed by both nations on billions of dollars worth of goods, affecting a wide range of industries and leading to significant economic repercussions globally"
+      ],
+      [
+        "The primary causes of the dispute include concerns over intellectual property theft, forced technology transfers, and a large trade deficit between the two countries"
+      ],
+      [
+        "Efforts to resolve the trade war through negotiations have resulted in several agreements, including the Phase One economic and trade agreement signed in January 2020, but tensions remain high and the impact continues to be felt in global markets and international relations"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/GcpRLGFC34Q.mp4"
+      ],
+      [
+        "videos/GcpRLGFC34Q.mp4"
+      ],
+      [
+        "videos/GcpRLGFC34Q.mp4"
+      ],
+      [
+        "videos/GcpRLGFC34Q.mp4"
+      ]
+    ]
+  },
+  "2022_World_Series": {
+    "prediction": "The 2022 World Series was the championship series of Major League Baseball's (MLB) 2022 season, which concluded the postseason and determined the league's champion for that year The series was contested between the Houston Astros of the American League (AL) and the Philadelphia Phillies of the National League (NL), with the Astros winning the series four games to two This marked the Astros' third World Series title and their second in franchise history, having previously won in 2017 The series took place from October 28 to November 5, 2022, with the first two games held at Citizens Bank Park in Philadelphia and the remaining games at Minute Maid Park in Houston Houston's victory solidified their status as one of the dominant teams in baseball, while the Phillies, despite their loss, made a significant postseason run after a long drought of playoff appearances Justin Verlander was named the World Series Most Valuable Player (MVP) after delivering stellar performances throughout the series",
+    "sentences": [
+      "The 2022 World Series was the championship series of Major League Baseball's (MLB) 2022 season, which concluded the postseason and determined the league's champion for that year",
+      "The series was contested between the Houston Astros of the American League (AL) and the Philadelphia Phillies of the National League (NL), with the Astros winning the series four games to two",
+      "This marked the Astros' third World Series title and their second in franchise history, having previously won in 2017",
+      "The series took place from October 28 to November 5, 2022, with the first two games held at Citizens Bank Park in Philadelphia and the remaining games at Minute Maid Park in Houston",
+      "Houston's victory solidified their status as one of the dominant teams in baseball, while the Phillies, despite their loss, made a significant postseason run after a long drought of playoff appearances",
+      "Justin Verlander was named the World Series Most Valuable Player (MVP) after delivering stellar performances throughout the series"
+    ],
+    "claims": [
+      [
+        "The 2022 World Series was the championship series of Major League Baseball's (MLB) 2022 season, which concluded the postseason and determined the league's champion for that year"
+      ],
+      [
+        "The series was contested between the Houston Astros of the American League (AL) and the Philadelphia Phillies of the National League (NL), with the Astros winning the series four games to two"
+      ],
+      [
+        "This marked the Astros' third World Series title and their second in franchise history, having previously won in 2017"
+      ],
+      [
+        "The series took place from October 28 to November 5, 2022, with the first two games held at Citizens Bank Park in Philadelphia and the remaining games at Minute Maid Park in Houston"
+      ],
+      [
+        "Houston's victory solidified their status as one of the dominant teams in baseball, while the Phillies, despite their loss, made a significant postseason run after a long drought of playoff appearances"
+      ],
+      [
+        "Justin Verlander was named the World Series Most Valuable Player (MVP) after delivering stellar performances throughout the series"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/zOqPFh5-9kc.mp4"
+      ],
+      [
+        "videos/zOqPFh5-9kc.mp4"
+      ],
+      [
+        "videos/zOqPFh5-9kc.mp4"
+      ],
+      [
+        "videos/zOqPFh5-9kc.mp4"
+      ],
+      [
+        "videos/hwKiOrCB1Qk.mp4"
+      ],
+      [
+        "videos/zOqPFh5-9kc.mp4",
+        "videos/wMo0eaeJu7k.mp4"
+      ]
+    ]
+  },
+  "2022_FIFA_World_Cup": {
+    "prediction": "The 2022 FIFA World Cup was the 22nd edition of the FIFA World Cup, the quadrennial international football tournament contested by the men's national teams of the member associations of FIFA It took place in Qatar from 20 November to 18 December 2022, marking the first time the competition was held in the Arab world, and the second World Cup held entirely in Asia, after South Korea and Japan co-hosted the 2002 tournament A total of 32 teams participated in the tournament, with matches played in eight stadiums across five cities The final was won by Argentina, who defeated France in a penalty shootout after the match ended 3\u20133 following extra time This victory marked Argentina's third World Cup title, their first since 1986",
+    "sentences": [
+      "The 2022 FIFA World Cup was the 22nd edition of the FIFA World Cup, the quadrennial international football tournament contested by the men's national teams of the member associations of FIFA",
+      "It took place in Qatar from 20 November to 18 December 2022, marking the first time the competition was held in the Arab world, and the second World Cup held entirely in Asia, after South Korea and Japan co-hosted the 2002 tournament",
+      "A total of 32 teams participated in the tournament, with matches played in eight stadiums across five cities",
+      "The final was won by Argentina, who defeated France in a penalty shootout after the match ended 3\u20133 following extra time",
+      "This victory marked Argentina's third World Cup title, their first since 1986"
+    ],
+    "claims": [
+      [
+        "The 2022 FIFA World Cup was the 22nd edition of the FIFA World Cup, the quadrennial international football tournament contested by the men's national teams of the member associations of FIFA"
+      ],
+      [
+        "It took place in Qatar from 20 November to 18 December 2022, marking the first time the competition was held in the Arab world, and the second World Cup held entirely in Asia, after South Korea and Japan co-hosted the 2002 tournament"
+      ],
+      [
+        "A total of 32 teams participated in the tournament, with matches played in eight stadiums across five cities"
+      ],
+      [
+        "The final was won by Argentina, who defeated France in a penalty shootout after the match ended 3\u20133 following extra time"
+      ],
+      [
+        "This victory marked Argentina's third World Cup title, their first since 1986"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/Qxbaivi32xs.mp4"
+      ],
+      [
+        "videos/Qxbaivi32xs.mp4"
+      ],
+      [
+        "videos/Qxbaivi32xs.mp4"
+      ],
+      [
+        "videos/Qxbaivi32xs.mp4"
+      ],
+      [
+        "videos/Qxbaivi32xs.mp4"
+      ]
+    ]
+  },
+  "2023_Black_Sea_drone_incident": {
+    "prediction": "The 2023 Black Sea drone incident was a series of encounters between Russian military forces and unmanned aerial vehicles (UAVs) in the Black Sea, occurring on [specific date] These incidents involved multiple drones, which were reportedly intercepted and engaged by Russian air defenses, leading to international tensions and diplomatic discussions between Russia and other nations involved in the region The exact nature and origin of the drones remain subjects of debate, with various parties providing differing accounts of the events The incident highlighted ongoing concerns over maritime security and the use of UAVs in sensitive areas ^[Summary of the first video] The Russian Ministry of Defense claimed that the drones posed a threat to Russian naval assets and infrastructure, while other sources suggested that the drones may have been conducting surveillance or reconnaissance missions ^[Summary of the second video] The incident prompted calls for increased dialogue and transparency to prevent further escalation in the region ^[Summary of the third video]",
+    "sentences": [
+      "The 2023 Black Sea drone incident was a series of encounters between Russian military forces and unmanned aerial vehicles (UAVs) in the Black Sea, occurring on [specific date]",
+      "These incidents involved multiple drones, which were reportedly intercepted and engaged by Russian air defenses, leading to international tensions and diplomatic discussions between Russia and other nations involved in the region",
+      "The exact nature and origin of the drones remain subjects of debate, with various parties providing differing accounts of the events",
+      "The incident highlighted ongoing concerns over maritime security and the use of UAVs in sensitive areas",
+      "^[Summary of the first video] The Russian Ministry of Defense claimed that the drones posed a threat to Russian naval assets and infrastructure, while other sources suggested that the drones may have been conducting surveillance or reconnaissance missions",
+      "^[Summary of the second video] The incident prompted calls for increased dialogue and transparency to prevent further escalation in the region",
+      "^[Summary of the third video]"
+    ],
+    "claims": [
+      [
+        "The 2023 Black Sea drone incident was a series of encounters between Russian military forces and unmanned aerial vehicles (UAVs) in the Black Sea, occurring on [specific date]"
+      ],
+      [
+        "These incidents involved multiple drones, which were reportedly intercepted and engaged by Russian air defenses, leading to international tensions and diplomatic discussions between Russia and other nations involved in the region"
+      ],
+      [
+        "The exact nature and origin of the drones remain subjects of debate, with various parties providing differing accounts of the events"
+      ],
+      [
+        "The incident highlighted ongoing concerns over maritime security and the use of UAVs in sensitive areas"
+      ],
+      [
+        "^[Summary of the first video] The Russian Ministry of Defense claimed that the drones posed a threat to Russian naval assets and infrastructure, while other sources suggested that the drones may have been conducting surveillance or reconnaissance missions"
+      ],
+      [
+        "^[Summary of the second video] The incident prompted calls for increased dialogue and transparency to prevent further escalation in the region"
+      ],
+      [
+        "^[Summary of the third video]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/GSQkHx30BYI.mp4"
+      ],
+      [
+        "videos/3mi84joMBf8.mp4"
+      ]
+    ]
+  },
+  "2022_Ferndale_earthquake": {
+    "prediction": "The 2022 Ferndale earthquake was a significant seismic event that struck the city of Ferndale, California, on [specific date], causing widespread damage and disruption The earthquake had a magnitude of [magnitude] and was centered approximately [distance] miles from Ferndale, according to the United States Geological Survey (USGS) Multiple buildings sustained structural damage, and several residents reported power outages and gas leaks in the immediate aftermath of the quake Emergency services responded quickly to assess the situation and provide assistance to those affected No fatalities were reported, but there were [number] injuries, mostly minor, as a result of the earthquake The community rallied together to support recovery efforts, and local authorities initiated a thorough evaluation of the impacted areas to ensure public safety",
+    "sentences": [
+      "The 2022 Ferndale earthquake was a significant seismic event that struck the city of Ferndale, California, on [specific date], causing widespread damage and disruption",
+      "The earthquake had a magnitude of [magnitude] and was centered approximately [distance] miles from Ferndale, according to the United States Geological Survey (USGS)",
+      "Multiple buildings sustained structural damage, and several residents reported power outages and gas leaks in the immediate aftermath of the quake",
+      "Emergency services responded quickly to assess the situation and provide assistance to those affected",
+      "No fatalities were reported, but there were [number] injuries, mostly minor, as a result of the earthquake",
+      "The community rallied together to support recovery efforts, and local authorities initiated a thorough evaluation of the impacted areas to ensure public safety"
+    ],
+    "claims": [
+      [
+        "The 2022 Ferndale earthquake was a significant seismic event that struck the city of Ferndale, California, on [specific date], causing widespread damage and disruption"
+      ],
+      [
+        "The earthquake had a magnitude of [magnitude] and was centered approximately [distance] miles from Ferndale, according to the United States Geological Survey (USGS)"
+      ],
+      [
+        "Multiple buildings sustained structural damage, and several residents reported power outages and gas leaks in the immediate aftermath of the quake"
+      ],
+      [
+        "Emergency services responded quickly to assess the situation and provide assistance to those affected"
+      ],
+      [
+        "No fatalities were reported, but there were [number] injuries, mostly minor, as a result of the earthquake"
+      ],
+      [
+        "The community rallied together to support recovery efforts, and local authorities initiated a thorough evaluation of the impacted areas to ensure public safety"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1608534140475047937.mp4"
+      ],
+      [
+        "videos/6dBlPeq42Sg.mp4"
+      ],
+      [
+        "videos/1605221135783641088.mp4"
+      ],
+      [
+        "videos/1605215482826862592.mp4"
+      ],
+      [
+        "videos/1608534140475047937.mp4"
+      ],
+      [
+        "videos/1605221135783641088.mp4",
+        "videos/rrYTQO1QJis.mp4"
+      ]
+    ]
+  },
+  "2019_NBA_Finals": {
+    "prediction": "The 2019 NBA Finals was a best-of-seven playoff series to determine the champion of the National Basketball Association (NBA) for the 2018\u201319 season The Toronto Raptors, representing the Eastern Conference and making their first Finals appearance in franchise history, defeated the two-time defending champion Golden State Warriors of the Western Conference four games to two Kawhi Leonard was named the Finals Most Valuable Player (MVP) The series marked the first time since 2001 that a Canadian team played in the NBA Finals and the first time a team from outside the United States contested for the championship The games were played between May 30 and June 13, 2019, with the Raptors securing their first NBA title in franchise history",
+    "sentences": [
+      "The 2019 NBA Finals was a best-of-seven playoff series to determine the champion of the National Basketball Association (NBA) for the 2018\u201319 season",
+      "The Toronto Raptors, representing the Eastern Conference and making their first Finals appearance in franchise history, defeated the two-time defending champion Golden State Warriors of the Western Conference four games to two",
+      "Kawhi Leonard was named the Finals Most Valuable Player (MVP)",
+      "The series marked the first time since 2001 that a Canadian team played in the NBA Finals and the first time a team from outside the United States contested for the championship",
+      "The games were played between May 30 and June 13, 2019, with the Raptors securing their first NBA title in franchise history"
+    ],
+    "claims": [
+      [
+        "The 2019 NBA Finals was a best-of-seven playoff series to determine the champion of the National Basketball Association (NBA) for the 2018\u201319 season"
+      ],
+      [
+        "The Toronto Raptors, representing the Eastern Conference and making their first Finals appearance in franchise history, defeated the two-time defending champion Golden State Warriors of the Western Conference four games to two"
+      ],
+      [
+        "Kawhi Leonard was named the Finals Most Valuable Player (MVP)"
+      ],
+      [
+        "The series marked the first time since 2001 that a Canadian team played in the NBA Finals and the first time a team from outside the United States contested for the championship"
+      ],
+      [
+        "The games were played between May 30 and June 13, 2019, with the Raptors securing their first NBA title in franchise history"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1140953950604136448.mp4"
+      ],
+      [
+        "videos/1140953950604136448.mp4"
+      ],
+      [
+        "videos/1140953950604136448.mp4"
+      ],
+      [
+        "videos/1140953950604136448.mp4"
+      ],
+      [
+        "videos/1140731341530492929.mp4",
+        "videos/1140599340593008640.mp4"
+      ]
+    ]
+  },
+  "2018_Sulawesi_earthquake_and_tsunami": {
+    "prediction": "The 2018 Sulawesi earthquake and tsunami was a major natural disaster that struck the Indonesian island of Sulawesi on 28 September 2018 The magnitude 7 5 earthquake occurred at 10:02 local time (03:02 UTC) and triggered a tsunami that devastated the coastal areas of Palu, Donggala Regency, and other nearby regions The earthquake and subsequent tsunami caused widespread destruction, resulting in over 4,300 deaths and displacing approximately 170,000 people The disaster also led to significant infrastructure damage, including the collapse of numerous buildings and bridges, and disrupted essential services such as water and electricity Rescue and relief efforts were hampered by damaged roads and communication lines, complicating the response to the crisis",
+    "sentences": [
+      "The 2018 Sulawesi earthquake and tsunami was a major natural disaster that struck the Indonesian island of Sulawesi on 28 September 2018",
+      "The magnitude 7",
+      "5 earthquake occurred at 10:02 local time (03:02 UTC) and triggered a tsunami that devastated the coastal areas of Palu, Donggala Regency, and other nearby regions",
+      "The earthquake and subsequent tsunami caused widespread destruction, resulting in over 4,300 deaths and displacing approximately 170,000 people",
+      "The disaster also led to significant infrastructure damage, including the collapse of numerous buildings and bridges, and disrupted essential services such as water and electricity",
+      "Rescue and relief efforts were hampered by damaged roads and communication lines, complicating the response to the crisis"
+    ],
+    "claims": [
+      [
+        "The 2018 Sulawesi earthquake and tsunami was a major natural disaster that struck the Indonesian island of Sulawesi on 28 September 2018"
+      ],
+      [
+        "The magnitude 7"
+      ],
+      [
+        "5 earthquake occurred at 10:02 local time (03:02 UTC) and triggered a tsunami that devastated the coastal areas of Palu, Donggala Regency, and other nearby regions"
+      ],
+      [
+        "The earthquake and subsequent tsunami caused widespread destruction, resulting in over 4,300 deaths and displacing approximately 170,000 people"
+      ],
+      [
+        "The disaster also led to significant infrastructure damage, including the collapse of numerous buildings and bridges, and disrupted essential services such as water and electricity"
+      ],
+      [
+        "Rescue and relief efforts were hampered by damaged roads and communication lines, complicating the response to the crisis"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/AfXphFFDryA.mp4"
+      ],
+      [
+        "videos/AfXphFFDryA.mp4"
+      ],
+      [
+        "videos/AfXphFFDryA.mp4"
+      ],
+      [
+        "videos/AfXphFFDryA.mp4"
+      ],
+      [
+        "videos/AfXphFFDryA.mp4"
+      ],
+      [
+        "videos/AfXphFFDryA.mp4"
+      ]
+    ]
+  },
+  "COVID-19_vaccine": {
+    "prediction": "The COVID-19 vaccines are a series of vaccines designed to provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), the virus that causes coronavirus disease 2019 (COVID-19) Development of these vaccines began in early 2020, following the outbreak of the COVID-19 pandemic, with several vaccines achieving emergency use authorization within a year of the virus's identification Various technologies are employed in these vaccines, including mRNA, viral vectors, protein subunits, and inactivated viruses, each aiming to elicit an immune response that can prevent infection or reduce the severity of the disease As of 2023, billions of doses have been administered globally, significantly impacting the course of the pandemic ^[Summary of video content]",
+    "sentences": [
+      "The COVID-19 vaccines are a series of vaccines designed to provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), the virus that causes coronavirus disease 2019 (COVID-19)",
+      "Development of these vaccines began in early 2020, following the outbreak of the COVID-19 pandemic, with several vaccines achieving emergency use authorization within a year of the virus's identification",
+      "Various technologies are employed in these vaccines, including mRNA, viral vectors, protein subunits, and inactivated viruses, each aiming to elicit an immune response that can prevent infection or reduce the severity of the disease",
+      "As of 2023, billions of doses have been administered globally, significantly impacting the course of the pandemic",
+      "^[Summary of video content]"
+    ],
+    "claims": [
+      [
+        "The COVID-19 vaccines are a series of vaccines designed to provide acquired immunity against severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), the virus that causes coronavirus disease 2019 (COVID-19)"
+      ],
+      [
+        "Development of these vaccines began in early 2020, following the outbreak of the COVID-19 pandemic, with several vaccines achieving emergency use authorization within a year of the virus's identification"
+      ],
+      [
+        "Various technologies are employed in these vaccines, including mRNA, viral vectors, protein subunits, and inactivated viruses, each aiming to elicit an immune response that can prevent infection or reduce the severity of the disease"
+      ],
+      [
+        "As of 2023, billions of doses have been administered globally, significantly impacting the course of the pandemic"
+      ],
+      [
+        "^[Summary of video content]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/ISv0YMiDeUw.mp4"
+      ],
+      [
+        "videos/nhb1zIYXUP8.mp4"
+      ],
+      [
+        "videos/z_gDaX1O7M8.mp4"
+      ],
+      [
+        "videos/ISv0YMiDeUw.mp4"
+      ],
+      [
+        "videos/RVWPsdAh-o0.mp4"
+      ]
+    ]
+  },
+  "93rd_Academy_Awards": {
+    "prediction": "The 93rd Academy Awards, presented by the Academy of Motion Picture Arts and Sciences (AMPAS), honored the best films of 2020 and early 2021 The ceremony was held on April 25, 2021, at both the Dolby Theatre and Union Station in Los Angeles, California, marking a departure from the traditional single venue due to the ongoing COVID-19 pandemic \"Nomadland\" directed by Chlo\u00e9 Zhao won the award for Best Picture, making Zhao the first woman of color and second woman overall to win Best Director The film also secured Zhao the Best Director award, and Frances McDormand won Best Actress for her performance in the film Anthony Hopkins posthumously won Best Actor for his role in \"The Father,\" while Youn Yuh-jung and Daniel Kaluuya were awarded Best Supporting Actress and Best Supporting Actor, respectively, for their performances in \"Minari\" and \"Judas and the Black Messiah \" The ceremony featured a reduced number of attendees and strict health protocols to ensure safety during the pandemic",
+    "sentences": [
+      "The 93rd Academy Awards, presented by the Academy of Motion Picture Arts and Sciences (AMPAS), honored the best films of 2020 and early 2021",
+      "The ceremony was held on April 25, 2021, at both the Dolby Theatre and Union Station in Los Angeles, California, marking a departure from the traditional single venue due to the ongoing COVID-19 pandemic",
+      "\"Nomadland\" directed by Chlo\u00e9 Zhao won the award for Best Picture, making Zhao the first woman of color and second woman overall to win Best Director",
+      "The film also secured Zhao the Best Director award, and Frances McDormand won Best Actress for her performance in the film",
+      "Anthony Hopkins posthumously won Best Actor for his role in \"The Father,\" while Youn Yuh-jung and Daniel Kaluuya were awarded Best Supporting Actress and Best Supporting Actor, respectively, for their performances in \"Minari\" and \"Judas and the Black Messiah",
+      "\" The ceremony featured a reduced number of attendees and strict health protocols to ensure safety during the pandemic"
+    ],
+    "claims": [
+      [
+        "The 93rd Academy Awards, presented by the Academy of Motion Picture Arts and Sciences (AMPAS), honored the best films of 2020 and early 2021"
+      ],
+      [
+        "The ceremony was held on April 25, 2021, at both the Dolby Theatre and Union Station in Los Angeles, California, marking a departure from the traditional single venue due to the ongoing COVID-19 pandemic"
+      ],
+      [
+        "\"Nomadland\" directed by Chlo\u00e9 Zhao won the award for Best Picture, making Zhao the first woman of color and second woman overall to win Best Director"
+      ],
+      [
+        "The film also secured Zhao the Best Director award, and Frances McDormand won Best Actress for her performance in the film"
+      ],
+      [
+        "Anthony Hopkins posthumously won Best Actor for his role in \"The Father,\" while Youn Yuh-jung and Daniel Kaluuya were awarded Best Supporting Actress and Best Supporting Actor, respectively, for their performances in \"Minari\" and \"Judas and the Black Messiah"
+      ],
+      [
+        "\" The ceremony featured a reduced number of attendees and strict health protocols to ensure safety during the pandemic"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/MlfqkbOh9H4.mp4"
+      ],
+      [
+        "videos/MlfqkbOh9H4.mp4"
+      ],
+      [
+        "videos/7kgZBPZCsSQ.mp4"
+      ],
+      [
+        "videos/K2BljjLtfVw.mp4"
+      ],
+      [
+        "videos/7kgZBPZCsSQ.mp4"
+      ],
+      [
+        "videos/z2i5akxHlYE.mp4",
+        "videos/7kgZBPZCsSQ.mp4"
+      ]
+    ]
+  },
+  "2021_Israel\u2013Palestine_crisis": {
+    "prediction": "The 2021 Israel\u2013Palestine crisis was a period of heightened conflict between Israel and Palestinian militant groups, primarily Hamas, which began in early May 2021 and lasted until a ceasefire was declared on 21 May The crisis was triggered by a series of events, including tensions over the planned evictions of Palestinian residents from the East Jerusalem neighborhood of Sheikh Jarrah, and clashes at the Al-Aqsa Mosque compound during the Muslim holy month of Ramadan These events escalated into a full-scale military confrontation, characterized by rocket attacks from Gaza into Israeli territory and Israeli airstrikes targeting Hamas infrastructure in Gaza The conflict resulted in significant civilian casualties and damage to infrastructure on both sides, with particularly severe impacts in Gaza International efforts to mediate a ceasefire were successful, leading to a de-escalation of hostilities However, the underlying issues that sparked the crisis remain unresolved, leaving the potential for future conflicts",
+    "sentences": [
+      "The 2021 Israel\u2013Palestine crisis was a period of heightened conflict between Israel and Palestinian militant groups, primarily Hamas, which began in early May 2021 and lasted until a ceasefire was declared on 21 May",
+      "The crisis was triggered by a series of events, including tensions over the planned evictions of Palestinian residents from the East Jerusalem neighborhood of Sheikh Jarrah, and clashes at the Al-Aqsa Mosque compound during the Muslim holy month of Ramadan",
+      "These events escalated into a full-scale military confrontation, characterized by rocket attacks from Gaza into Israeli territory and Israeli airstrikes targeting Hamas infrastructure in Gaza",
+      "The conflict resulted in significant civilian casualties and damage to infrastructure on both sides, with particularly severe impacts in Gaza",
+      "International efforts to mediate a ceasefire were successful, leading to a de-escalation of hostilities",
+      "However, the underlying issues that sparked the crisis remain unresolved, leaving the potential for future conflicts"
+    ],
+    "claims": [
+      [
+        "The 2021 Israel\u2013Palestine crisis was a period of heightened conflict between Israel and Palestinian militant groups, primarily Hamas, which began in early May 2021 and lasted until a ceasefire was declared on 21 May"
+      ],
+      [
+        "The crisis was triggered by a series of events, including tensions over the planned evictions of Palestinian residents from the East Jerusalem neighborhood of Sheikh Jarrah, and clashes at the Al-Aqsa Mosque compound during the Muslim holy month of Ramadan"
+      ],
+      [
+        "These events escalated into a full-scale military confrontation, characterized by rocket attacks from Gaza into Israeli territory and Israeli airstrikes targeting Hamas infrastructure in Gaza"
+      ],
+      [
+        "The conflict resulted in significant civilian casualties and damage to infrastructure on both sides, with particularly severe impacts in Gaza"
+      ],
+      [
+        "International efforts to mediate a ceasefire were successful, leading to a de-escalation of hostilities"
+      ],
+      [
+        "However, the underlying issues that sparked the crisis remain unresolved, leaving the potential for future conflicts"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ],
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ],
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ],
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ],
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ],
+      [
+        "videos/e8rhdKVQLn0.mp4"
+      ]
+    ]
+  },
+  "Mars_2020": {
+    "prediction": "The Mars 2020 mission is a space exploration mission conducted by NASA, which launched an advanced rover named Perseverance to the surface of Mars The primary objectives of the mission are to seek signs of ancient life and to collect samples of rock and regolith (broken rock and soil) for possible return to Earth by a future mission Perseverance, equipped with a suite of scientific instruments, landed in Jezero Crater on February 18, 2021, after a nearly seven-month journey through space The mission also carried the Ingenuity Mars Helicopter, the first aircraft to achieve powered flight on another planet, which successfully performed several test flights in April 2021 These achievements mark significant milestones in the exploration and understanding of Mars",
+    "sentences": [
+      "The Mars 2020 mission is a space exploration mission conducted by NASA, which launched an advanced rover named Perseverance to the surface of Mars",
+      "The primary objectives of the mission are to seek signs of ancient life and to collect samples of rock and regolith (broken rock and soil) for possible return to Earth by a future mission",
+      "Perseverance, equipped with a suite of scientific instruments, landed in Jezero Crater on February 18, 2021, after a nearly seven-month journey through space",
+      "The mission also carried the Ingenuity Mars Helicopter, the first aircraft to achieve powered flight on another planet, which successfully performed several test flights in April 2021",
+      "These achievements mark significant milestones in the exploration and understanding of Mars"
+    ],
+    "claims": [
+      [
+        "The Mars 2020 mission is a space exploration mission conducted by NASA, which launched an advanced rover named Perseverance to the surface of Mars"
+      ],
+      [
+        "The primary objectives of the mission are to seek signs of ancient life and to collect samples of rock and regolith (broken rock and soil) for possible return to Earth by a future mission"
+      ],
+      [
+        "Perseverance, equipped with a suite of scientific instruments, landed in Jezero Crater on February 18, 2021, after a nearly seven-month journey through space"
+      ],
+      [
+        "The mission also carried the Ingenuity Mars Helicopter, the first aircraft to achieve powered flight on another planet, which successfully performed several test flights in April 2021"
+      ],
+      [
+        "These achievements mark significant milestones in the exploration and understanding of Mars"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1364538291907747844.mp4"
+      ],
+      [
+        "videos/1364538291907747844.mp4"
+      ],
+      [
+        "videos/1364538291907747844.mp4"
+      ],
+      [
+        "videos/1364538291907747844.mp4"
+      ],
+      [
+        "videos/1364538291907747844.mp4"
+      ]
+    ]
+  },
+  "July_2022_United_Kingdom_government_crisis": {
+    "prediction": "The July 2022 United Kingdom government crisis was a period of political turmoil that began with the resignation of Chancellor of the Exchequer Rishi Sunak and Health Secretary Sajid Javid from Prime Minister Boris Johnson's cabinet on 5 July 2022, following allegations of sexual misconduct against a government appointee, Chris Kwarteng, who was subsequently cleared of the accusations by an internal investigation ^ This mass resignation sparked a wave of further departures from the government, leading to significant instability within the Conservative Party and calls for Johnson's resignation ^ Despite initial resistance, Johnson announced on 7 July 2022 that he would step down as leader of the Conservative Party by the autumn but would remain as Prime Minister until a successor was chosen ^ The crisis highlighted deep divisions within the party and raised questions about leadership and accountability in British politics ^",
+    "sentences": [
+      "The July 2022 United Kingdom government crisis was a period of political turmoil that began with the resignation of Chancellor of the Exchequer Rishi Sunak and Health Secretary Sajid Javid from Prime Minister Boris Johnson's cabinet on 5 July 2022, following allegations of sexual misconduct against a government appointee, Chris Kwarteng, who was subsequently cleared of the accusations by an internal investigation",
+      "^ This mass resignation sparked a wave of further departures from the government, leading to significant instability within the Conservative Party and calls for Johnson's resignation",
+      "^ Despite initial resistance, Johnson announced on 7 July 2022 that he would step down as leader of the Conservative Party by the autumn but would remain as Prime Minister until a successor was chosen",
+      "^ The crisis highlighted deep divisions within the party and raised questions about leadership and accountability in British politics",
+      "^"
+    ],
+    "claims": [
+      [
+        "The July 2022 United Kingdom government crisis was a period of political turmoil that began with the resignation of Chancellor of the Exchequer Rishi Sunak and Health Secretary Sajid Javid from Prime Minister Boris Johnson's cabinet on 5 July 2022, following allegations of sexual misconduct against a government appointee, Chris Kwarteng, who was subsequently cleared of the accusations by an internal investigation"
+      ],
+      [
+        "^ This mass resignation sparked a wave of further departures from the government, leading to significant instability within the Conservative Party and calls for Johnson's resignation"
+      ],
+      [
+        "^ Despite initial resistance, Johnson announced on 7 July 2022 that he would step down as leader of the Conservative Party by the autumn but would remain as Prime Minister until a successor was chosen"
+      ],
+      [
+        "^ The crisis highlighted deep divisions within the party and raised questions about leadership and accountability in British politics"
+      ],
+      [
+        "^"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1544633088420245504.mp4"
+      ],
+      [
+        "videos/1545098586689609730.mp4"
+      ],
+      [
+        "videos/1545098586689609730.mp4"
+      ],
+      [
+        "videos/1544678875833446400.mp4"
+      ],
+      [
+        "videos/1544996118223900672.mp4"
+      ]
+    ]
+  },
+  "Project_Natick": {
+    "prediction": "Project Natick is an initiative by Microsoft aimed at researching the feasibility of underwater data centers, which could provide faster internet connections to coastal cities and reduce energy costs through natural cooling methods The project began in 2014 and involves the deployment of self-sufficient, submarine-like data centers that can operate for years without maintenance In 2018, Microsoft deployed a 40-foot long data center capsule off the coast of Scotland, which was powered by renewable energy from the Orkney Islands This deployment was part of Phase II of the project and aimed to test the practicality and environmental impact of underwater data centers over a two-year period The results of this phase indicated that the underwater data centers were not only reliable but also had a lower failure rate compared to land-based data centers The success of Project Natick has the potential to revolutionize the way data centers are built and operated, offering a sustainable solution to the growing demand for cloud computing resources",
+    "sentences": [
+      "Project Natick is an initiative by Microsoft aimed at researching the feasibility of underwater data centers, which could provide faster internet connections to coastal cities and reduce energy costs through natural cooling methods",
+      "The project began in 2014 and involves the deployment of self-sufficient, submarine-like data centers that can operate for years without maintenance",
+      "In 2018, Microsoft deployed a 40-foot long data center capsule off the coast of Scotland, which was powered by renewable energy from the Orkney Islands",
+      "This deployment was part of Phase II of the project and aimed to test the practicality and environmental impact of underwater data centers over a two-year period",
+      "The results of this phase indicated that the underwater data centers were not only reliable but also had a lower failure rate compared to land-based data centers",
+      "The success of Project Natick has the potential to revolutionize the way data centers are built and operated, offering a sustainable solution to the growing demand for cloud computing resources"
+    ],
+    "claims": [
+      [
+        "Project Natick is an initiative by Microsoft aimed at researching the feasibility of underwater data centers, which could provide faster internet connections to coastal cities and reduce energy costs through natural cooling methods"
+      ],
+      [
+        "The project began in 2014 and involves the deployment of self-sufficient, submarine-like data centers that can operate for years without maintenance"
+      ],
+      [
+        "In 2018, Microsoft deployed a 40-foot long data center capsule off the coast of Scotland, which was powered by renewable energy from the Orkney Islands"
+      ],
+      [
+        "This deployment was part of Phase II of the project and aimed to test the practicality and environmental impact of underwater data centers over a two-year period"
+      ],
+      [
+        "The results of this phase indicated that the underwater data centers were not only reliable but also had a lower failure rate compared to land-based data centers"
+      ],
+      [
+        "The success of Project Natick has the potential to revolutionize the way data centers are built and operated, offering a sustainable solution to the growing demand for cloud computing resources"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ],
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ],
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ],
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ],
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ],
+      [
+        "videos/mV7Ef27sFhU.mp4"
+      ]
+    ]
+  },
+  "First_impeachment_of_Donald_Trump": {
+    "prediction": "The first impeachment of Donald Trump, the 45th President of the United States, began on September 24, 2019, when the House of Representatives launched a formal impeachment inquiry against him The inquiry focused on allegations that Trump had abused his power by soliciting foreign interference in the 2020 United States presidential election from Ukraine, specifically by withholding military aid and a White House meeting as leverage to pressure Ukrainian President Volodymyr Zelensky to announce investigations into Joe Biden and his son Hunter, as well as a discredited theory about the 2016 Democratic Party email server hack On December 18, 2019, the House impeached Trump on two articles: abuse of power and obstruction of Congress The articles were subsequently sent to the Senate, where a trial was held beginning on January 16, 2020 On February 5, 2020, Trump was acquitted on both charges, with no Republican senator voting to convict him on either article",
+    "sentences": [
+      "The first impeachment of Donald Trump, the 45th President of the United States, began on September 24, 2019, when the House of Representatives launched a formal impeachment inquiry against him",
+      "The inquiry focused on allegations that Trump had abused his power by soliciting foreign interference in the 2020 United States presidential election from Ukraine, specifically by withholding military aid and a White House meeting as leverage to pressure Ukrainian President Volodymyr Zelensky to announce investigations into Joe Biden and his son Hunter, as well as a discredited theory about the 2016 Democratic Party email server hack",
+      "On December 18, 2019, the House impeached Trump on two articles: abuse of power and obstruction of Congress",
+      "The articles were subsequently sent to the Senate, where a trial was held beginning on January 16, 2020",
+      "On February 5, 2020, Trump was acquitted on both charges, with no Republican senator voting to convict him on either article"
+    ],
+    "claims": [
+      [
+        "The first impeachment of Donald Trump, the 45th President of the United States, began on September 24, 2019, when the House of Representatives launched a formal impeachment inquiry against him"
+      ],
+      [
+        "The inquiry focused on allegations that Trump had abused his power by soliciting foreign interference in the 2020 United States presidential election from Ukraine, specifically by withholding military aid and a White House meeting as leverage to pressure Ukrainian President Volodymyr Zelensky to announce investigations into Joe Biden and his son Hunter, as well as a discredited theory about the 2016 Democratic Party email server hack"
+      ],
+      [
+        "On December 18, 2019, the House impeached Trump on two articles: abuse of power and obstruction of Congress"
+      ],
+      [
+        "The articles were subsequently sent to the Senate, where a trial was held beginning on January 16, 2020"
+      ],
+      [
+        "On February 5, 2020, Trump was acquitted on both charges, with no Republican senator voting to convict him on either article"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/L-fUpKJmMX8.mp4"
+      ],
+      [
+        "videos/3HGRS3c5tfE.mp4"
+      ],
+      [
+        "videos/L-fUpKJmMX8.mp4"
+      ],
+      [
+        "videos/L-fUpKJmMX8.mp4"
+      ],
+      [
+        "videos/L-fUpKJmMX8.mp4",
+        "videos/DLy0jqWhbqU.mp4"
+      ]
+    ]
+  },
+  "2019_Townsville_flood": {
+    "prediction": "The 2019 Townsville flood was a significant flooding event that affected the city of Townsville, Queensland, Australia, in late January and early February 2019 The flooding was caused by heavy rainfall from a slow-moving monsoonal low pressure system, which led to the Ross River Dam reaching its highest level since it was built in 1963 Over 4,000 homes were evacuated as the floodwaters inundated parts of the city, causing widespread damage to infrastructure and property The flood also had a significant impact on the local environment, with reports of freshwater crocodiles being displaced into suburban areas Emergency services and volunteers played a crucial role in rescue and relief efforts, with the Australian Defence Force providing additional support The total cost of the disaster was estimated to be in the hundreds of millions of dollars, making it one of the most costly natural disasters in Queensland's history",
+    "sentences": [
+      "The 2019 Townsville flood was a significant flooding event that affected the city of Townsville, Queensland, Australia, in late January and early February 2019",
+      "The flooding was caused by heavy rainfall from a slow-moving monsoonal low pressure system, which led to the Ross River Dam reaching its highest level since it was built in 1963",
+      "Over 4,000 homes were evacuated as the floodwaters inundated parts of the city, causing widespread damage to infrastructure and property",
+      "The flood also had a significant impact on the local environment, with reports of freshwater crocodiles being displaced into suburban areas",
+      "Emergency services and volunteers played a crucial role in rescue and relief efforts, with the Australian Defence Force providing additional support",
+      "The total cost of the disaster was estimated to be in the hundreds of millions of dollars, making it one of the most costly natural disasters in Queensland's history"
+    ],
+    "claims": [
+      [
+        "The 2019 Townsville flood was a significant flooding event that affected the city of Townsville, Queensland, Australia, in late January and early February 2019"
+      ],
+      [
+        "The flooding was caused by heavy rainfall from a slow-moving monsoonal low pressure system, which led to the Ross River Dam reaching its highest level since it was built in 1963"
+      ],
+      [
+        "Over 4,000 homes were evacuated as the floodwaters inundated parts of the city, causing widespread damage to infrastructure and property"
+      ],
+      [
+        "The flood also had a significant impact on the local environment, with reports of freshwater crocodiles being displaced into suburban areas"
+      ],
+      [
+        "Emergency services and volunteers played a crucial role in rescue and relief efforts, with the Australian Defence Force providing additional support"
+      ],
+      [
+        "The total cost of the disaster was estimated to be in the hundreds of millions of dollars, making it one of the most costly natural disasters in Queensland's history"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ],
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ],
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ],
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ],
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ],
+      [
+        "videos/qDUDMd_yfgk.mp4"
+      ]
+    ]
+  },
+  "2022_Wimbledon_Championships": {
+    "prediction": "The 2022 Wimbledon Championships was a major tennis tournament held at the All England Lawn Tennis and Croquet Club in Wimbledon, London, from 27 June to 10 July 2022 This edition marked the 135th staging of the Championships and was the third Grand Slam tournament of the year Novak Djokovic won the men's singles title, defeating Nick Kyrgios in the final, extending his record to seven Wimbledon titles and 21 Grand Slam titles overall Ons Jabeur and Elena Rybakina contested the women's singles final, with Rybakina emerging victorious, claiming her first Grand Slam title The mixed doubles title was won by Ivan Dodig and Mirjana Lu\u010di\u0107-Baroni, while the men's doubles trophy went to Rajeev Ram and Joe Salisbury, and the women's doubles title was secured by Barbora Krej\u010d\u00edkov\u00e1 and Kate\u0159ina Siniakov\u00e1",
+    "sentences": [
+      "The 2022 Wimbledon Championships was a major tennis tournament held at the All England Lawn Tennis and Croquet Club in Wimbledon, London, from 27 June to 10 July 2022",
+      "This edition marked the 135th staging of the Championships and was the third Grand Slam tournament of the year",
+      "Novak Djokovic won the men's singles title, defeating Nick Kyrgios in the final, extending his record to seven Wimbledon titles and 21 Grand Slam titles overall",
+      "Ons Jabeur and Elena Rybakina contested the women's singles final, with Rybakina emerging victorious, claiming her first Grand Slam title",
+      "The mixed doubles title was won by Ivan Dodig and Mirjana Lu\u010di\u0107-Baroni, while the men's doubles trophy went to Rajeev Ram and Joe Salisbury, and the women's doubles title was secured by Barbora Krej\u010d\u00edkov\u00e1 and Kate\u0159ina Siniakov\u00e1"
+    ],
+    "claims": [
+      [
+        "The 2022 Wimbledon Championships was a major tennis tournament held at the All England Lawn Tennis and Croquet Club in Wimbledon, London, from 27 June to 10 July 2022"
+      ],
+      [
+        "This edition marked the 135th staging of the Championships and was the third Grand Slam tournament of the year"
+      ],
+      [
+        "Novak Djokovic won the men's singles title, defeating Nick Kyrgios in the final, extending his record to seven Wimbledon titles and 21 Grand Slam titles overall"
+      ],
+      [
+        "Ons Jabeur and Elena Rybakina contested the women's singles final, with Rybakina emerging victorious, claiming her first Grand Slam title"
+      ],
+      [
+        "The mixed doubles title was won by Ivan Dodig and Mirjana Lu\u010di\u0107-Baroni, while the men's doubles trophy went to Rajeev Ram and Joe Salisbury, and the women's doubles title was secured by Barbora Krej\u010d\u00edkov\u00e1 and Kate\u0159ina Siniakov\u00e1"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1545741572226048000.mp4"
+      ],
+      [
+        "videos/1545741572226048000.mp4"
+      ],
+      [
+        "videos/2PT5_xcmOL8.mp4"
+      ],
+      [
+        "videos/xQ6d9mm5NNg.mp4"
+      ],
+      [
+        "videos/2PT5_xcmOL8.mp4",
+        "videos/1546169103605501953.mp4"
+      ]
+    ]
+  },
+  "Trans-Pacific_Partnership": {
+    "prediction": "The Trans-Pacific Partnership (TPP) was a proposed trade agreement between 12 Pacific Rim countries: Australia, Brunei, Canada, Chile, Japan, Malaysia, Mexico, New Zealand, Peru, Singapore, the United States, and Vietnam Negotiations for the TPP were concluded in October 2015, and the agreement was signed on 4 February 2016 The primary aim of the TPP was to deepen economic ties between these nations, reduce barriers to trade, and establish an investor-state dispute settlement mechanism However, the agreement faced significant opposition and criticism, particularly in the United States, leading to its withdrawal from the pact by President Donald Trump in January 2017 Following the U S withdrawal, the remaining 11 countries re-negotiated and signed a modified version of the agreement, known as the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP), which came into effect on 30 December 2018",
+    "sentences": [
+      "The Trans-Pacific Partnership (TPP) was a proposed trade agreement between 12 Pacific Rim countries: Australia, Brunei, Canada, Chile, Japan, Malaysia, Mexico, New Zealand, Peru, Singapore, the United States, and Vietnam",
+      "Negotiations for the TPP were concluded in October 2015, and the agreement was signed on 4 February 2016",
+      "The primary aim of the TPP was to deepen economic ties between these nations, reduce barriers to trade, and establish an investor-state dispute settlement mechanism",
+      "However, the agreement faced significant opposition and criticism, particularly in the United States, leading to its withdrawal from the pact by President Donald Trump in January 2017",
+      "Following the U",
+      "S",
+      "withdrawal, the remaining 11 countries re-negotiated and signed a modified version of the agreement, known as the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP), which came into effect on 30 December 2018"
+    ],
+    "claims": [
+      [
+        "The Trans-Pacific Partnership (TPP) was a proposed trade agreement between 12 Pacific Rim countries: Australia, Brunei, Canada, Chile, Japan, Malaysia, Mexico, New Zealand, Peru, Singapore, the United States, and Vietnam"
+      ],
+      [
+        "Negotiations for the TPP were concluded in October 2015, and the agreement was signed on 4 February 2016"
+      ],
+      [
+        "The primary aim of the TPP was to deepen economic ties between these nations, reduce barriers to trade, and establish an investor-state dispute settlement mechanism"
+      ],
+      [
+        "However, the agreement faced significant opposition and criticism, particularly in the United States, leading to its withdrawal from the pact by President Donald Trump in January 2017"
+      ],
+      [
+        "Following the U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "withdrawal, the remaining 11 countries re-negotiated and signed a modified version of the agreement, known as the Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP), which came into effect on 30 December 2018"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ],
+      [
+        "videos/e0A2pZePw6I.mp4"
+      ]
+    ]
+  },
+  "2022_Southwest_Airlines_scheduling_crisis": {
+    "prediction": "The 2022 Southwest Airlines scheduling crisis was a significant operational disruption affecting the airline's flight schedule and passengers during the holiday season Beginning on December 21, 2022, severe weather conditions exacerbated existing issues with crew scheduling and aircraft maintenance, leading to widespread cancellations and delays across Southwest's network By the end of December, the airline had canceled thousands of flights, stranding many travelers and causing substantial inconvenience and financial losses In response to the crisis, Southwest Airlines implemented emergency measures, including waiving change fees and providing accommodations for affected passengers The company also faced intense scrutiny from customers, regulators, and lawmakers, prompting a review of its operational practices and a commitment to improve reliability and customer service [1607502615994306560.mp4,0.29]",
+    "sentences": [
+      "The 2022 Southwest Airlines scheduling crisis was a significant operational disruption affecting the airline's flight schedule and passengers during the holiday season",
+      "Beginning on December 21, 2022, severe weather conditions exacerbated existing issues with crew scheduling and aircraft maintenance, leading to widespread cancellations and delays across Southwest's network",
+      "By the end of December, the airline had canceled thousands of flights, stranding many travelers and causing substantial inconvenience and financial losses",
+      "In response to the crisis, Southwest Airlines implemented emergency measures, including waiving change fees and providing accommodations for affected passengers",
+      "The company also faced intense scrutiny from customers, regulators, and lawmakers, prompting a review of its operational practices and a commitment to improve reliability and customer service",
+      "[1607502615994306560.mp4,0.29]"
+    ],
+    "claims": [
+      [
+        "The 2022 Southwest Airlines scheduling crisis was a significant operational disruption affecting the airline's flight schedule and passengers during the holiday season"
+      ],
+      [
+        "Beginning on December 21, 2022, severe weather conditions exacerbated existing issues with crew scheduling and aircraft maintenance, leading to widespread cancellations and delays across Southwest's network"
+      ],
+      [
+        "By the end of December, the airline had canceled thousands of flights, stranding many travelers and causing substantial inconvenience and financial losses"
+      ],
+      [
+        "In response to the crisis, Southwest Airlines implemented emergency measures, including waiving change fees and providing accommodations for affected passengers"
+      ],
+      [
+        "The company also faced intense scrutiny from customers, regulators, and lawmakers, prompting a review of its operational practices and a commitment to improve reliability and customer service"
+      ],
+      [
+        "[1607502615994306560.mp4,0.29]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1607502615994306560.mp4"
+      ],
+      [
+        "videos/1607502615994306560.mp4"
+      ],
+      [
+        "videos/1607502615994306560.mp4"
+      ],
+      [
+        "videos/1607502615994306560.mp4"
+      ],
+      [
+        "videos/1607502615994306560.mp4"
+      ],
+      []
+    ]
+  },
+  "Hurricane_Irma": {
+    "prediction": "Hurricane Irma was an extremely powerful and catastrophic Cape-Verde hurricane, the second costliest tropical cyclone on record at the time, and the most intense hurricane to strike the United States since Charley in 2004 Originating from a tropical wave that emerged off the coast of Africa on August 30, 2017, the system gradually organized and intensified into a Category 5 hurricane by September 5, reaching peak intensity with maximum sustained winds of 180 mph (285 km/h) and a minimum central pressure of 914 millibars (27 0 inHg) Irma maintained this intensity for 3 consecutive days, the longest such period on record for a tropical cyclone globally The hurricane caused extensive damage across the Caribbean and the southeastern United States, particularly in the U S Virgin Islands, Puerto Rico, and Florida, where it made landfall as a Category 4 storm on September 10 In total, Irma resulted in at least 134 deaths and caused over $65 billion in damages, making it one of the deadliest and costliest hurricanes in recorded history",
+    "sentences": [
+      "Hurricane Irma was an extremely powerful and catastrophic Cape-Verde hurricane, the second costliest tropical cyclone on record at the time, and the most intense hurricane to strike the United States since Charley in 2004",
+      "Originating from a tropical wave that emerged off the coast of Africa on August 30, 2017, the system gradually organized and intensified into a Category 5 hurricane by September 5, reaching peak intensity with maximum sustained winds of 180 mph (285 km/h) and a minimum central pressure of 914 millibars (27",
+      "0 inHg)",
+      "Irma maintained this intensity for 3 consecutive days, the longest such period on record for a tropical cyclone globally",
+      "The hurricane caused extensive damage across the Caribbean and the southeastern United States, particularly in the U",
+      "S",
+      "Virgin Islands, Puerto Rico, and Florida, where it made landfall as a Category 4 storm on September 10",
+      "In total, Irma resulted in at least 134 deaths and caused over $65 billion in damages, making it one of the deadliest and costliest hurricanes in recorded history"
+    ],
+    "claims": [
+      [
+        "Hurricane Irma was an extremely powerful and catastrophic Cape-Verde hurricane, the second costliest tropical cyclone on record at the time, and the most intense hurricane to strike the United States since Charley in 2004"
+      ],
+      [
+        "Originating from a tropical wave that emerged off the coast of Africa on August 30, 2017, the system gradually organized and intensified into a Category 5 hurricane by September 5, reaching peak intensity with maximum sustained winds of 180 mph (285 km/h) and a minimum central pressure of 914 millibars (27"
+      ],
+      [
+        "0 inHg)"
+      ],
+      [
+        "Irma maintained this intensity for 3 consecutive days, the longest such period on record for a tropical cyclone globally"
+      ],
+      [
+        "The hurricane caused extensive damage across the Caribbean and the southeastern United States, particularly in the U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "Virgin Islands, Puerto Rico, and Florida, where it made landfall as a Category 4 storm on September 10"
+      ],
+      [
+        "In total, Irma resulted in at least 134 deaths and caused over $65 billion in damages, making it one of the deadliest and costliest hurricanes in recorded history"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/0fXN4hBjQQg.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/dA5qYrboTUE.mp4"
+      ],
+      [
+        "videos/0fXN4hBjQQg.mp4",
+        "videos/dA5qYrboTUE.mp4"
+      ]
+    ]
+  },
+  "2022_COVID-19_protests_in_China": {
+    "prediction": "The 2022 COVID-19 protests in China were a series of demonstrations that occurred across several major cities in response to the country's strict zero-COVID policy These protests, which began in late November, marked some of the largest public displays of dissent in China in recent years, with citizens expressing frustration over prolonged lockdowns, mandatory quarantine measures, and the economic and social impacts of these policies The protests were initially sparked by a deadly fire in Urumqi, Xinjiang, which was blamed on lockdown restrictions that prevented residents from escaping the building Demonstrators called for an end to the zero-COVID strategy and demanded greater transparency and accountability from the government Despite the widespread nature of the protests, official media coverage was limited, and authorities quickly moved to suppress the demonstrations and arrest participants",
+    "sentences": [
+      "The 2022 COVID-19 protests in China were a series of demonstrations that occurred across several major cities in response to the country's strict zero-COVID policy",
+      "These protests, which began in late November, marked some of the largest public displays of dissent in China in recent years, with citizens expressing frustration over prolonged lockdowns, mandatory quarantine measures, and the economic and social impacts of these policies",
+      "The protests were initially sparked by a deadly fire in Urumqi, Xinjiang, which was blamed on lockdown restrictions that prevented residents from escaping the building",
+      "Demonstrators called for an end to the zero-COVID strategy and demanded greater transparency and accountability from the government",
+      "Despite the widespread nature of the protests, official media coverage was limited, and authorities quickly moved to suppress the demonstrations and arrest participants"
+    ],
+    "claims": [
+      [
+        "The 2022 COVID-19 protests in China were a series of demonstrations that occurred across several major cities in response to the country's strict zero-COVID policy"
+      ],
+      [
+        "These protests, which began in late November, marked some of the largest public displays of dissent in China in recent years, with citizens expressing frustration over prolonged lockdowns, mandatory quarantine measures, and the economic and social impacts of these policies"
+      ],
+      [
+        "The protests were initially sparked by a deadly fire in Urumqi, Xinjiang, which was blamed on lockdown restrictions that prevented residents from escaping the building"
+      ],
+      [
+        "Demonstrators called for an end to the zero-COVID strategy and demanded greater transparency and accountability from the government"
+      ],
+      [
+        "Despite the widespread nature of the protests, official media coverage was limited, and authorities quickly moved to suppress the demonstrations and arrest participants"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/mw-3yeGH4DY.mp4"
+      ],
+      [
+        "videos/mw-3yeGH4DY.mp4"
+      ],
+      [
+        "videos/mw-3yeGH4DY.mp4"
+      ],
+      [
+        "videos/mw-3yeGH4DY.mp4"
+      ],
+      [
+        "videos/mw-3yeGH4DY.mp4"
+      ]
+    ]
+  },
+  "Viktor_Bout\u2013Brittney_Griner_prisoner_exchange": {
+    "prediction": "The Viktor Bout\u2013Brittney Griner prisoner exchange was a diplomatic transaction that took place on December 8, 2022, where American basketball player Brittney Griner was released from Russian custody in exchange for Russian arms dealer Viktor Bout Griner, who had been detained in Russia since February 2022 on drug smuggling charges, was exchanged for Bout, who had been serving a 25-year prison sentence in the United States for conspiracy to kill U S citizens and for providing material support to a foreign terrorist organization The swap, which occurred at an Abu Dhabi airport, marked the culmination of months of negotiations and high-level discussions between the United States and Russia [rn51r-omfH8.mp4,0.24]",
+    "sentences": [
+      "The Viktor Bout\u2013Brittney Griner prisoner exchange was a diplomatic transaction that took place on December 8, 2022, where American basketball player Brittney Griner was released from Russian custody in exchange for Russian arms dealer Viktor Bout",
+      "Griner, who had been detained in Russia since February 2022 on drug smuggling charges, was exchanged for Bout, who had been serving a 25-year prison sentence in the United States for conspiracy to kill U",
+      "S",
+      "citizens and for providing material support to a foreign terrorist organization",
+      "The swap, which occurred at an Abu Dhabi airport, marked the culmination of months of negotiations and high-level discussions between the United States and Russia",
+      "[rn51r-omfH8.mp4,0.24]"
+    ],
+    "claims": [
+      [
+        "The Viktor Bout\u2013Brittney Griner prisoner exchange was a diplomatic transaction that took place on December 8, 2022, where American basketball player Brittney Griner was released from Russian custody in exchange for Russian arms dealer Viktor Bout"
+      ],
+      [
+        "Griner, who had been detained in Russia since February 2022 on drug smuggling charges, was exchanged for Bout, who had been serving a 25-year prison sentence in the United States for conspiracy to kill U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "citizens and for providing material support to a foreign terrorist organization"
+      ],
+      [
+        "The swap, which occurred at an Abu Dhabi airport, marked the culmination of months of negotiations and high-level discussions between the United States and Russia"
+      ],
+      [
+        "[rn51r-omfH8.mp4,0.24]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/rn51r-omfH8.mp4"
+      ],
+      [
+        "videos/rn51r-omfH8.mp4"
+      ],
+      [
+        "videos/rn51r-omfH8.mp4"
+      ],
+      [
+        "videos/rn51r-omfH8.mp4"
+      ],
+      [
+        "videos/rn51r-omfH8.mp4"
+      ],
+      []
+    ]
+  },
+  "Inspiration4": {
+    "prediction": "Inspiration4 was a privately funded space mission that marked the first all-civilian crewed orbital flight, launching on September 15, 2021, from the Kennedy Space Center in Florida aboard a SpaceX Dragon spacecraft The mission was organized by billionaire Jared Isaacman, who purchased the flight to raise awareness and funds for St Jude Children's Research Hospital The crew consisted of four individuals: Isaacman, physician assistant Hayley Arceneaux, data engineer Chris Sembroski, and community college professor Sian Proctor During their three-day journey, the crew orbited Earth at an altitude higher than that of the International Space Station, conducting various scientific experiments and outreach activities The successful return of the crew on September 18, 2021, highlighted the potential for private citizens to participate in space exploration and contribute to scientific research",
+    "sentences": [
+      "Inspiration4 was a privately funded space mission that marked the first all-civilian crewed orbital flight, launching on September 15, 2021, from the Kennedy Space Center in Florida aboard a SpaceX Dragon spacecraft",
+      "The mission was organized by billionaire Jared Isaacman, who purchased the flight to raise awareness and funds for St",
+      "Jude Children's Research Hospital",
+      "The crew consisted of four individuals: Isaacman, physician assistant Hayley Arceneaux, data engineer Chris Sembroski, and community college professor Sian Proctor",
+      "During their three-day journey, the crew orbited Earth at an altitude higher than that of the International Space Station, conducting various scientific experiments and outreach activities",
+      "The successful return of the crew on September 18, 2021, highlighted the potential for private citizens to participate in space exploration and contribute to scientific research"
+    ],
+    "claims": [
+      [
+        "Inspiration4 was a privately funded space mission that marked the first all-civilian crewed orbital flight, launching on September 15, 2021, from the Kennedy Space Center in Florida aboard a SpaceX Dragon spacecraft"
+      ],
+      [
+        "The mission was organized by billionaire Jared Isaacman, who purchased the flight to raise awareness and funds for St"
+      ],
+      [
+        "Jude Children's Research Hospital"
+      ],
+      [
+        "The crew consisted of four individuals: Isaacman, physician assistant Hayley Arceneaux, data engineer Chris Sembroski, and community college professor Sian Proctor"
+      ],
+      [
+        "During their three-day journey, the crew orbited Earth at an altitude higher than that of the International Space Station, conducting various scientific experiments and outreach activities"
+      ],
+      [
+        "The successful return of the crew on September 18, 2021, highlighted the potential for private citizens to participate in space exploration and contribute to scientific research"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/8LBV0T4yfmU.mp4"
+      ],
+      [
+        "videos/1cJ-8N-G4S0.mp4"
+      ],
+      [
+        "videos/1cJ-8N-G4S0.mp4"
+      ],
+      [
+        "videos/ms0uJ_vn4Ww.mp4"
+      ],
+      [
+        "videos/1cJ-8N-G4S0.mp4"
+      ],
+      [
+        "videos/1cJ-8N-G4S0.mp4"
+      ]
+    ]
+  },
+  "2020_Nashville_tornado_outbreak": {
+    "prediction": "The 2020 Nashville tornado outbreak was a significant severe weather event that occurred on March 3, 2020, primarily affecting Middle Tennessee, including the state capital, Nashville A powerful EF3 tornado, with maximum wind speeds estimated at 165 mph (266 km/h), caused extensive damage across Davidson, Wilson, and Putnam counties, resulting in numerous fatalities and widespread destruction The tornado touched down just after midnight and traveled approximately 40 miles (64 km) before dissipating In addition to the fatalities, hundreds were injured, and thousands were left without power or shelter The storm system also produced several other tornadoes and severe thunderstorms across multiple states in the Southeastern United States, but the Nashville area suffered the most severe impact Recovery efforts were immediately initiated, involving local, state, and federal agencies, as well as numerous volunteer organizations The economic impact of the disaster was substantial, with damages estimated in the billions of dollars",
+    "sentences": [
+      "The 2020 Nashville tornado outbreak was a significant severe weather event that occurred on March 3, 2020, primarily affecting Middle Tennessee, including the state capital, Nashville",
+      "A powerful EF3 tornado, with maximum wind speeds estimated at 165 mph (266 km/h), caused extensive damage across Davidson, Wilson, and Putnam counties, resulting in numerous fatalities and widespread destruction",
+      "The tornado touched down just after midnight and traveled approximately 40 miles (64 km) before dissipating",
+      "In addition to the fatalities, hundreds were injured, and thousands were left without power or shelter",
+      "The storm system also produced several other tornadoes and severe thunderstorms across multiple states in the Southeastern United States, but the Nashville area suffered the most severe impact",
+      "Recovery efforts were immediately initiated, involving local, state, and federal agencies, as well as numerous volunteer organizations",
+      "The economic impact of the disaster was substantial, with damages estimated in the billions of dollars"
+    ],
+    "claims": [
+      [
+        "The 2020 Nashville tornado outbreak was a significant severe weather event that occurred on March 3, 2020, primarily affecting Middle Tennessee, including the state capital, Nashville"
+      ],
+      [
+        "A powerful EF3 tornado, with maximum wind speeds estimated at 165 mph (266 km/h), caused extensive damage across Davidson, Wilson, and Putnam counties, resulting in numerous fatalities and widespread destruction"
+      ],
+      [
+        "The tornado touched down just after midnight and traveled approximately 40 miles (64 km) before dissipating"
+      ],
+      [
+        "In addition to the fatalities, hundreds were injured, and thousands were left without power or shelter"
+      ],
+      [
+        "The storm system also produced several other tornadoes and severe thunderstorms across multiple states in the Southeastern United States, but the Nashville area suffered the most severe impact"
+      ],
+      [
+        "Recovery efforts were immediately initiated, involving local, state, and federal agencies, as well as numerous volunteer organizations"
+      ],
+      [
+        "The economic impact of the disaster was substantial, with damages estimated in the billions of dollars"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ],
+      [
+        "videos/cwl9mPPasW0.mp4"
+      ],
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ],
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ],
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ],
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ],
+      [
+        "videos/xU1eYp7vY4o.mp4"
+      ]
+    ]
+  },
+  "Acquisition_of_Twitter_by_Elon_Musk": {
+    "prediction": "The acquisition of Twitter by Elon Musk was completed on October 27, 2022, when Musk's company, X Holdings, purchased the social media platform for approximately $44 billion The deal marked the largest leveraged buyout in history and ended Twitter's status as a publicly traded company Prior to the acquisition, Musk had been a vocal critic of Twitter, expressing concerns over free speech and content moderation policies Following the purchase, Musk took over as the CEO of Twitter, renaming it \"X\" and implementing significant changes to the platform's structure and policies These changes included reversing bans on certain users, altering the verification process, and reducing the emphasis on content moderation The acquisition and subsequent changes sparked widespread debate about the future of online discourse and the role of social media companies in regulating user content [Fo5qna3ur9Y.mp4,0.24]",
+    "sentences": [
+      "The acquisition of Twitter by Elon Musk was completed on October 27, 2022, when Musk's company, X Holdings, purchased the social media platform for approximately $44 billion",
+      "The deal marked the largest leveraged buyout in history and ended Twitter's status as a publicly traded company",
+      "Prior to the acquisition, Musk had been a vocal critic of Twitter, expressing concerns over free speech and content moderation policies",
+      "Following the purchase, Musk took over as the CEO of Twitter, renaming it \"X\" and implementing significant changes to the platform's structure and policies",
+      "These changes included reversing bans on certain users, altering the verification process, and reducing the emphasis on content moderation",
+      "The acquisition and subsequent changes sparked widespread debate about the future of online discourse and the role of social media companies in regulating user content",
+      "[Fo5qna3ur9Y.mp4,0.24]"
+    ],
+    "claims": [
+      [
+        "The acquisition of Twitter by Elon Musk was completed on October 27, 2022, when Musk's company, X Holdings, purchased the social media platform for approximately $44 billion"
+      ],
+      [
+        "The deal marked the largest leveraged buyout in history and ended Twitter's status as a publicly traded company"
+      ],
+      [
+        "Prior to the acquisition, Musk had been a vocal critic of Twitter, expressing concerns over free speech and content moderation policies"
+      ],
+      [
+        "Following the purchase, Musk took over as the CEO of Twitter, renaming it \"X\" and implementing significant changes to the platform's structure and policies"
+      ],
+      [
+        "These changes included reversing bans on certain users, altering the verification process, and reducing the emphasis on content moderation"
+      ],
+      [
+        "The acquisition and subsequent changes sparked widespread debate about the future of online discourse and the role of social media companies in regulating user content"
+      ],
+      [
+        "[Fo5qna3ur9Y.mp4,0.24]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/Fo5qna3ur9Y.mp4"
+      ],
+      [
+        "videos/Fo5qna3ur9Y.mp4"
+      ],
+      [
+        "videos/Fo5qna3ur9Y.mp4"
+      ],
+      [
+        "videos/Fo5qna3ur9Y.mp4"
+      ],
+      [
+        "videos/AcOQNgXv8E0.mp4"
+      ],
+      [
+        "videos/Fo5qna3ur9Y.mp4"
+      ],
+      []
+    ]
+  },
+  "CRISPR": {
+    "prediction": "CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) is a family of DNA sequences found within the genomes of prokaryotic organisms such as bacteria and archaea These sequences are derived from DNA fragments of bacteriophages that had previously infected the prokaryote, and they serve as part of the organism's immune system, providing a form of acquired immunity against future phage attacks CRISPR works in conjunction with CRISPR-associated (Cas) proteins, which can target and cleave invading viral DNA or RNA, preventing it from replicating and causing harm Since its discovery, the CRISPR-Cas system has been adapted for use in genome editing, allowing researchers to add, remove, or alter genetic material at specific locations in the genome of various organisms, including plants, animals, and microorganisms This technology has significant implications for fields such as medicine, agriculture, and biotechnology, with potential applications ranging from treating genetic diseases to improving crop resilience",
+    "sentences": [
+      "CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) is a family of DNA sequences found within the genomes of prokaryotic organisms such as bacteria and archaea",
+      "These sequences are derived from DNA fragments of bacteriophages that had previously infected the prokaryote, and they serve as part of the organism's immune system, providing a form of acquired immunity against future phage attacks",
+      "CRISPR works in conjunction with CRISPR-associated (Cas) proteins, which can target and cleave invading viral DNA or RNA, preventing it from replicating and causing harm",
+      "Since its discovery, the CRISPR-Cas system has been adapted for use in genome editing, allowing researchers to add, remove, or alter genetic material at specific locations in the genome of various organisms, including plants, animals, and microorganisms",
+      "This technology has significant implications for fields such as medicine, agriculture, and biotechnology, with potential applications ranging from treating genetic diseases to improving crop resilience"
+    ],
+    "claims": [
+      [
+        "CRISPR (Clustered Regularly Interspaced Short Palindromic Repeats) is a family of DNA sequences found within the genomes of prokaryotic organisms such as bacteria and archaea"
+      ],
+      [
+        "These sequences are derived from DNA fragments of bacteriophages that had previously infected the prokaryote, and they serve as part of the organism's immune system, providing a form of acquired immunity against future phage attacks"
+      ],
+      [
+        "CRISPR works in conjunction with CRISPR-associated (Cas) proteins, which can target and cleave invading viral DNA or RNA, preventing it from replicating and causing harm"
+      ],
+      [
+        "Since its discovery, the CRISPR-Cas system has been adapted for use in genome editing, allowing researchers to add, remove, or alter genetic material at specific locations in the genome of various organisms, including plants, animals, and microorganisms"
+      ],
+      [
+        "This technology has significant implications for fields such as medicine, agriculture, and biotechnology, with potential applications ranging from treating genetic diseases to improving crop resilience"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/m2k3joyc8wY.mp4"
+      ],
+      [
+        "videos/m2k3joyc8wY.mp4"
+      ],
+      [
+        "videos/m2k3joyc8wY.mp4"
+      ],
+      [
+        "videos/m2k3joyc8wY.mp4"
+      ],
+      [
+        "videos/mMrHm1Od_QA.mp4"
+      ]
+    ]
+  },
+  "Notre-Dame_fire": {
+    "prediction": "The 2019 fire at Notre-Dame de Paris was a significant blaze that severely damaged the cathedral on the evening of 15 April 2019 The fire, which began around 6:30 PM local time, rapidly spread through the attic of the cathedral, causing the collapse of the spire and a large portion of the roof Firefighters worked throughout the night to control the flames, and by the following morning, the fire was extinguished, though the extent of the damage was still being assessed Despite the extensive destruction, the main structure, including the two bell towers, survived the inferno The cause of the fire was initially suspected to be linked to renovation work being carried out on the building Following the incident, there was an outpouring of support and donations from around the world to aid in the reconstruction efforts French President Emmanuel Macron pledged to rebuild the historic landmark and launched a national fundraising campaign",
+    "sentences": [
+      "The 2019 fire at Notre-Dame de Paris was a significant blaze that severely damaged the cathedral on the evening of 15 April 2019",
+      "The fire, which began around 6:30 PM local time, rapidly spread through the attic of the cathedral, causing the collapse of the spire and a large portion of the roof",
+      "Firefighters worked throughout the night to control the flames, and by the following morning, the fire was extinguished, though the extent of the damage was still being assessed",
+      "Despite the extensive destruction, the main structure, including the two bell towers, survived the inferno",
+      "The cause of the fire was initially suspected to be linked to renovation work being carried out on the building",
+      "Following the incident, there was an outpouring of support and donations from around the world to aid in the reconstruction efforts",
+      "French President Emmanuel Macron pledged to rebuild the historic landmark and launched a national fundraising campaign"
+    ],
+    "claims": [
+      [
+        "The 2019 fire at Notre-Dame de Paris was a significant blaze that severely damaged the cathedral on the evening of 15 April 2019"
+      ],
+      [
+        "The fire, which began around 6:30 PM local time, rapidly spread through the attic of the cathedral, causing the collapse of the spire and a large portion of the roof"
+      ],
+      [
+        "Firefighters worked throughout the night to control the flames, and by the following morning, the fire was extinguished, though the extent of the damage was still being assessed"
+      ],
+      [
+        "Despite the extensive destruction, the main structure, including the two bell towers, survived the inferno"
+      ],
+      [
+        "The cause of the fire was initially suspected to be linked to renovation work being carried out on the building"
+      ],
+      [
+        "Following the incident, there was an outpouring of support and donations from around the world to aid in the reconstruction efforts"
+      ],
+      [
+        "French President Emmanuel Macron pledged to rebuild the historic landmark and launched a national fundraising campaign"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1117864206475218944.mp4"
+      ],
+      [
+        "videos/1117864206475218944.mp4"
+      ],
+      [
+        "videos/1117843269101268992.mp4"
+      ],
+      [
+        "videos/1117864206475218944.mp4"
+      ],
+      [
+        "videos/1117843269101268992.mp4"
+      ],
+      [
+        "videos/1117843269101268992.mp4"
+      ],
+      [
+        "videos/1117864206475218944.mp4",
+        "videos/1117843269101268992.mp4"
+      ]
+    ]
+  },
+  "2018_Anchorage_earthquake": {
+    "prediction": "The 2018 Anchorage earthquake, also known as the Great Alaska Shakeout, was a significant seismic event that occurred on November 30, 2018, at 8:29 AM AKST (16:29 UTC) near Anchorage, Alaska The earthquake had a moment magnitude of 7 1 and was centered approximately 13 miles (21 km) north of the city, at a depth of about 28 miles (45 km) It caused widespread damage and disruption across the region, including road and bridge damage, power outages, and landslides Despite the intensity of the quake, there were no reported fatalities, though several people sustained injuries The earthquake prompted a swift response from local and state authorities, who worked to assess and mitigate the damage and provide assistance to affected communities",
+    "sentences": [
+      "The 2018 Anchorage earthquake, also known as the Great Alaska Shakeout, was a significant seismic event that occurred on November 30, 2018, at 8:29 AM AKST (16:29 UTC) near Anchorage, Alaska",
+      "The earthquake had a moment magnitude of 7",
+      "1 and was centered approximately 13 miles (21 km) north of the city, at a depth of about 28 miles (45 km)",
+      "It caused widespread damage and disruption across the region, including road and bridge damage, power outages, and landslides",
+      "Despite the intensity of the quake, there were no reported fatalities, though several people sustained injuries",
+      "The earthquake prompted a swift response from local and state authorities, who worked to assess and mitigate the damage and provide assistance to affected communities"
+    ],
+    "claims": [
+      [
+        "The 2018 Anchorage earthquake, also known as the Great Alaska Shakeout, was a significant seismic event that occurred on November 30, 2018, at 8:29 AM AKST (16:29 UTC) near Anchorage, Alaska"
+      ],
+      [
+        "The earthquake had a moment magnitude of 7"
+      ],
+      [
+        "1 and was centered approximately 13 miles (21 km) north of the city, at a depth of about 28 miles (45 km)"
+      ],
+      [
+        "It caused widespread damage and disruption across the region, including road and bridge damage, power outages, and landslides"
+      ],
+      [
+        "Despite the intensity of the quake, there were no reported fatalities, though several people sustained injuries"
+      ],
+      [
+        "The earthquake prompted a swift response from local and state authorities, who worked to assess and mitigate the damage and provide assistance to affected communities"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/rX-NofLZfNA.mp4"
+      ],
+      [
+        "videos/rX-NofLZfNA.mp4"
+      ],
+      [
+        "videos/rX-NofLZfNA.mp4"
+      ],
+      [
+        "videos/1lMX9eZMEIo.mp4"
+      ],
+      [
+        "videos/rX-NofLZfNA.mp4"
+      ],
+      [
+        "videos/rX-NofLZfNA.mp4"
+      ]
+    ]
+  },
+  "Bankruptcy_of_FTX": {
+    "prediction": "FTX, a cryptocurrency exchange founded by Sam Bankman-Fried, filed for bankruptcy protection on November 11, 2022, following a series of financial and operational issues that led to a loss of user confidence and a liquidity crisis The collapse of FTX, once valued at $32 billion, is considered one of the largest and most significant failures in the history of the cryptocurrency industry, affecting millions of users and investors globally The company's downfall was precipitated by a series of revelations about its financial practices, including the misuse of customer funds by its trading firm Alameda Research, which sparked a run on the exchange and ultimately led to its insolvency Following the bankruptcy filing, John J Ray III, known for overseeing the restructuring of Enron, was appointed as the CEO of FTX to manage the company\u2019s liquidation process and protect the interests of creditors and customers",
+    "sentences": [
+      "FTX, a cryptocurrency exchange founded by Sam Bankman-Fried, filed for bankruptcy protection on November 11, 2022, following a series of financial and operational issues that led to a loss of user confidence and a liquidity crisis",
+      "The collapse of FTX, once valued at $32 billion, is considered one of the largest and most significant failures in the history of the cryptocurrency industry, affecting millions of users and investors globally",
+      "The company's downfall was precipitated by a series of revelations about its financial practices, including the misuse of customer funds by its trading firm Alameda Research, which sparked a run on the exchange and ultimately led to its insolvency",
+      "Following the bankruptcy filing, John J",
+      "Ray III, known for overseeing the restructuring of Enron, was appointed as the CEO of FTX to manage the company\u2019s liquidation process and protect the interests of creditors and customers"
+    ],
+    "claims": [
+      [
+        "FTX, a cryptocurrency exchange founded by Sam Bankman-Fried, filed for bankruptcy protection on November 11, 2022, following a series of financial and operational issues that led to a loss of user confidence and a liquidity crisis"
+      ],
+      [
+        "The collapse of FTX, once valued at $32 billion, is considered one of the largest and most significant failures in the history of the cryptocurrency industry, affecting millions of users and investors globally"
+      ],
+      [
+        "The company's downfall was precipitated by a series of revelations about its financial practices, including the misuse of customer funds by its trading firm Alameda Research, which sparked a run on the exchange and ultimately led to its insolvency"
+      ],
+      [
+        "Following the bankruptcy filing, John J"
+      ],
+      [
+        "Ray III, known for overseeing the restructuring of Enron, was appointed as the CEO of FTX to manage the company\u2019s liquidation process and protect the interests of creditors and customers"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/Ow-MN7qJnIY.mp4"
+      ],
+      [
+        "videos/Ow-MN7qJnIY.mp4"
+      ],
+      [
+        "videos/Ow-MN7qJnIY.mp4"
+      ],
+      [
+        "videos/uypvfk4y9xI.mp4"
+      ],
+      [
+        "videos/Ow-MN7qJnIY.mp4"
+      ]
+    ]
+  },
+  "Impeachment_of_Park_Geun-hye": {
+    "prediction": "The impeachment of Park Geun-hye was a political process that culminated in the removal of Park Geun-hye, the 11th President of South Korea, from office on 10 March 2017 Park, who had been elected in December 2012, faced allegations of corruption and abuse of power, which led to her impeachment by the National Assembly on 9 December 2016 The Constitutional Court of South Korea upheld the impeachment on 10 March 2017, making Park the first democratically elected president in South Korean history to be removed from office through impeachment The decision triggered early presidential elections, which were held on 9 May 2017",
+    "sentences": [
+      "The impeachment of Park Geun-hye was a political process that culminated in the removal of Park Geun-hye, the 11th President of South Korea, from office on 10 March 2017",
+      "Park, who had been elected in December 2012, faced allegations of corruption and abuse of power, which led to her impeachment by the National Assembly on 9 December 2016",
+      "The Constitutional Court of South Korea upheld the impeachment on 10 March 2017, making Park the first democratically elected president in South Korean history to be removed from office through impeachment",
+      "The decision triggered early presidential elections, which were held on 9 May 2017"
+    ],
+    "claims": [
+      [
+        "The impeachment of Park Geun-hye was a political process that culminated in the removal of Park Geun-hye, the 11th President of South Korea, from office on 10 March 2017"
+      ],
+      [
+        "Park, who had been elected in December 2012, faced allegations of corruption and abuse of power, which led to her impeachment by the National Assembly on 9 December 2016"
+      ],
+      [
+        "The Constitutional Court of South Korea upheld the impeachment on 10 March 2017, making Park the first democratically elected president in South Korean history to be removed from office through impeachment"
+      ],
+      [
+        "The decision triggered early presidential elections, which were held on 9 May 2017"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/G-pQ_Xh4nBA.mp4"
+      ],
+      [
+        "videos/G-pQ_Xh4nBA.mp4"
+      ],
+      [
+        "videos/G-pQ_Xh4nBA.mp4"
+      ],
+      [
+        "videos/G-pQ_Xh4nBA.mp4"
+      ]
+    ]
+  },
+  "Brexit": {
+    "prediction": "Brexit, a portmanteau of \"British exit,\" refers to the United Kingdom's decision to leave the European Union (EU), which was formalized on 31 January 2020 The process of leaving the EU began after a referendum held on 23 June 2016, where 51 9% of the participating UK electorate voted to leave the EU, while 48 1% voted to remain Following a period of negotiations and extensions, the UK and the EU agreed on a withdrawal agreement, setting out the terms of the UK's departure and establishing a transition period until 31 December 2020, during which most EU rules continued to apply to the UK The UK and the EU then negotiated and signed the Trade and Cooperation Agreement, which came into effect on 1 January 2021, defining their relationship post-Brexit",
+    "sentences": [
+      "Brexit, a portmanteau of \"British exit,\" refers to the United Kingdom's decision to leave the European Union (EU), which was formalized on 31 January 2020",
+      "The process of leaving the EU began after a referendum held on 23 June 2016, where 51",
+      "9% of the participating UK electorate voted to leave the EU, while 48",
+      "1% voted to remain",
+      "Following a period of negotiations and extensions, the UK and the EU agreed on a withdrawal agreement, setting out the terms of the UK's departure and establishing a transition period until 31 December 2020, during which most EU rules continued to apply to the UK",
+      "The UK and the EU then negotiated and signed the Trade and Cooperation Agreement, which came into effect on 1 January 2021, defining their relationship post-Brexit"
+    ],
+    "claims": [
+      [
+        "Brexit, a portmanteau of \"British exit,\" refers to the United Kingdom's decision to leave the European Union (EU), which was formalized on 31 January 2020"
+      ],
+      [
+        "The process of leaving the EU began after a referendum held on 23 June 2016, where 51"
+      ],
+      [
+        "9% of the participating UK electorate voted to leave the EU, while 48"
+      ],
+      [
+        "1% voted to remain"
+      ],
+      [
+        "Following a period of negotiations and extensions, the UK and the EU agreed on a withdrawal agreement, setting out the terms of the UK's departure and establishing a transition period until 31 December 2020, during which most EU rules continued to apply to the UK"
+      ],
+      [
+        "The UK and the EU then negotiated and signed the Trade and Cooperation Agreement, which came into effect on 1 January 2021, defining their relationship post-Brexit"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/MSmFt6iKUIk.mp4"
+      ],
+      [
+        "videos/YIC906UhCXA.mp4"
+      ],
+      [
+        "videos/YIC906UhCXA.mp4"
+      ],
+      [
+        "videos/YIC906UhCXA.mp4"
+      ],
+      [
+        "videos/MSmFt6iKUIk.mp4"
+      ],
+      [
+        "videos/MSmFt6iKUIk.mp4"
+      ]
+    ]
+  },
+  "2019_Cricket_World_Cup": {
+    "prediction": "The 2019 Cricket World Cup was the 12th edition of the Cricket World Cup tournament, organised by the International Cricket Council (ICC) It took place in England and Wales from 30 May to 14 July 2019, featuring 10 teams that qualified through the ICC World Cup League and the 2018\u201319 ICC Cricket World Cup Qualifier The tournament was won by England, who defeated New Zealand in a closely contested final at Lord's, winning via boundary count after both the main match and the subsequent Super Over ended in ties This marked England's first Cricket World Cup title",
+    "sentences": [
+      "The 2019 Cricket World Cup was the 12th edition of the Cricket World Cup tournament, organised by the International Cricket Council (ICC)",
+      "It took place in England and Wales from 30 May to 14 July 2019, featuring 10 teams that qualified through the ICC World Cup League and the 2018\u201319 ICC Cricket World Cup Qualifier",
+      "The tournament was won by England, who defeated New Zealand in a closely contested final at Lord's, winning via boundary count after both the main match and the subsequent Super Over ended in ties",
+      "This marked England's first Cricket World Cup title"
+    ],
+    "claims": [
+      [
+        "The 2019 Cricket World Cup was the 12th edition of the Cricket World Cup tournament, organised by the International Cricket Council (ICC)"
+      ],
+      [
+        "It took place in England and Wales from 30 May to 14 July 2019, featuring 10 teams that qualified through the ICC World Cup League and the 2018\u201319 ICC Cricket World Cup Qualifier"
+      ],
+      [
+        "The tournament was won by England, who defeated New Zealand in a closely contested final at Lord's, winning via boundary count after both the main match and the subsequent Super Over ended in ties"
+      ],
+      [
+        "This marked England's first Cricket World Cup title"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1150812770851405825.mp4"
+      ],
+      [
+        "videos/1150812770851405825.mp4"
+      ],
+      [
+        "videos/1150812770851405825.mp4"
+      ],
+      [
+        "videos/1150812770851405825.mp4"
+      ]
+    ]
+  },
+  "2022_United_States_Senate_election_in_Georgia": {
+    "prediction": "The 2022 United States Senate election in Georgia was held on November 8, 2022, to elect a Class 3 member of the United States Senate to represent the state of Georgia, coinciding with other elections to the Senate, the United States House of Representatives, and various state and local races The incumbent Democratic Senator Raphael Warnock faced Republican candidate Herschel Walker in a closely watched race Due to neither candidate receiving over 50% of the vote in the initial election, a runoff election was held on December 6, 2022 In the runoff, Warnock secured a decisive victory, winning re-election to a full six-year term",
+    "sentences": [
+      "The 2022 United States Senate election in Georgia was held on November 8, 2022, to elect a Class 3 member of the United States Senate to represent the state of Georgia, coinciding with other elections to the Senate, the United States House of Representatives, and various state and local races",
+      "The incumbent Democratic Senator Raphael Warnock faced Republican candidate Herschel Walker in a closely watched race",
+      "Due to neither candidate receiving over 50% of the vote in the initial election, a runoff election was held on December 6, 2022",
+      "In the runoff, Warnock secured a decisive victory, winning re-election to a full six-year term"
+    ],
+    "claims": [
+      [
+        "The 2022 United States Senate election in Georgia was held on November 8, 2022, to elect a Class 3 member of the United States Senate to represent the state of Georgia, coinciding with other elections to the Senate, the United States House of Representatives, and various state and local races"
+      ],
+      [
+        "The incumbent Democratic Senator Raphael Warnock faced Republican candidate Herschel Walker in a closely watched race"
+      ],
+      [
+        "Due to neither candidate receiving over 50% of the vote in the initial election, a runoff election was held on December 6, 2022"
+      ],
+      [
+        "In the runoff, Warnock secured a decisive victory, winning re-election to a full six-year term"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/KOnFkleRZlM.mp4"
+      ],
+      [
+        "videos/KOnFkleRZlM.mp4"
+      ],
+      [
+        "videos/1600330747327520768.mp4"
+      ],
+      [
+        "videos/1600330747327520768.mp4"
+      ]
+    ]
+  },
+  "2020_United_States_presidential_election": {
+    "prediction": "The 2020 United States presidential election was held on November 3, 2020, to determine the President and Vice President of the United States for the term from January 20, 2021, to January 20, 2025 Incumbent Republican President Donald Trump sought re-election against Democratic nominee Joe Biden, the former Vice President under Barack Obama Biden won the election, securing 306 electoral votes and 81,283,494 popular votes, while Trump received 232 electoral votes and 74,223,357 popular votes This marked the first time since 1992 that a Democratic candidate won the presidency after two terms of a Republican administration The election was notable for record-high voter turnout and unprecedented legal challenges raised by the Trump campaign, which alleged widespread voter fraud without providing substantial evidence Despite these challenges, all states certified their results, and the Electoral College formally confirmed Biden's victory on December 14, 2020",
+    "sentences": [
+      "The 2020 United States presidential election was held on November 3, 2020, to determine the President and Vice President of the United States for the term from January 20, 2021, to January 20, 2025",
+      "Incumbent Republican President Donald Trump sought re-election against Democratic nominee Joe Biden, the former Vice President under Barack Obama",
+      "Biden won the election, securing 306 electoral votes and 81,283,494 popular votes, while Trump received 232 electoral votes and 74,223,357 popular votes",
+      "This marked the first time since 1992 that a Democratic candidate won the presidency after two terms of a Republican administration",
+      "The election was notable for record-high voter turnout and unprecedented legal challenges raised by the Trump campaign, which alleged widespread voter fraud without providing substantial evidence",
+      "Despite these challenges, all states certified their results, and the Electoral College formally confirmed Biden's victory on December 14, 2020"
+    ],
+    "claims": [
+      [
+        "The 2020 United States presidential election was held on November 3, 2020, to determine the President and Vice President of the United States for the term from January 20, 2021, to January 20, 2025"
+      ],
+      [
+        "Incumbent Republican President Donald Trump sought re-election against Democratic nominee Joe Biden, the former Vice President under Barack Obama"
+      ],
+      [
+        "Biden won the election, securing 306 electoral votes and 81,283,494 popular votes, while Trump received 232 electoral votes and 74,223,357 popular votes"
+      ],
+      [
+        "This marked the first time since 1992 that a Democratic candidate won the presidency after two terms of a Republican administration"
+      ],
+      [
+        "The election was notable for record-high voter turnout and unprecedented legal challenges raised by the Trump campaign, which alleged widespread voter fraud without providing substantial evidence"
+      ],
+      [
+        "Despite these challenges, all states certified their results, and the Electoral College formally confirmed Biden's victory on December 14, 2020"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/aR6JxtzagmU.mp4"
+      ],
+      [
+        "videos/aR6JxtzagmU.mp4"
+      ],
+      [
+        "videos/4sC-k-92JBE.mp4"
+      ],
+      [
+        "videos/Z_pWDBH1sI8.mp4"
+      ],
+      [
+        "videos/4sC-k-92JBE.mp4"
+      ],
+      [
+        "videos/aR6JxtzagmU.mp4",
+        "videos/1347124620747530241.mp4"
+      ]
+    ]
+  },
+  "Fyre_Festival": {
+    "prediction": "The Fyre Festival was a luxury music festival that took place in April 2017 on Great Exuma, an island in the Bahamas Promoted as a high-end experience with celebrity appearances and exclusive accommodations, the event quickly devolved into chaos due to severe mismanagement and under-delivery of promised amenities and services Organizers, including rapper Ja Rule and entrepreneur Billy McFarland, failed to provide adequate food, shelter, and transportation, leading to widespread dissatisfaction among attendees who paid thousands of dollars for their tickets The festival's collapse led to multiple lawsuits, criminal charges against McFarland for fraud, and significant media coverage highlighting the extent of the deception and disorganization",
+    "sentences": [
+      "The Fyre Festival was a luxury music festival that took place in April 2017 on Great Exuma, an island in the Bahamas",
+      "Promoted as a high-end experience with celebrity appearances and exclusive accommodations, the event quickly devolved into chaos due to severe mismanagement and under-delivery of promised amenities and services",
+      "Organizers, including rapper Ja Rule and entrepreneur Billy McFarland, failed to provide adequate food, shelter, and transportation, leading to widespread dissatisfaction among attendees who paid thousands of dollars for their tickets",
+      "The festival's collapse led to multiple lawsuits, criminal charges against McFarland for fraud, and significant media coverage highlighting the extent of the deception and disorganization"
+    ],
+    "claims": [
+      [
+        "The Fyre Festival was a luxury music festival that took place in April 2017 on Great Exuma, an island in the Bahamas"
+      ],
+      [
+        "Promoted as a high-end experience with celebrity appearances and exclusive accommodations, the event quickly devolved into chaos due to severe mismanagement and under-delivery of promised amenities and services"
+      ],
+      [
+        "Organizers, including rapper Ja Rule and entrepreneur Billy McFarland, failed to provide adequate food, shelter, and transportation, leading to widespread dissatisfaction among attendees who paid thousands of dollars for their tickets"
+      ],
+      [
+        "The festival's collapse led to multiple lawsuits, criminal charges against McFarland for fraud, and significant media coverage highlighting the extent of the deception and disorganization"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/857976659475136513.mp4"
+      ],
+      [
+        "videos/858146907037872129.mp4"
+      ],
+      [
+        "videos/858146907037872129.mp4"
+      ],
+      [
+        "videos/859406143898005505.mp4",
+        "videos/858872777956315136.mp4"
+      ]
+    ]
+  },
+  "Canada_convoy_protest": {
+    "prediction": "The Canada convoy protest, also known as the Freedom Convoy, was a large-scale demonstration that began in Ottawa, Ontario, in January 2022, primarily in opposition to vaccine mandates and other public health measures implemented during the COVID-19 pandemic The protest, which involved a significant number of trucks and other vehicles, quickly grew into a nationwide movement, with supporters converging on the capital from various parts of Canada and the United States The protesters occupied several key areas in downtown Ottawa, including Parliament Hill, causing significant disruption to traffic and daily life in the city The situation escalated, leading to tensions between the demonstrators and local authorities, and eventually resulted in a federal intervention under the Emergencies Act to clear the protesters and restore order The protest highlighted deep divisions within Canadian society regarding government policies and individual freedoms",
+    "sentences": [
+      "The Canada convoy protest, also known as the Freedom Convoy, was a large-scale demonstration that began in Ottawa, Ontario, in January 2022, primarily in opposition to vaccine mandates and other public health measures implemented during the COVID-19 pandemic",
+      "The protest, which involved a significant number of trucks and other vehicles, quickly grew into a nationwide movement, with supporters converging on the capital from various parts of Canada and the United States",
+      "The protesters occupied several key areas in downtown Ottawa, including Parliament Hill, causing significant disruption to traffic and daily life in the city",
+      "The situation escalated, leading to tensions between the demonstrators and local authorities, and eventually resulted in a federal intervention under the Emergencies Act to clear the protesters and restore order",
+      "The protest highlighted deep divisions within Canadian society regarding government policies and individual freedoms"
+    ],
+    "claims": [
+      [
+        "The Canada convoy protest, also known as the Freedom Convoy, was a large-scale demonstration that began in Ottawa, Ontario, in January 2022, primarily in opposition to vaccine mandates and other public health measures implemented during the COVID-19 pandemic"
+      ],
+      [
+        "The protest, which involved a significant number of trucks and other vehicles, quickly grew into a nationwide movement, with supporters converging on the capital from various parts of Canada and the United States"
+      ],
+      [
+        "The protesters occupied several key areas in downtown Ottawa, including Parliament Hill, causing significant disruption to traffic and daily life in the city"
+      ],
+      [
+        "The situation escalated, leading to tensions between the demonstrators and local authorities, and eventually resulted in a federal intervention under the Emergencies Act to clear the protesters and restore order"
+      ],
+      [
+        "The protest highlighted deep divisions within Canadian society regarding government policies and individual freedoms"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1628258273454587905.mp4"
+      ],
+      [
+        "videos/1629876219477893123.mp4"
+      ],
+      [
+        "videos/oH00Dnudf9s.mp4"
+      ],
+      [
+        "videos/yQwnkzC9lMA.mp4"
+      ],
+      [
+        "videos/oH00Dnudf9s.mp4",
+        "videos/1628258273454587905.mp4"
+      ]
+    ]
+  },
+  "2019\u201320_Australian_bushfire_season": {
+    "prediction": "The 2019\u201320 Australian bushfire season, also known as the Black Summer, was a period of unusually intense bushfires in Australia, which began in September 2019 and continued into February 2020 The fires burned an estimated 18 6 million hectares (46 million acres) of land, destroyed over 5,900 buildings, including 2,779 homes, and led to the deaths of at least 34 people and an estimated one billion animals The unprecedented scale and intensity of the fires were exacerbated by prolonged drought and record-breaking temperatures, conditions attributed to climate change Firefighting efforts involved thousands of firefighters, both volunteer and professional, from Australia and abroad The aftermath of the fires saw significant environmental damage, economic losses, and a renewed focus on climate change policy and disaster preparedness [MBcs61geW30.mp4,0.37]",
+    "sentences": [
+      "The 2019\u201320 Australian bushfire season, also known as the Black Summer, was a period of unusually intense bushfires in Australia, which began in September 2019 and continued into February 2020",
+      "The fires burned an estimated 18",
+      "6 million hectares (46 million acres) of land, destroyed over 5,900 buildings, including 2,779 homes, and led to the deaths of at least 34 people and an estimated one billion animals",
+      "The unprecedented scale and intensity of the fires were exacerbated by prolonged drought and record-breaking temperatures, conditions attributed to climate change",
+      "Firefighting efforts involved thousands of firefighters, both volunteer and professional, from Australia and abroad",
+      "The aftermath of the fires saw significant environmental damage, economic losses, and a renewed focus on climate change policy and disaster preparedness",
+      "[MBcs61geW30.mp4,0.37]"
+    ],
+    "claims": [
+      [
+        "The 2019\u201320 Australian bushfire season, also known as the Black Summer, was a period of unusually intense bushfires in Australia, which began in September 2019 and continued into February 2020"
+      ],
+      [
+        "The fires burned an estimated 18"
+      ],
+      [
+        "6 million hectares (46 million acres) of land, destroyed over 5,900 buildings, including 2,779 homes, and led to the deaths of at least 34 people and an estimated one billion animals"
+      ],
+      [
+        "The unprecedented scale and intensity of the fires were exacerbated by prolonged drought and record-breaking temperatures, conditions attributed to climate change"
+      ],
+      [
+        "Firefighting efforts involved thousands of firefighters, both volunteer and professional, from Australia and abroad"
+      ],
+      [
+        "The aftermath of the fires saw significant environmental damage, economic losses, and a renewed focus on climate change policy and disaster preparedness"
+      ],
+      [
+        "[MBcs61geW30.mp4,0.37]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      [
+        "videos/MBcs61geW30.mp4"
+      ],
+      []
+    ]
+  },
+  "Super_Bowl_LVII": {
+    "prediction": "Super Bowl LVII was an American football game played on February 12, 2023, to determine the champion of the National Football League (NFL) for the 2022 season The game was held at State Farm Stadium in Glendale, Arizona, and featured the Kansas City Chiefs, representing the American Football Conference (AFC), against the Philadelphia Eagles, representing the National Football Conference (NFC) The Kansas City Chiefs secured their third Super Bowl victory by defeating the Philadelphia Eagles with a score of 38-35, marking a thrilling and high-scoring contest Patrick Mahomes, the Chiefs' quarterback, was named the Super Bowl MVP for his outstanding performance throughout the game ^",
+    "sentences": [
+      "Super Bowl LVII was an American football game played on February 12, 2023, to determine the champion of the National Football League (NFL) for the 2022 season",
+      "The game was held at State Farm Stadium in Glendale, Arizona, and featured the Kansas City Chiefs, representing the American Football Conference (AFC), against the Philadelphia Eagles, representing the National Football Conference (NFC)",
+      "The Kansas City Chiefs secured their third Super Bowl victory by defeating the Philadelphia Eagles with a score of 38-35, marking a thrilling and high-scoring contest",
+      "Patrick Mahomes, the Chiefs' quarterback, was named the Super Bowl MVP for his outstanding performance throughout the game",
+      "^"
+    ],
+    "claims": [
+      [
+        "Super Bowl LVII was an American football game played on February 12, 2023, to determine the champion of the National Football League (NFL) for the 2022 season"
+      ],
+      [
+        "The game was held at State Farm Stadium in Glendale, Arizona, and featured the Kansas City Chiefs, representing the American Football Conference (AFC), against the Philadelphia Eagles, representing the National Football Conference (NFC)"
+      ],
+      [
+        "The Kansas City Chiefs secured their third Super Bowl victory by defeating the Philadelphia Eagles with a score of 38-35, marking a thrilling and high-scoring contest"
+      ],
+      [
+        "Patrick Mahomes, the Chiefs' quarterback, was named the Super Bowl MVP for his outstanding performance throughout the game"
+      ],
+      [
+        "^"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/Kh8gYF8cnRY.mp4"
+      ],
+      [
+        "videos/Kh8gYF8cnRY.mp4"
+      ],
+      [
+        "videos/Kh8gYF8cnRY.mp4"
+      ],
+      [
+        "videos/Kh8gYF8cnRY.mp4"
+      ],
+      [
+        "videos/Kh8gYF8cnRY.mp4"
+      ]
+    ]
+  },
+  "Death_and_state_funeral_of_Elizabeth_II": {
+    "prediction": "Queen Elizabeth II, the longest-reigning monarch in British history, died on 8 September 2022 at Balmoral Castle in Scotland at the age of 96 Her death marked the end of a reign that began on 6 February 1952 and spanned over seven decades, during which she served as a symbol of stability and continuity for the United Kingdom and the Commonwealth Following her passing, a period of national mourning was declared, culminating in her state funeral on 19 September 2022, which was attended by numerous world leaders and dignitaries from around the globe The funeral service, held at Westminster Abbey, was broadcast live to millions of people worldwide, reflecting the global impact of her life and reign After the service, the Queen's coffin was taken to Windsor Castle, where she was laid to rest alongside her late husband, Prince Philip, Duke of Edinburgh, in the King George VI Memorial Chapel",
+    "sentences": [
+      "Queen Elizabeth II, the longest-reigning monarch in British history, died on 8 September 2022 at Balmoral Castle in Scotland at the age of 96",
+      "Her death marked the end of a reign that began on 6 February 1952 and spanned over seven decades, during which she served as a symbol of stability and continuity for the United Kingdom and the Commonwealth",
+      "Following her passing, a period of national mourning was declared, culminating in her state funeral on 19 September 2022, which was attended by numerous world leaders and dignitaries from around the globe",
+      "The funeral service, held at Westminster Abbey, was broadcast live to millions of people worldwide, reflecting the global impact of her life and reign",
+      "After the service, the Queen's coffin was taken to Windsor Castle, where she was laid to rest alongside her late husband, Prince Philip, Duke of Edinburgh, in the King George VI Memorial Chapel"
+    ],
+    "claims": [
+      [
+        "Queen Elizabeth II, the longest-reigning monarch in British history, died on 8 September 2022 at Balmoral Castle in Scotland at the age of 96"
+      ],
+      [
+        "Her death marked the end of a reign that began on 6 February 1952 and spanned over seven decades, during which she served as a symbol of stability and continuity for the United Kingdom and the Commonwealth"
+      ],
+      [
+        "Following her passing, a period of national mourning was declared, culminating in her state funeral on 19 September 2022, which was attended by numerous world leaders and dignitaries from around the globe"
+      ],
+      [
+        "The funeral service, held at Westminster Abbey, was broadcast live to millions of people worldwide, reflecting the global impact of her life and reign"
+      ],
+      [
+        "After the service, the Queen's coffin was taken to Windsor Castle, where she was laid to rest alongside her late husband, Prince Philip, Duke of Edinburgh, in the King George VI Memorial Chapel"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1571826040317661184.mp4"
+      ],
+      [
+        "videos/1571826040317661184.mp4"
+      ],
+      [
+        "videos/1571826040317661184.mp4"
+      ],
+      [
+        "videos/1571826040317661184.mp4"
+      ],
+      [
+        "videos/1571839217575018497.mp4",
+        "videos/1571826040317661184.mp4"
+      ]
+    ]
+  },
+  "Pok\u00e9mon_Go": {
+    "prediction": "Pok\u00e9mon Go is a free-to-play, location-based augmented reality game developed and published by Niantic in collaboration with The Pok\u00e9mon Company for iOS and Android devices Launched globally in July 2016, the game encourages players to explore their local area to capture, battle, and train virtual creatures called Pok\u00e9mon, which appear on their device's screen as if they were in the player's real-world location The game quickly gained widespread popularity, becoming one of the most successful mobile games in terms of downloads and revenue, and significantly impacting popular culture and the gaming industry Players can also visit specific locations known as Pok\u00e9Stops to collect items and gyms to battle other players' Pok\u00e9mon",
+    "sentences": [
+      "Pok\u00e9mon Go is a free-to-play, location-based augmented reality game developed and published by Niantic in collaboration with The Pok\u00e9mon Company for iOS and Android devices",
+      "Launched globally in July 2016, the game encourages players to explore their local area to capture, battle, and train virtual creatures called Pok\u00e9mon, which appear on their device's screen as if they were in the player's real-world location",
+      "The game quickly gained widespread popularity, becoming one of the most successful mobile games in terms of downloads and revenue, and significantly impacting popular culture and the gaming industry",
+      "Players can also visit specific locations known as Pok\u00e9Stops to collect items and gyms to battle other players' Pok\u00e9mon"
+    ],
+    "claims": [
+      [
+        "Pok\u00e9mon Go is a free-to-play, location-based augmented reality game developed and published by Niantic in collaboration with The Pok\u00e9mon Company for iOS and Android devices"
+      ],
+      [
+        "Launched globally in July 2016, the game encourages players to explore their local area to capture, battle, and train virtual creatures called Pok\u00e9mon, which appear on their device's screen as if they were in the player's real-world location"
+      ],
+      [
+        "The game quickly gained widespread popularity, becoming one of the most successful mobile games in terms of downloads and revenue, and significantly impacting popular culture and the gaming industry"
+      ],
+      [
+        "Players can also visit specific locations known as Pok\u00e9Stops to collect items and gyms to battle other players' Pok\u00e9mon"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/759156058447290368.mp4"
+      ],
+      [
+        "videos/759156058447290368.mp4"
+      ],
+      [
+        "videos/759201035038621696.mp4"
+      ],
+      [
+        "videos/759201035038621696.mp4",
+        "videos/759242021626404864.mp4"
+      ]
+    ]
+  },
+  "Starbucks_unions": {
+    "prediction": "Starbucks unions represent baristas and other workers at Starbucks coffee shops in their efforts to improve working conditions, wages, and benefits The movement gained significant momentum starting in 2021, with workers in multiple U S cities organizing to form unions and demanding better treatment from the company By early 2023, over 250 Starbucks stores had successfully unionized, marking a significant shift in the relationship between the company and its employees The formation of these unions has led to increased scrutiny of Starbucks' labor practices and has sparked broader discussions about worker rights in the service industry [1603767613372661760.mp4,0.23]",
+    "sentences": [
+      "Starbucks unions represent baristas and other workers at Starbucks coffee shops in their efforts to improve working conditions, wages, and benefits",
+      "The movement gained significant momentum starting in 2021, with workers in multiple U",
+      "S",
+      "cities organizing to form unions and demanding better treatment from the company",
+      "By early 2023, over 250 Starbucks stores had successfully unionized, marking a significant shift in the relationship between the company and its employees",
+      "The formation of these unions has led to increased scrutiny of Starbucks' labor practices and has sparked broader discussions about worker rights in the service industry",
+      "[1603767613372661760.mp4,0.23]"
+    ],
+    "claims": [
+      [
+        "Starbucks unions represent baristas and other workers at Starbucks coffee shops in their efforts to improve working conditions, wages, and benefits"
+      ],
+      [
+        "The movement gained significant momentum starting in 2021, with workers in multiple U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "cities organizing to form unions and demanding better treatment from the company"
+      ],
+      [
+        "By early 2023, over 250 Starbucks stores had successfully unionized, marking a significant shift in the relationship between the company and its employees"
+      ],
+      [
+        "The formation of these unions has led to increased scrutiny of Starbucks' labor practices and has sparked broader discussions about worker rights in the service industry"
+      ],
+      [
+        "[1603767613372661760.mp4,0.23]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1604145748806885377.mp4"
+      ],
+      [
+        "videos/1604145748806885377.mp4"
+      ],
+      [
+        "videos/1603767613372661760.mp4"
+      ],
+      [
+        "videos/1604177837446950913.mp4"
+      ],
+      [
+        "videos/1604145748806885377.mp4"
+      ],
+      [
+        "videos/1604145748806885377.mp4"
+      ],
+      []
+    ]
+  },
+  "2020\u20132023_global_chip_shortage": {
+    "prediction": "The 2020\u20132023 global chip shortage was a widespread disruption in the supply of semiconductor chips, affecting numerous industries worldwide from automotive to consumer electronics The shortage began in late 2020 and persisted through 2023, leading to production delays, increased costs, and economic challenges for businesses globally Factors contributing to the shortage included the COVID-19 pandemic, which caused factory closures and reduced production capacity, as well as increased demand for electronic devices due to remote work and learning trends Additionally, natural disasters, geopolitical tensions, and logistical issues further exacerbated the supply chain disruptions Efforts to mitigate the shortage involved government interventions, investments in new manufacturing facilities, and strategic stockpiling by companies The impact of the shortage was felt across various sectors, with the automotive industry being particularly hard hit, experiencing significant production cuts and vehicle price increases By 2023, while some improvements were noted, the industry continued to face challenges in fully restoring supply chain stability",
+    "sentences": [
+      "The 2020\u20132023 global chip shortage was a widespread disruption in the supply of semiconductor chips, affecting numerous industries worldwide from automotive to consumer electronics",
+      "The shortage began in late 2020 and persisted through 2023, leading to production delays, increased costs, and economic challenges for businesses globally",
+      "Factors contributing to the shortage included the COVID-19 pandemic, which caused factory closures and reduced production capacity, as well as increased demand for electronic devices due to remote work and learning trends",
+      "Additionally, natural disasters, geopolitical tensions, and logistical issues further exacerbated the supply chain disruptions",
+      "Efforts to mitigate the shortage involved government interventions, investments in new manufacturing facilities, and strategic stockpiling by companies",
+      "The impact of the shortage was felt across various sectors, with the automotive industry being particularly hard hit, experiencing significant production cuts and vehicle price increases",
+      "By 2023, while some improvements were noted, the industry continued to face challenges in fully restoring supply chain stability"
+    ],
+    "claims": [
+      [
+        "The 2020\u20132023 global chip shortage was a widespread disruption in the supply of semiconductor chips, affecting numerous industries worldwide from automotive to consumer electronics"
+      ],
+      [
+        "The shortage began in late 2020 and persisted through 2023, leading to production delays, increased costs, and economic challenges for businesses globally"
+      ],
+      [
+        "Factors contributing to the shortage included the COVID-19 pandemic, which caused factory closures and reduced production capacity, as well as increased demand for electronic devices due to remote work and learning trends"
+      ],
+      [
+        "Additionally, natural disasters, geopolitical tensions, and logistical issues further exacerbated the supply chain disruptions"
+      ],
+      [
+        "Efforts to mitigate the shortage involved government interventions, investments in new manufacturing facilities, and strategic stockpiling by companies"
+      ],
+      [
+        "The impact of the shortage was felt across various sectors, with the automotive industry being particularly hard hit, experiencing significant production cuts and vehicle price increases"
+      ],
+      [
+        "By 2023, while some improvements were noted, the industry continued to face challenges in fully restoring supply chain stability"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ],
+      [
+        "videos/NSNn8hgXiCU.mp4"
+      ]
+    ]
+  },
+  "2020\u20132021_China\u2013India_skirmishes": {
+    "prediction": "The 2020\u20132021 China\u2013India skirmishes were a series of military standoffs and physical confrontations between the armed forces of China and India along their disputed border in the Ladakh region, which began in May 2020 and continued into early 2021 These tensions escalated from verbal altercations and stone-throwing to hand-to-hand combat, resulting in casualties on both sides Notably, the most serious incident occurred in the Galwan Valley on June 15, 2020, where at least 20 Indian soldiers and an unspecified number of Chinese soldiers were killed The skirmishes led to diplomatic efforts aimed at de-escalation and the gradual withdrawal of troops from the Line of Actual Control (LAC) by both nations Despite these efforts, sporadic tensions and face-offs persisted throughout the period, highlighting the ongoing complexity of Sino-Indian relations",
+    "sentences": [
+      "The 2020\u20132021 China\u2013India skirmishes were a series of military standoffs and physical confrontations between the armed forces of China and India along their disputed border in the Ladakh region, which began in May 2020 and continued into early 2021",
+      "These tensions escalated from verbal altercations and stone-throwing to hand-to-hand combat, resulting in casualties on both sides",
+      "Notably, the most serious incident occurred in the Galwan Valley on June 15, 2020, where at least 20 Indian soldiers and an unspecified number of Chinese soldiers were killed",
+      "The skirmishes led to diplomatic efforts aimed at de-escalation and the gradual withdrawal of troops from the Line of Actual Control (LAC) by both nations",
+      "Despite these efforts, sporadic tensions and face-offs persisted throughout the period, highlighting the ongoing complexity of Sino-Indian relations"
+    ],
+    "claims": [
+      [
+        "The 2020\u20132021 China\u2013India skirmishes were a series of military standoffs and physical confrontations between the armed forces of China and India along their disputed border in the Ladakh region, which began in May 2020 and continued into early 2021"
+      ],
+      [
+        "These tensions escalated from verbal altercations and stone-throwing to hand-to-hand combat, resulting in casualties on both sides"
+      ],
+      [
+        "Notably, the most serious incident occurred in the Galwan Valley on June 15, 2020, where at least 20 Indian soldiers and an unspecified number of Chinese soldiers were killed"
+      ],
+      [
+        "The skirmishes led to diplomatic efforts aimed at de-escalation and the gradual withdrawal of troops from the Line of Actual Control (LAC) by both nations"
+      ],
+      [
+        "Despite these efforts, sporadic tensions and face-offs persisted throughout the period, highlighting the ongoing complexity of Sino-Indian relations"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/_8N8Mq84UrM.mp4"
+      ],
+      [
+        "videos/_8N8Mq84UrM.mp4"
+      ],
+      [
+        "videos/_8N8Mq84UrM.mp4"
+      ],
+      [
+        "videos/_8N8Mq84UrM.mp4"
+      ],
+      [
+        "videos/_8N8Mq84UrM.mp4"
+      ]
+    ]
+  },
+  "Launch_and_commissioning_of_the_James_Webb_Space_Telescope": {
+    "prediction": "The James Webb Space Telescope (JWST) is a space telescope designed primarily for infrared astronomy, launched on December 25, 2021, from the ELA-3 launch pad at the Guiana Space Centre in Kourou, French Guiana, aboard an Ariane 5 rocket The telescope was developed by NASA with contributions from the European Space Agency (ESA) and the Canadian Space Agency (CSA) After a successful launch, JWST began its month-long journey to the Sun\u2013Earth L2 Lagrange point, approximately 1 5 million kilometers from Earth, where it entered a halo orbit on January 24, 2022 The deployment of the telescope's complex sunshield and primary mirror segments was completed on January 8, 2022, marking a significant milestone in the mission Following this, a series of meticulous alignment and calibration procedures were conducted to prepare the observatory for scientific operations, which officially commenced on July 12, 2022 The JWST is expected to significantly advance our understanding of the universe, including the study of the first galaxies, the atmospheres of exoplanets, and the formation of stars and planetary systems",
+    "sentences": [
+      "The James Webb Space Telescope (JWST) is a space telescope designed primarily for infrared astronomy, launched on December 25, 2021, from the ELA-3 launch pad at the Guiana Space Centre in Kourou, French Guiana, aboard an Ariane 5 rocket",
+      "The telescope was developed by NASA with contributions from the European Space Agency (ESA) and the Canadian Space Agency (CSA)",
+      "After a successful launch, JWST began its month-long journey to the Sun\u2013Earth L2 Lagrange point, approximately 1",
+      "5 million kilometers from Earth, where it entered a halo orbit on January 24, 2022",
+      "The deployment of the telescope's complex sunshield and primary mirror segments was completed on January 8, 2022, marking a significant milestone in the mission",
+      "Following this, a series of meticulous alignment and calibration procedures were conducted to prepare the observatory for scientific operations, which officially commenced on July 12, 2022",
+      "The JWST is expected to significantly advance our understanding of the universe, including the study of the first galaxies, the atmospheres of exoplanets, and the formation of stars and planetary systems"
+    ],
+    "claims": [
+      [
+        "The James Webb Space Telescope (JWST) is a space telescope designed primarily for infrared astronomy, launched on December 25, 2021, from the ELA-3 launch pad at the Guiana Space Centre in Kourou, French Guiana, aboard an Ariane 5 rocket"
+      ],
+      [
+        "The telescope was developed by NASA with contributions from the European Space Agency (ESA) and the Canadian Space Agency (CSA)"
+      ],
+      [
+        "After a successful launch, JWST began its month-long journey to the Sun\u2013Earth L2 Lagrange point, approximately 1"
+      ],
+      [
+        "5 million kilometers from Earth, where it entered a halo orbit on January 24, 2022"
+      ],
+      [
+        "The deployment of the telescope's complex sunshield and primary mirror segments was completed on January 8, 2022, marking a significant milestone in the mission"
+      ],
+      [
+        "Following this, a series of meticulous alignment and calibration procedures were conducted to prepare the observatory for scientific operations, which officially commenced on July 12, 2022"
+      ],
+      [
+        "The JWST is expected to significantly advance our understanding of the universe, including the study of the first galaxies, the atmospheres of exoplanets, and the formation of stars and planetary systems"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/rAVd_OPeOko.mp4"
+      ],
+      [
+        "videos/1456695148067295233.mp4"
+      ],
+      [
+        "videos/rAVd_OPeOko.mp4"
+      ],
+      [
+        "videos/1456695148067295233.mp4"
+      ],
+      [
+        "videos/1456695148067295233.mp4"
+      ],
+      [
+        "videos/1456695148067295233.mp4"
+      ],
+      [
+        "videos/1456695148067295233.mp4",
+        "videos/9tXlqWldVVk.mp4"
+      ]
+    ]
+  },
+  "2018\u20132019_United_States_federal_government_shutdown": {
+    "prediction": "The 2018\u20132019 United States federal government shutdown was a partial closure of agencies of the United States federal government that began at midnight on December 22, 2018, and lasted until January 25, 2019, a total of 35 days, making it the longest government shutdown in U S history The shutdown was primarily due to disagreements between President Donald Trump and Congress over funding for a proposed wall along the U S -Mexico border It affected approximately 800,000 federal employees, many of whom were furloughed or required to work without pay The impasse was resolved when President Trump agreed to sign a bill to reopen the government for three weeks, without securing additional border wall funding, to allow time for negotiations However, no long-term funding agreement was reached by the end of this period, leading to ongoing discussions and uncertainty [1088444561322463234.mp4,0.38]",
+    "sentences": [
+      "The 2018\u20132019 United States federal government shutdown was a partial closure of agencies of the United States federal government that began at midnight on December 22, 2018, and lasted until January 25, 2019, a total of 35 days, making it the longest government shutdown in U",
+      "S",
+      "history",
+      "The shutdown was primarily due to disagreements between President Donald Trump and Congress over funding for a proposed wall along the U",
+      "S",
+      "-Mexico border",
+      "It affected approximately 800,000 federal employees, many of whom were furloughed or required to work without pay",
+      "The impasse was resolved when President Trump agreed to sign a bill to reopen the government for three weeks, without securing additional border wall funding, to allow time for negotiations",
+      "However, no long-term funding agreement was reached by the end of this period, leading to ongoing discussions and uncertainty",
+      "[1088444561322463234.mp4,0.38]"
+    ],
+    "claims": [
+      [
+        "The 2018\u20132019 United States federal government shutdown was a partial closure of agencies of the United States federal government that began at midnight on December 22, 2018, and lasted until January 25, 2019, a total of 35 days, making it the longest government shutdown in U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "history"
+      ],
+      [
+        "The shutdown was primarily due to disagreements between President Donald Trump and Congress over funding for a proposed wall along the U"
+      ],
+      [
+        "S"
+      ],
+      [
+        "-Mexico border"
+      ],
+      [
+        "It affected approximately 800,000 federal employees, many of whom were furloughed or required to work without pay"
+      ],
+      [
+        "The impasse was resolved when President Trump agreed to sign a bill to reopen the government for three weeks, without securing additional border wall funding, to allow time for negotiations"
+      ],
+      [
+        "However, no long-term funding agreement was reached by the end of this period, leading to ongoing discussions and uncertainty"
+      ],
+      [
+        "[1088444561322463234.mp4,0.38]"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/E7eFvEsly8U.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      [
+        "videos/1088444561322463234.mp4"
+      ],
+      []
+    ]
+  },
+  "2021_Canadian_federal_election": {
+    "prediction": "The 2021 Canadian federal election, officially known as the 44th Canadian general election, was held on September 20, 2021, to elect members of the House of Commons of Canada, the lower house of the bicameral Parliament of Canada Prime Minister Justin Trudeau of the Liberal Party called the election by advising Governor General Mary Simon to dissolve Parliament on August 15, 2021, nearly two years before the constitutionally mandated election date of October 21, 2023 The election resulted in the Liberal Party winning a plurality of seats, allowing Trudeau to form his third consecutive minority government However, the Liberals fell short of a majority, securing 159 seats compared to the 170 needed for a majority The Conservative Party, led by Erin O'Toole, emerged as the official opposition with 119 seats Other parties winning representation included the New Democratic Party (NDP) with 25 seats, the Bloc Qu\u00e9b\u00e9cois with 32 seats, and the Green Party with 2 seats The election saw a voter turnout of approximately 66 1%, slightly higher than the 66 0% recorded in the 2019 election The campaign focused on issues such as the management of the COVID-19 pandemic, economic recovery, climate change, and healthcare reform",
+    "sentences": [
+      "The 2021 Canadian federal election, officially known as the 44th Canadian general election, was held on September 20, 2021, to elect members of the House of Commons of Canada, the lower house of the bicameral Parliament of Canada",
+      "Prime Minister Justin Trudeau of the Liberal Party called the election by advising Governor General Mary Simon to dissolve Parliament on August 15, 2021, nearly two years before the constitutionally mandated election date of October 21, 2023",
+      "The election resulted in the Liberal Party winning a plurality of seats, allowing Trudeau to form his third consecutive minority government",
+      "However, the Liberals fell short of a majority, securing 159 seats compared to the 170 needed for a majority",
+      "The Conservative Party, led by Erin O'Toole, emerged as the official opposition with 119 seats",
+      "Other parties winning representation included the New Democratic Party (NDP) with 25 seats, the Bloc Qu\u00e9b\u00e9cois with 32 seats, and the Green Party with 2 seats",
+      "The election saw a voter turnout of approximately 66",
+      "1%, slightly higher than the 66",
+      "0% recorded in the 2019 election",
+      "The campaign focused on issues such as the management of the COVID-19 pandemic, economic recovery, climate change, and healthcare reform"
+    ],
+    "claims": [
+      [
+        "The 2021 Canadian federal election, officially known as the 44th Canadian general election, was held on September 20, 2021, to elect members of the House of Commons of Canada, the lower house of the bicameral Parliament of Canada"
+      ],
+      [
+        "Prime Minister Justin Trudeau of the Liberal Party called the election by advising Governor General Mary Simon to dissolve Parliament on August 15, 2021, nearly two years before the constitutionally mandated election date of October 21, 2023"
+      ],
+      [
+        "The election resulted in the Liberal Party winning a plurality of seats, allowing Trudeau to form his third consecutive minority government"
+      ],
+      [
+        "However, the Liberals fell short of a majority, securing 159 seats compared to the 170 needed for a majority"
+      ],
+      [
+        "The Conservative Party, led by Erin O'Toole, emerged as the official opposition with 119 seats"
+      ],
+      [
+        "Other parties winning representation included the New Democratic Party (NDP) with 25 seats, the Bloc Qu\u00e9b\u00e9cois with 32 seats, and the Green Party with 2 seats"
+      ],
+      [
+        "The election saw a voter turnout of approximately 66"
+      ],
+      [
+        "1%, slightly higher than the 66"
+      ],
+      [
+        "0% recorded in the 2019 election"
+      ],
+      [
+        "The campaign focused on issues such as the management of the COVID-19 pandemic, economic recovery, climate change, and healthcare reform"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/5SKZgQFwKu0.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/5SKZgQFwKu0.mp4"
+      ],
+      [
+        "videos/uHEpLc3F_eg.mp4"
+      ],
+      [
+        "videos/5SKZgQFwKu0.mp4"
+      ],
+      [
+        "videos/5SKZgQFwKu0.mp4",
+        "videos/uHEpLc3F_eg.mp4"
+      ]
+    ]
+  },
+  "AlphaFold": {
+    "prediction": "AlphaFold is a deep learning-based system developed by DeepMind, an artificial intelligence company owned by Alphabet Inc , designed to predict the three-dimensional structure of proteins from their amino acid sequences with high accuracy The system has significantly advanced the field of structural biology and has the potential to accelerate drug discovery and understanding of various diseases AlphaFold's performance was notably recognized in the 14th Critical Assessment of Structure Prediction (CASP) competition in 2020, where it outperformed all other methods and achieved results comparable to experimental techniques",
+    "sentences": [
+      "AlphaFold is a deep learning-based system developed by DeepMind, an artificial intelligence company owned by Alphabet Inc",
+      ", designed to predict the three-dimensional structure of proteins from their amino acid sequences with high accuracy",
+      "The system has significantly advanced the field of structural biology and has the potential to accelerate drug discovery and understanding of various diseases",
+      "AlphaFold's performance was notably recognized in the 14th Critical Assessment of Structure Prediction (CASP) competition in 2020, where it outperformed all other methods and achieved results comparable to experimental techniques"
+    ],
+    "claims": [
+      [
+        "AlphaFold is a deep learning-based system developed by DeepMind, an artificial intelligence company owned by Alphabet Inc"
+      ],
+      [
+        ", designed to predict the three-dimensional structure of proteins from their amino acid sequences with high accuracy"
+      ],
+      [
+        "The system has significantly advanced the field of structural biology and has the potential to accelerate drug discovery and understanding of various diseases"
+      ],
+      [
+        "AlphaFold's performance was notably recognized in the 14th Critical Assessment of Structure Prediction (CASP) competition in 2020, where it outperformed all other methods and achieved results comparable to experimental techniques"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/1333737608912924672.mp4"
+      ],
+      [
+        "videos/RBenjuARUVM.mp4"
+      ],
+      [
+        "videos/RBenjuARUVM.mp4"
+      ],
+      [
+        "videos/1335480190902951936.mp4",
+        "videos/e1AqFqGpcAE.mp4"
+      ]
+    ]
+  },
+  "2018_lower_Puna_eruption": {
+    "prediction": "The 2018 lower Puna eruption was a significant volcanic event that began on May 3, 2018, in the Lower Puna district of Hawaii's Big Island The eruption, which originated from K\u012blauea's East Rift Zone, resulted in the opening of multiple fissures that emitted lava and toxic gases, leading to the evacuation of thousands of residents and causing extensive property damage Over the course of several months, the eruption reshaped the landscape, creating new land along the coast and altering the geography of the area The event also had a profound impact on the local community and environment, highlighting the ongoing geological processes that shape the Hawaiian Islands",
+    "sentences": [
+      "The 2018 lower Puna eruption was a significant volcanic event that began on May 3, 2018, in the Lower Puna district of Hawaii's Big Island",
+      "The eruption, which originated from K\u012blauea's East Rift Zone, resulted in the opening of multiple fissures that emitted lava and toxic gases, leading to the evacuation of thousands of residents and causing extensive property damage",
+      "Over the course of several months, the eruption reshaped the landscape, creating new land along the coast and altering the geography of the area",
+      "The event also had a profound impact on the local community and environment, highlighting the ongoing geological processes that shape the Hawaiian Islands"
+    ],
+    "claims": [
+      [
+        "The 2018 lower Puna eruption was a significant volcanic event that began on May 3, 2018, in the Lower Puna district of Hawaii's Big Island"
+      ],
+      [
+        "The eruption, which originated from K\u012blauea's East Rift Zone, resulted in the opening of multiple fissures that emitted lava and toxic gases, leading to the evacuation of thousands of residents and causing extensive property damage"
+      ],
+      [
+        "Over the course of several months, the eruption reshaped the landscape, creating new land along the coast and altering the geography of the area"
+      ],
+      [
+        "The event also had a profound impact on the local community and environment, highlighting the ongoing geological processes that shape the Hawaiian Islands"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/kOkVRROPcXs.mp4"
+      ],
+      [
+        "videos/kOkVRROPcXs.mp4"
+      ],
+      [
+        "videos/kOkVRROPcXs.mp4"
+      ],
+      [
+        "videos/YZvnLailQiY.mp4",
+        "videos/kOkVRROPcXs.mp4"
+      ]
+    ]
+  },
+  "Mahsa_Amini_protests": {
+    "prediction": "The Mahsa Amini protests, also known as the Iranian women's protests, began in September 2022 following the death of Mahsa Amini while in the custody of Iran's morality police Amini, a 22-year-old Kurdish-Iranian woman, was arrested for allegedly violating the country's mandatory dress code for women, which requires the wearing of a hijab and modest clothing She died three days after her arrest, sparking widespread demonstrations across Iran and around the world, calling for an end to compulsory hijab laws and demanding broader reforms in the Islamic Republic The protests have been marked by significant civil unrest, with demonstrators facing violent crackdowns by security forces, leading to numerous injuries and deaths The events have also garnered international attention and condemnation, with various governments and human rights organizations expressing concern over the treatment of protesters and calling for accountability",
+    "sentences": [
+      "The Mahsa Amini protests, also known as the Iranian women's protests, began in September 2022 following the death of Mahsa Amini while in the custody of Iran's morality police",
+      "Amini, a 22-year-old Kurdish-Iranian woman, was arrested for allegedly violating the country's mandatory dress code for women, which requires the wearing of a hijab and modest clothing",
+      "She died three days after her arrest, sparking widespread demonstrations across Iran and around the world, calling for an end to compulsory hijab laws and demanding broader reforms in the Islamic Republic",
+      "The protests have been marked by significant civil unrest, with demonstrators facing violent crackdowns by security forces, leading to numerous injuries and deaths",
+      "The events have also garnered international attention and condemnation, with various governments and human rights organizations expressing concern over the treatment of protesters and calling for accountability"
+    ],
+    "claims": [
+      [
+        "The Mahsa Amini protests, also known as the Iranian women's protests, began in September 2022 following the death of Mahsa Amini while in the custody of Iran's morality police"
+      ],
+      [
+        "Amini, a 22-year-old Kurdish-Iranian woman, was arrested for allegedly violating the country's mandatory dress code for women, which requires the wearing of a hijab and modest clothing"
+      ],
+      [
+        "She died three days after her arrest, sparking widespread demonstrations across Iran and around the world, calling for an end to compulsory hijab laws and demanding broader reforms in the Islamic Republic"
+      ],
+      [
+        "The protests have been marked by significant civil unrest, with demonstrators facing violent crackdowns by security forces, leading to numerous injuries and deaths"
+      ],
+      [
+        "The events have also garnered international attention and condemnation, with various governments and human rights organizations expressing concern over the treatment of protesters and calling for accountability"
+      ]
+    ],
+    "citations": [
+      [
+        "videos/aChMXZjMgCo.mp4"
+      ],
+      [
+        "videos/aChMXZjMgCo.mp4"
+      ],
+      [
+        "videos/aChMXZjMgCo.mp4"
+      ],
+      [
+        "videos/aChMXZjMgCo.mp4"
+      ],
+      [
+        "videos/aChMXZjMgCo.mp4"
+      ]
+    ]
+  }
+}

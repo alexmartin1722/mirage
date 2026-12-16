@@ -114,8 +114,10 @@ into "fixing" a slowdown that is not happening.
 
 Each `data/<dataset>/` ships annotations/references, a `README.md`, and a small
 example prediction. It does **not** ship videos (point `--video_dir` at your own
-copy) or bulk system predictions. Shared-task predictions are not ours to
-release — say so and point at the paper authors.
+copy). It does ship the MultiVENT-Raw, MAGMaR and WikiVideo system
+predictions: their authors have given permission to distribute them. Any
+*other* shared-task predictions are still not ours to release — say so and
+point at the paper authors.
 
 Prefer real files to symlinks: a symlink to `/exp/...` breaks for everyone who
 clones, and an absolute symlink inside the repo breaks too. Relative symlinks

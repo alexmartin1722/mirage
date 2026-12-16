@@ -5,14 +5,16 @@ MiRAGE drivers. MAGMaR is a video-report task: systems answer a persona-scoped
 query with a report and cite the videos supporting it. Use `infof1_magmar.py`
 and `citef1_magmar.py`.
 
-Neither the **videos** nor the **system predictions** are in this repository.
-Point `--video_dir` at your copy of the MAGMaR videos (collection evaluation
-only) and `--prediction` at a submission file; `model_preds/` is provided as a
-convenient place to keep them.
+The **videos** are not in this repository: point `--video_dir` at your copy of
+the MAGMaR videos (collection evaluation only).
 
-MAGMaR 2026 is a **shared task**, so the participating systems' predictions are
-not ours to release. To obtain a system's runs, please contact that system's
-paper authors directly.
+The **system predictions** are. MAGMaR 2026 is a shared task, and the
+participating teams have given permission to distribute their submissions, so
+`model_preds/` holds one JSON file per run, named `<team>__<run_id>`, converted
+from the submitted format by
+`scripts/conversion/build_magmar_predictions.py`. `releases/magmar.tar.gz`
+packages them alongside the MiRAGE scores computed from them. Point
+`--prediction` at one of them, or at your own file in the same format.
 
 ## Official settings
 
